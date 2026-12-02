@@ -52,6 +52,7 @@
   --color-brass-dim: var(--brass-dim);
   --color-ember: var(--ember);
   --color-slate: var(--slate);
+  --color-line: var(--line);
 }
 
 :root {
