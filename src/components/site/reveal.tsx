@@ -1,15 +1,13 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { motion } from "framer-motion";
 
-const EASE = [0.16, 0.84, 0.32, 1] as const;
-
-/** ظهور نرم عناصر هنگام ورود به دید — همان رفتار ScrollTrigger سایت قبلی */
+/** همان .reveal قالب — با کلاس in هنگام ورود به دید */
 export function Reveal({
   children,
   delay = 0,
-  y = 36,
+  y = 28,
   className,
 }: {
   children: ReactNode;
@@ -17,51 +15,40 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <motion.div
+      ref={ref}
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 1, delay, ease: EASE }}
+      viewport={{ once: true, margin: "-8% 0px" }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** خط عنوان از پایین بالا می‌آید (reveal-line در نسخه اصلی) */
-export function LineReveal({
-  children,
-  delay = 0,
-  className,
+/** برچسب بخش + عنوان — ساختار hs-label + hs-title قالب */
+export function SectionHead({
+  label,
+  title,
+  center,
 }: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
+  label: string;
+  title: ReactNode;
+  center?: boolean;
 }) {
   return (
-    <span className={`block overflow-hidden ${className ?? ""}`}>
-      <motion.span
-        className="block"
-        initial={{ yPercent: 105 }}
-        whileInView={{ yPercent: 0 }}
-        viewport={{ once: true, margin: "-8% 0px" }}
-        transition={{ duration: 1, delay, ease: [0.19, 1, 0.22, 1] }}
-      >
-        {children}
-      </motion.span>
-    </span>
+    <div className={center ? "flex flex-col items-center text-center" : ""}>
+      <div className={`hs-label ${center ? "mx-auto justify-center" : ""}`}>
+        <span className="bdot" />
+        {label}
+      </div>
+      <h2 className="font-sans text-[clamp(1.5rem,3.6vw,2.2rem)] font-bold leading-snug text-[#efefef]">
+        {title}
+      </h2>
+    </div>
   );
 }
-
-/** سری ظهور پلکانی برای لیست‌ها */
-export const staggerParent: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08 } },
-};
-
-export const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
-};

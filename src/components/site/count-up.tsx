@@ -3,23 +3,26 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
-/** شمارنده با ارقام فارسی — همان رفتار GSAP نسخه‌ی اصلی */
+/** شمارنده با ارقام فارسی — همان اسکریپت آمار قالب */
 export function CountUp({
   to,
-  suffix,
+  prefix,
   className,
+  suffix,
+  duration = 1400,
 }: {
   to: number;
+  prefix?: string;
   suffix?: string;
   className?: string;
+  duration?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const inView = useInView(ref, { once: true, margin: "-40% 0px" });
   const [val, setVal] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
-    const duration = 1800;
     const start = performance.now();
     let raf = 0;
     const step = (now: number) => {
@@ -30,10 +33,11 @@ export function CountUp({
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [inView, to]);
+  }, [inView, to, duration]);
 
   return (
     <span ref={ref} className={className}>
+      {prefix}
       {val.toLocaleString("fa-IR")}
       {suffix}
     </span>
