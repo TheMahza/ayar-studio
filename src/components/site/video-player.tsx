@@ -68,8 +68,8 @@ export function VideoPlayer({
                 className="object-cover opacity-60"
               />
               <div className="absolute inset-0 z-2 flex flex-col items-center justify-center gap-3 bg-black/60">
-                <p className="px-6 text-center font-sans text-sm text-muted2">
-                  لینک گوگل درایو این نماهنگ هنوز ثبت نشده است.
+                <p className="px-6 text-center font-sans text-sm leading-7 text-muted2">
+                  این قصه هنوز به گالری پخش پیوسته است؛ به‌زودی لینک پخشش اینجا می‌نشیند.
                 </p>
                 <p className="font-mono text-[0.7rem] text-[#b0975a]" dir="ltr">
                   driveUrl → src/data/videos.ts

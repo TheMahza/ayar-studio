@@ -117,7 +117,7 @@ export function AyarIntro() {
               className="mt-3 text-xs tracking-[0.05em] text-[#b0975a]"
               style={{ opacity: 0, transform: "translateY(6px)", animation: "ioSubIn .55s ease-out .75s forwards" }}
             >
-              استودیو خلق تصویر ماندگار
+              جایی که تصویر به عیارِ طلا می‌رسد
             </div>
           </div>
         </motion.div>

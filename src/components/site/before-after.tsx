@@ -27,7 +27,11 @@ export function BeforeAfter({ before, after }: { before: string; after: string }
     dragging.current = true;
     setHint("hide");
     update(e.clientX);
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    try {
+      (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    } catch {
+      /* POINTER ID رخ می‌دهد — بی‌اهمیت است NotFoundError در برخی مرورگرها */
+    }
   };
   const onMove = (e: React.PointerEvent) => {
     if (!dragging.current) return;

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-const WORDS = ["نماهنگ می‌سازم", "قصه روایت می‌کنم", "تصویر خلق می‌کنم", "لحظه ماندگار می‌کنم"];
+const WORDS = ["قصه را قاب می‌کنم", "تصویر را عیار می‌کنم", "لحظه را ماندگار می‌کنم", "اسکرول را متوقف می‌کنم"];
 
 const RM_QUERY = "(prefers-reduced-motion: reduce)";
 const subscribeRM = (cb: () => void) => {

@@ -31,14 +31,14 @@ export function ContactForm() {
       const json = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error || "خطا در ارسال");
       toast({
-        title: "پیام ثبت شد",
-        description: "به‌زودی از راه انتخابی‌تان پاسخ می‌دهم.",
+        title: "پیامت رسید",
+        description: "زیر ۸ ساعت از همون راهی که گفتی جواب می‌دهم.",
       });
       form.reset();
     } catch (err) {
       toast({
-        title: "ارسال نشد",
-        description: err instanceof Error ? err.message : "دوباره تلاش کنید.",
+        title: "پیام ارسال نشد",
+        description: err instanceof Error ? err.message : "اتصال را چک کن و دوباره تلاش کن.",
         variant: "destructive",
       });
     } finally {
@@ -60,7 +60,7 @@ export function ContactForm() {
 
       <div className="mb-6 flex items-center justify-center gap-3">
         <span className="bdot-pulse inline-block size-1.5 rounded-full bg-gold" aria-hidden />
-        <span className="text-xs tracking-[0.15em] text-[#b0975a]">فرم همکاری — استودیو عیار</span>
+        <span className="text-xs tracking-[0.15em] text-[#b0975a]">فرم شروع قصه — استودیو عیار</span>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -86,7 +86,7 @@ export function ContactForm() {
             name="contact"
             required
             minLength={3}
-            placeholder="example@mail.com"
+            placeholder="مثلاً @username یا ایمیل"
             className="rounded-2xl border-line bg-[rgba(0,0,0,.3)] text-[#eeeef0] placeholder:text-dim focus-visible:border-[rgba(255,215,0,.5)] focus-visible:ring-gold/30"
           />
         </div>
@@ -94,7 +94,7 @@ export function ContactForm() {
 
       <div className="mt-5 space-y-2 text-right">
         <label htmlFor="c-msg" className="block text-xs text-muted2">
-          درباره‌ی همکاری
+          قصه‌ات را بگو
         </label>
         <Textarea
           id="c-msg"
@@ -102,7 +102,7 @@ export function ContactForm() {
           required
           minLength={5}
           rows={4}
-          placeholder="نماهنگ، تدوین، هویت بصری، یا هر ایده‌ی دیگری…"
+          placeholder="چه می‌سازی؟ نماهنگ، تدوین، پوستر یا هر ایده‌ی دیگری… هر چه بنویسی، فقط اینجا می‌ماند."
           className="resize-none rounded-2xl border-line bg-[rgba(0,0,0,.3)] text-[#eeeef0] placeholder:text-dim focus-visible:border-[rgba(255,215,0,.5)] focus-visible:ring-gold/30"
         />
       </div>
@@ -115,12 +115,12 @@ export function ContactForm() {
         >
           <span className="ctashine" aria-hidden />
           {pending ? <Send className="size-4" /> : <MessageCircle className="size-4" />}
-          {pending ? "در حال ارسال…" : "ارسال پیام"}
+          {pending ? "در حال ارسال…" : "قصه‌ات را بفرست"}
         </Button>
       </div>
 
       <div className="mt-5 flex flex-wrap justify-center gap-3">
-        {["پاسخ زیر ۸ ساعت", "مشاوره رایگان", "قرارداد شفاف"].map((g) => (
+        {["پاسخ زیر ۸ ساعت", "گفت‌وگوی اول رایگان", "قیمتِ شفاف و قطعی"].map((g) => (
           <span
             key={g}
             className="flex items-center gap-1.5 rounded-full border border-[rgba(255,215,0,.1)] bg-[rgba(255,215,0,.04)] px-3 py-1.5 text-[0.78rem] text-muted2"

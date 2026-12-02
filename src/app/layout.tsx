@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -14,51 +14,105 @@ const ayandeh = localFont({
   display: "swap",
 });
 
+const SITE_URL = "https://mohammadhananzare.com";
+const SITE_NAME = "استودیو عیار — محمدحنان زارع";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#030306",
+  colorScheme: "dark",
+};
+
 export const metadata: Metadata = {
-  title: "محمدحنان زارع | Mohammad Hanan Zare — تدوینگر و کارگردان نماهنگ",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "استودیو عیار | محمدحنان زارع — تدوینگر و کارگردان نماهنگ",
+    template: "%s | استودیو عیار",
+  },
   description:
-    "محمدحنان زارع — تدوینگر و کارگردان نماهنگ، بنیان‌گذار Studio Ayar و مالک BozPoint با بیش از ۱۵ هزار کاربر. تدوین، طراحی بصری، موشن گرافیک و در حال یادگیری هوش مصنوعی و تحلیل داده.",
+    "استودیو عیار؛ جایی که تصویر به عیارِ طلا می‌رسد. تدوین نماهنگ، کارگردانی، هویت بصری و ساخت محصول — قاب‌به‌قاب، بدون واسطه، از دست یک نفر: محمدحنان زارع.",
   keywords: [
     "محمدحنان زارع",
     "Mohammad Hanan Zare",
-    "Studio Ayar",
     "استودیو عیار",
-    "BozPoint",
-    "نماهنگ",
+    "Studio Ayar",
     "تدوینگر",
     "کارگردان نماهنگ",
+    "تدوین نماهنگ",
     "تدوین ویدیو",
     "موشن گرافیک",
+    "هویت بصری",
+    "پوستر",
+    "BozPoint",
   ],
-  authors: [{ name: "محمدحنان زارع" }],
+  authors: [{ name: "محمدحنان زارع", url: SITE_URL }],
+  creator: "محمدحنان زارع",
+  publisher: "استودیو عیار",
   robots: { index: true, follow: true },
-  alternates: { canonical: "https://mohammadhananzare.com/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     locale: "fa_IR",
-    title: "محمدحنان زارع — تدوینگر و کارگردان نماهنگ",
+    url: SITE_URL,
+    title: "استودیو عیار — هر قاب، به عیارِ طلا",
     description:
-      "بنیان‌گذار Studio Ayar، مالک BozPoint. نماهنگ، تدوین، طراحی بصری و در حال یادگیری AI و Data.",
-    siteName: "محمدحنان زارع",
+      "تدوین نماهنگ، کارگردانی و هویت بصری با وسواسِ یک جواهرساز؛ قاب‌به‌قاب، بدون واسطه. سازنده‌ی BozPoint با بیش از ۱۵ هزار کاربر.",
+    siteName: SITE_NAME,
   },
   twitter: {
     card: "summary_large_image",
-    title: "محمدحنان زارع — Creative Technologist",
-    description: "بنیان‌گذار Studio Ayar، مالک BozPoint با +۱۵,۰۰۰ کاربر.",
+    title: "استودیو عیار — هر قاب، به عیارِ طلا",
+    description:
+      "تدوین نماهنگ و کارگردانی با وسواسِ یک جواهرساز. سازنده‌ی BozPoint با +۱۵,۰۰۰ کاربر.",
   },
 };
 
-const personJsonLd = {
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "محمدحنان زارع",
-  alternateName: "Mohammad Hanan Zare",
-  jobTitle: "Creative Technologist — تدوینگر و کارگردان نماهنگ",
-  description:
-    "بنیان‌گذار Studio Ayar و مالک BozPoint. تدوینگر، طراح، در حال یادگیری هوش مصنوعی و تحلیل داده.",
-  founder: [
-    { "@type": "Organization", name: "Studio Ayar" },
-    { "@type": "Organization", name: "BozPoint" },
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "محمدحنان زارع",
+      alternateName: "Mohammad Hanan Zare",
+      jobTitle: "تدوینگر و کارگردان نماهنگ",
+      description:
+        "بنیان‌گذار استودیو عیار و سازنده‌ی BozPoint؛ تدوین، کارگردانی نماهنگ، طراحی بصری و توسعه محصول.",
+      url: SITE_URL,
+      knowsAbout: ["تدوین ویدیو", "کارگردانی نماهنگ", "هویت بصری", "موشن گرافیک", "توسعه محصول"],
+      founder: [
+        { "@type": "Organization", name: "استودیو عیار" },
+        { "@type": "Organization", name: "BozPoint" },
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#studio`,
+      name: "استودیو عیار",
+      slogan: "هر قاب، به عیارِ طلا",
+      description:
+        "استودیوی شخصی تدوین و کارگردانی نماهنگ؛ تدوین، طراحی بصری، پوستر و تولید محتوا — بدون واسطه، از ایده تا خروجی نهایی.",
+      url: SITE_URL,
+      founder: { "@id": `${SITE_URL}/#person` },
+      areaServed: "IR",
+      knowsLanguage: "fa",
+      priceRange: "پروژه‌محور",
+      sameAs: [
+        "https://instagram.com/studio.ayar",
+        "https://aparat.com/AyarStudio",
+        "https://eitaa.com/AyarStudio",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "استودیو عیار",
+      inLanguage: "fa-IR",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
   ],
 };
 
@@ -72,7 +126,7 @@ export default function RootLayout({
       <body className={`${ayandeh.variable} antialiased bg-background text-foreground font-sans`}>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
         <Toaster />

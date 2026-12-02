@@ -26,7 +26,7 @@ export const videos: MusicVideo[] = [
     category: "نماهنگ",
     duration: "—",
     poster: "/images/poster-shabgard.png",
-    tagline: "نماهنگ شخصی — پخش مستقیم از گوگل درایو، داخل همین سایت.",
+    tagline: "پخش مستقیم از گوگل درایو، داخل همین سایت — بدون واسطه.",
     driveUrl: "https://drive.google.com/file/d/18hcVv9EZCFPMVJ_3LnDc6wBxEubtZQEp/view?usp=sharing",
     featured: true,
   },
@@ -37,7 +37,7 @@ export const videos: MusicVideo[] = [
     category: "نماهنگ",
     duration: "—",
     poster: "/images/poster-ayineh.png",
-    tagline: "ترکش‌های آینه، بازتاب‌های یک هویت.",
+    tagline: "ترک‌های آینه، بازتابِ یک هویت — قصه‌ای که در هر فریم، خویش را بازمی‌شناسد.",
     driveUrl: "",
     featured: true,
   },
@@ -48,7 +48,7 @@ export const videos: MusicVideo[] = [
     category: "نماهنگ",
     duration: "—",
     poster: "/images/poster-tulu.png",
-    tagline: "سکوت کویر در نخستین نور صبح.",
+    tagline: "سکوتِ کویر در نخستین نورِ صبح — جایی که روز، اولین قابش را می‌گیرد.",
     driveUrl: "",
   },
   {
@@ -58,7 +58,7 @@ export const videos: MusicVideo[] = [
     category: "نماهنگ",
     duration: "—",
     poster: "/images/poster-mah.png",
-    tagline: "مهتاب روی موج؛ سیاه و نقره.",
+    tagline: "مهتاب روی موج؛ سیاهِ عمیق و نقره‌ی خنک — رنگ‌هایی که فقط شب می‌شناسد.",
     driveUrl: "",
   },
   {
@@ -68,7 +68,7 @@ export const videos: MusicVideo[] = [
     category: "تیزر",
     duration: "—",
     poster: "/images/poster-folad.png",
-    tagline: "ساختار، سایه، جرقه.",
+    tagline: "ساختار، سایه، جرقه — هویتی که با فولادِ نور کوبیده می‌شود.",
     driveUrl: "",
   },
   {
@@ -78,7 +78,7 @@ export const videos: MusicVideo[] = [
     category: "نماهنگ",
     duration: "—",
     poster: "/images/poster-khaneh.png",
-    tagline: "یک اتاق، یک شعاع نور، و غبار معلق در زمان.",
+    tagline: "یک اتاق، یک شعاعِ نور، و غباری که معلق مانده در زمان.",
     driveUrl: "",
   },
 ];
