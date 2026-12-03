@@ -13,7 +13,6 @@ export function Header() {
   const links: [string, string][] = [
     ["/", "خانه"],
     ["/portfolio", "نمونه‌کارها"],
-    ["/gallery", "گالری"],
     ["/order", "ثبت سفارش"],
     ["/about", "درباره ما"],
   ];

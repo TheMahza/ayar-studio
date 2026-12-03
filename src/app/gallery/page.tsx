@@ -1,20 +1,6 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
-import { GalleryGrid } from "@/components/ayar/gallery-grid";
+import { redirect } from "next/navigation";
 
-/** صفحه‌ی گالری — بازسازی وفادارِ gallery.php */
-export const metadata: Metadata = {
-  title: "گالری",
-  description: "مجموعه کامل نمونه‌کارهای استودیو عیار",
-  alternates: { canonical: "/gallery" },
-};
-
+/** گالری به بخش نمونه‌کارها منتقل شد — ریدایرکت دائمی */
 export default function GalleryPage() {
-  return (
-    <div className="gallery-page">
-      <Suspense fallback={<div className="gal-count">در حال بارگذاری…</div>}>
-        <GalleryGrid />
-      </Suspense>
-    </div>
-  );
+  redirect("/portfolio");
 }

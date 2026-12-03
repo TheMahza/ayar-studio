@@ -131,7 +131,7 @@ export function PfCats() {
           return (
             <Link
               key={c.slug}
-              href={`/gallery?cat=${c.slug}`}
+              href={`/portfolio?cat=${c.slug}`}
               className="pf-cat-card"
               style={{ "--c1": c.c1, "--c2": c.c2 } as React.CSSProperties}
             >
@@ -147,49 +147,6 @@ export function PfCats() {
         })}
       </div>
     </PfReveal>
-  );
-}
-
-/* ── آخرین آثار — کروسلِ همه‌ی آیتم‌ها ── */
-export function PfLatest() {
-  const wrapRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const cards = wrapRef.current?.querySelectorAll(".carousel-item") ?? [];
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e, i) => {
-          if (e.isIntersecting) {
-            setTimeout(() => e.target.classList.add("visible"), i * 55);
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.07 },
-    );
-    cards.forEach((c) => obs.observe(c));
-    return () => obs.disconnect();
-  }, []);
-
-  const items = [...ITEMS].sort((a, b) => b.id - a.id);
-
-  return (
-    <main className="pf-portfolio-main" ref={wrapRef}>
-      <div className="pf-eyebrow">
-        <span className="bdot" /> آخرین آثار
-      </div>
-      <div className="carousel-wrapper">
-        <div className="carousel-container" dir="rtl">
-          {items.map((it) => (
-            <Link key={it.id} href={`/portfolio/${it.id}`} className="carousel-item">
-              { }
-              <img src={it.mediaUrl} alt={it.title} loading="lazy" />
-              <div className="item-title">{it.title}</div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </main>
   );
 }
 

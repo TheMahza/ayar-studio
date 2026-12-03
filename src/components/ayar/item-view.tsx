@@ -84,7 +84,7 @@ export function ItemView({
 
       {/* دسته‌بندی و توضیحات */}
       <div className="item-info">
-        <a href={`/gallery?cat=${item.category}`} className="category-badge">
+        <a href={`/portfolio?cat=${item.category}`} className="category-badge">
           {item.categoryName}
         </a>
         <p>{item.description}</p>

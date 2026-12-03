@@ -11,6 +11,7 @@ export function Reveal({
   className = "",
   delay,
   as: Tag = "div",
+  style,
   ...rest
 }: {
   children: ReactNode;
@@ -45,7 +46,10 @@ export function Reveal({
     <T
       ref={ref as React.Ref<HTMLDivElement>}
       className={`reveal ${className}`}
-      style={delay ? ({ "--d": `${delay}s` } as React.CSSProperties) : undefined}
+      style={{
+        ...(delay ? ({ "--d": `${delay}s` } as React.CSSProperties) : {}),
+        ...((style as React.CSSProperties) ?? {}),
+      }}
       {...(rest as object)}
     >
       {children}

@@ -1,16 +1,17 @@
 import { HeroCinematic } from "@/components/ayar/hero-cinematic";
 import { ServicesSection } from "@/components/ayar/services";
 import { PortfolioCarousel } from "@/components/ayar/portfolio-carousel";
-import { BeforeAfter } from "@/components/ayar/before-after";
+import { HomeCategories } from "@/components/ayar/home-categories";
 import { ProcessSection } from "@/components/ayar/process";
 import { StatsSection } from "@/components/ayar/stats";
 import { WhySection } from "@/components/ayar/why";
+import { Testimonials } from "@/components/ayar/testimonials";
+import { FaqSection } from "@/components/ayar/faq";
 import { CtaFinal } from "@/components/ayar/cta-final";
 
 /**
- * صفحه‌ی اصلی — بازسازی وفادارِ index.php:
- * هیروی سینمایی → خدمات → کروسل نمونه‌کارها → قبل/بعد → فرآیند →
- * آمار → چرا عیار → CTA نهایی.
+ * صفحه‌ی اصلی — هیروی سینمایی → خدمات → کروسل نمونه‌کارها → دسته‌بندی‌ها →
+ * فرآیند → آمار → چرا عیار → نظرات مشتریان → سوالات متداول → CTA نهایی.
  */
 export default function HomePage() {
   return (
@@ -20,10 +21,12 @@ export default function HomePage() {
       <main className="container" id="main-content" style={{ marginTop: "4rem" }}>
         <ServicesSection />
         <PortfolioCarousel />
-        <BeforeAfter />
+        <HomeCategories />
         <ProcessSection />
         <StatsSection />
         <WhySection />
+        <Testimonials />
+        <FaqSection />
         <CtaFinal />
       </main>
     </>
