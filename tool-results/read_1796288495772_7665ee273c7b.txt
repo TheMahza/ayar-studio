@@ -1,0 +1,972 @@
+     1→"use client";
+     2→
+     3→import { useEffect, useRef, useState } from "react";
+     4→import Image from "next/image";
+     5→import { motion } from "framer-motion";
+     6→import {
+     7→  Palette,
+     8→  Film,
+     9→  PenTool,
+    10→  Smartphone,
+    11→  Layers,
+    12→  Users,
+    13→  CalendarCheck,
+    14→  Zap,
+    15→  Gem,
+    16→  MessageCircleMore,
+    17→  Clock,
+    18→  Headset,
+    19→  Play,
+    20→  ArrowLeft,
+    21→  ArrowUp,
+    22→  Sparkles,
+    23→  Camera,
+    24→  BarChart3,
+    25→  Bot,
+    26→  Code2,
+    27→  Check,
+    28→  Quote,
+    29→} from "lucide-react";
+    30→
+    31→import { AyarIntro } from "@/components/site/ayar-intro";
+    32→import { HeroBackdrop } from "@/components/site/hero-backdrop";
+    33→import { Typewriter } from "@/components/site/typewriter";
+    34→import { CountUp } from "@/components/site/count-up";
+    35→import { Reveal, SectionHead } from "@/components/site/reveal";
+    36→import { BeforeAfter } from "@/components/site/before-after";
+    37→import { ContactForm } from "@/components/site/contact-form";
+    38→import { VideoPlayer } from "@/components/site/video-player";
+    39→import { videos, type MusicVideo } from "@/data/videos";
+    40→import { useActiveSection, useSpotlight, useTilt } from "@/components/site/hooks";
+    41→import {
+    42→  Accordion,
+    43→  AccordionContent,
+    44→  AccordionItem,
+    45→  AccordionTrigger,
+    46→} from "@/components/ui/accordion";
+    47→
+    48→const NAV = [
+    49→  { id: "hero", label: "خانه" },
+    50→  { id: "videos", label: "نماهنگ‌ها" },
+    51→  { id: "services", label: "خدمات" },
+    52→  { id: "about", label: "درباره من" },
+    53→  { id: "faq", label: "پرسش‌ها" },
+    54→  { id: "contact", label: "تماس" },
+    55→];
+    56→
+    57→const NAV_IDS = NAV.map((n) => n.id);
+    58→
+    59→export function AyarSite() {
+    60→  const [playing, setPlaying] = useState<MusicVideo | null>(null);
+    61→  const [menuOpen, setMenuOpen] = useState(false);
+    62→  const [filter, setFilter] = useState<"all" | "نماهنگ" | "تیزر">("all");
+    63→
+    64→  const active = useActiveSection(NAV_IDS);
+    65→  const spot = useSpotlight();
+    66→  const tilt = useTilt(5);
+    67→
+    68→  const shown = videos.filter((v) => filter === "all" || v.category === filter);
+    69→
+    70→  return (
+    71→    <div className="flex min-h-screen flex-col bg-bg text-tx">
+    72→      <AyarIntro />
+    73→
+    74→      {/* نوار پیشرفت اسکرول */}
+    75→      <ScrollProgress />
+    76→
+    77→      {/* ═══ هدر ═══ */}
+    78→      <header className="sticky top-0 z-[1000] border-b border-line bg-[rgba(3,3,6,.72)] pt-[env(safe-area-inset-top,0px)] backdrop-blur-[22px] backdrop-saturate-150">
+    79→        <div className="mx-auto flex min-h-16 max-w-[1300px] items-center justify-between px-5">
+    80→          <a href="#hero" className="flex items-center gap-3" aria-label="استودیو عیار — خانه">
+    81→            <span className="logo-glow relative block">
+    82→              <Image
+    83→                src="/images/logo-horizontal.png"
+    84→                alt="استودیو عیار"
+    85→                width={1022}
+    86→                height={221}
+    87→                priority
+    88→                className="h-[34px] w-auto object-contain"
+    89→              />
+    90→            </span>
+    91→            <span className="hidden border-r border-line pr-3 text-[0.7rem] leading-5 text-dim lg:inline">
+    92→              خلق تصویر ماندگار
+    93→            </span>
+    94→          </a>
+    95→          <nav className="hidden items-center gap-8 md:flex" aria-label="ناوبری اصلی">
+    96→            {NAV.map((n) => (
+    97→              <a
+    98→                key={n.id}
+    99→                href={`#${n.id}`}
+   100→                className={`relative py-1.5 text-[0.91rem] transition-colors ${
+   101→                  active === n.id ? "text-gold" : "text-muted2 hover:text-gold"
+   102→                }`}
+   103→                aria-current={active === n.id ? "true" : undefined}
+   104→              >
+   105→                {n.label}
+   106→                <span
+   107→                  className={`absolute bottom-0 right-0 h-0.5 rounded-full bg-gradient-to-l from-gold to-transparent transition-all duration-500 ${
+   108→                    active === n.id ? "w-full" : "w-0"
+   109→                  }`}
+   110→                  aria-hidden
+   111→                />
+   112→              </a>
+   113→            ))}
+   114→          </nav>
+   115→          <button
+   116→            type="button"
+   117→            aria-label="منو"
+   118→            aria-expanded={menuOpen}
+   119→            onClick={() => setMenuOpen((v) => !v)}
+   120→            className="flex size-11 flex-col items-center justify-center gap-1.5 border border-line text-gold md:hidden"
+   121→          >
+   122→            <span
+   123→              className={`block h-px w-5 bg-gold transition-transform ${menuOpen ? "translate-y-[3.5px] rotate-45" : ""}`}
+   124→            />
+   125→            <span
+   126→              className={`block h-px w-5 bg-gold transition-transform ${menuOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`}
+   127→            />
+   128→          </button>
+   129→        </div>
+   130→      </header>
+   131→
+   132→      {/* منوی موبایل */}
+   133→      {menuOpen && (
+   134→        <motion.div
+   135→          initial={{ opacity: 0 }}
+   136→          animate={{ opacity: 1 }}
+   137→          className="fixed inset-0 z-[1500] flex flex-col items-center justify-center gap-7 bg-[rgba(4,4,10,.97)] backdrop-blur-2xl md:hidden"
+   138→        >
+   139→          {NAV.map((n, i) => (
+   140→            <motion.a
+   141→              key={n.id}
+   142→              href={`#${n.id}`}
+   143→              onClick={() => setMenuOpen(false)}
+   144→              initial={{ opacity: 0, y: 16 }}
+   145→              animate={{ opacity: 1, y: 0 }}
+   146→              transition={{ delay: 0.05 * i, duration: 0.4 }}
+   147→              className="font-sans text-3xl font-bold text-muted2 transition-colors hover:text-gold"
+   148→            >
+   149→              <span className="ml-3 font-sans text-xs text-gold/50">
+   150→                {(i + 1).toLocaleString("fa-IR", { minimumIntegerDigits: 2 })}
+   151→              </span>
+   152→              {n.label}
+   153→            </motion.a>
+   154→          ))}
+   155→        </motion.div>
+   156→      )}
+   157→
+   158→      {/* ═══ هیرو سینمایی ═══ */}
+   159→      <section
+   160→        id="hero"
+   161→        className="letterbox relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-bg"
+   162→      >
+   163→        <HeroBackdrop />
+   164→
+   165→        {/* اورورا — conic gradient چرخان */}
+   166→        <div className="aurora opacity-70" aria-hidden />
+   167→
+   168→        <div className="relative z-2 mx-auto max-w-[880px] px-6 py-24 text-center">
+   169→          {/* برچسب استودیو */}
+   170→          <motion.div
+   171→            initial={{ opacity: 0, y: 22 }}
+   172→            animate={{ opacity: 1, y: 0 }}
+   173→            transition={{ delay: 2.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+   174→            className="relative mb-8 inline-flex items-center gap-2 overflow-hidden rounded-full border border-[rgba(255,215,0,.22)] bg-[rgba(255,215,0,.06)] px-5 py-2 text-[0.78rem] tracking-[0.06em] text-[rgba(255,215,0,.85)]"
+   175→          >
+   176→            <span className="bdot-pulse size-1.5 rounded-full bg-gold" aria-hidden />
+   177→            استودیو شخصی تدوین و کارگردانی — از ۱۴۰۱
+   178→            <span
+   179→              className="pointer-events-none absolute top-0 -left-[100%] h-full w-1/2 bg-gradient-to-r from-transparent via-[rgba(255,215,0,.15)] to-transparent"
+   180→              style={{ animation: "bscan 3s linear infinite" }}
+   181→            />
+   182→          </motion.div>
+   183→
+   184→          {/* لوگو با حلقه‌های چرخان */}
+   185→          <motion.div
+   186→            initial={{ opacity: 0, y: 22 }}
+   187→            animate={{ opacity: 1, y: 0 }}
+   188→            transition={{ delay: 2.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+   189→            className="relative mx-auto mb-9 w-fit"
+   190→          >
+   191→            <span
+   192→              className="pointer-events-none absolute -inset-[22px] rounded-full border border-[rgba(255,215,0,.18)]"
+   193→              style={{ animation: "gr1 9s linear infinite" }}
+   194→            >
+   195→              <span className="absolute top-[-3px] left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_10px_rgba(255,215,0,.9)]" />
+   196→            </span>
+   197→            <span
+   198→              className="pointer-events-none absolute -inset-[38px] rounded-full border border-[rgba(255,215,0,.07)]"
+   199→              style={{ animation: "gr1 15s linear infinite reverse" }}
+   200→            />
+   201→            <Image
+   202→              src="/images/logo-mark.png"
+   203→              alt="نشان استودیو عیار"
+   204→              width={512}
+   205→              height={512}
+   206→              priority
+   207→              className="relative z-1 size-[clamp(72px,11vw,104px)] object-contain drop-shadow-[0_0_22px_rgba(255,180,60,.38)]"
+   208→            />
+   209→          </motion.div>
+   210→
+   211→          {/* تیتر با تایپ‌رایتر */}
+   212→          <motion.h1
+   213→            initial={{ opacity: 0, y: 22 }}
+   214→            animate={{ opacity: 1, y: 0 }}
+   215→            transition={{ delay: 2.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+   216→            className="font-sans text-[clamp(2rem,5.5vw,3.9rem)] leading-[1.3] font-bold text-[#efefef]"
+   217→          >
+   218→            <span className="block">من محمدحنان زارع هستم و</span>
+   219→            <Typewriter />
+   220→          </motion.h1>
+   221→
+   222→          <motion.p
+   223→            initial={{ opacity: 0, y: 22 }}
+   224→            animate={{ opacity: 1, y: 0 }}
+   225→            transition={{ delay: 2.55, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+   226→            className="mx-auto mt-5 max-w-[620px] text-[clamp(.9rem,2vw,1.12rem)] leading-[2] text-[rgba(200,200,215,.78)]"
+   227→          >
+   228→            اینجا تصویر مثل طلا عیار می‌شود؛ قاب‌به‌قاب و فریم‌به‌فریم. از تدوین نماهنگ تا طراحی
+   229→            هویت بصری و ساختن BozPoint با بیش از ۱۵ هزار کاربر — همه‌چیز از دستِ یک نفر، بدون
+   230→            واسطه.
+   231→          </motion.p>
+   232→
+   233→          <motion.div
+   234→            initial={{ opacity: 0, y: 22 }}
+   235→            animate={{ opacity: 1, y: 0 }}
+   236→            transition={{ delay: 2.7, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+   237→            className="mt-9 flex flex-wrap justify-center gap-4 max-[420px]:flex-col max-[420px]:items-center"
+   238→          >
+   239→            <a
+   240→              href="#videos"
+   241→              className="ctap-pulse relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-br from-[#ffd700] to-[#ffaa00] px-8 py-3 font-bold text-black shadow-[0_0_0_1px_rgba(255,215,0,.4),0_6px_32px_rgba(255,165,0,.32)] transition-transform duration-300 hover:-translate-y-1 hover:scale-[1.03]"
+   242→            >
+   243→              <span className="ctashine" aria-hidden />
+   244→              <Sparkles className="size-4" />
+   245→              تماشای نماهنگ‌ها
+   246→              <ArrowLeft className="size-4" />
+   247→            </a>
+   248→            <a
+   249→              href="#contact"
+   250→              className="inline-flex items-center rounded-full border-[1.5px] border-[rgba(255,215,0,.28)] bg-[rgba(255,255,255,.04)] px-8 py-3 font-bold text-[rgba(235,235,235,.9)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(255,215,0,.6)] hover:bg-[rgba(255,215,0,.09)] hover:text-gold"
+   251→            >
+   252→              قصه‌ات را بگو
+   253→            </a>
+   254→          </motion.div>
+   255→
+   256→          {/* خط اعتماد */}
+   257→          <motion.div
+   258→            initial={{ opacity: 0 }}
+   259→            animate={{ opacity: 1 }}
+   260→            transition={{ delay: 3, duration: 0.8 }}
+   261→            className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[0.78rem] text-[rgba(200,200,215,.55)]"
+   262→          >
+   263→            {["پاسخ زیر ۸ ساعت", "گفت‌وگوی اول رایگان", "قیمتِ شفاف و قطعی"].map((t) => (
+   264→              <span key={t} className="inline-flex items-center gap-1.5">
+   265→                <Check className="size-3.5 text-gold/80" />
+   266→                {t}
+   267→              </span>
+   268→            ))}
+   269→          </motion.div>
+   270→        </div>
+   271→
+   272→        {/* فلش اسکرول */}
+   273→        <motion.div
+   274→          className="fixed bottom-[calc(1.7rem+env(safe-area-inset-bottom,0px))] left-1/2 z-40 hidden -translate-x-1/2 md:block"
+   275→          initial={{ opacity: 0 }}
+   276→          animate={{ opacity: 1 }}
+   277→          transition={{ delay: 3.2, duration: 0.7 }}
+   278→          style={{ animation: "hnextPulse 2.2s ease-in-out 3.9s infinite" }}
+   279→          aria-hidden
+   280→        >
+   281→          <svg viewBox="0 0 24 24" fill="none" className="size-9 drop-shadow-[0_0_7px_rgba(255,215,0,.55)]">
+   282→            <path
+   283→              d="M4 8c4 5 6 8 8 8s4-3 8-8"
+   284→              stroke="#ffd700"
+   285→              strokeWidth="2.8"
+   286→              strokeLinecap="round"
+   287→              strokeLinejoin="round"
+   288→            />
+   289→          </svg>
+   290→        </motion.div>
+   291→      </section>
+   292→
+   293→      <main className="mx-auto w-[90%] max-w-[1300px] px-[15px] pt-16 pb-4">
+   294→        {/* ═══ ۱: خدمات ═══ */}
+   295→        <section id="services" className="mt-14 scroll-mt-24">
+   296→          <Reveal>
+   297→            <SectionHead
+   298→              label="خدمات"
+   299→              title="از ایده تا قابِ نهایی"
+   300→              desc="هر خدمت یک قول است؛ نه فقط خوش‌قاب، بلکه مؤثر — خروجی‌ای که به هدفِ کارت می‌رسد."
+   301→            />
+   302→          </Reveal>
+   303→          <div className="mt-8 grid grid-cols-2 gap-4 max-[720px]:gap-3 lg:grid-cols-4">
+   304→            {[
+   305→              {
+   306→                icon: Film,
+   307→                t: "تدوین نماهنگ",
+   308→                d: "ریتم، برش، رنگ. تدوینی که تماشاگر را تا فریمِ آخر روی صندلی نگه می‌دارد و قصه را روایت می‌کند.",
+   309→              },
+   310→              {
+   311→                icon: Palette,
+   312→                t: "طراحی بصری و پوستر",
+   313→                d: "هویتی که در بین هزار پوستر، یک قاب برای خودش می‌گیرد؛ از رنگ تا فونت، همه در خدمت پیام.",
+   314→              },
+   315→              {
+   316→                icon: Camera,
+   317→                t: "عکاسی و فیلم‌برداری",
+   318→                d: "قاب‌بندی با چشمِ کارگردان؛ نور و زاویه در خدمت قصه، نه صرفاً ثبتِ تصویر.",
+   319→              },
+   320→              {
+   321→                icon: Smartphone,
+   322→                t: "تولید محتوا و ریل",
+   323→                d: "محتوایی برای شبکه‌های اجتماعی که اسکرول را نگه می‌دارد؛ چون سه ثانیه‌ی اول، همه‌چیز است.",
+   324→              },
+   325→            ].map((s, i) => (
+   326→              <Reveal key={s.t} delay={0.07 * i}>
+   327→                <div
+   328→                  {...spot}
+   329→                  className="spot group relative h-full overflow-hidden rounded-[20px] border border-line bg-[rgba(255,255,255,.025)] p-6 transition-[border-color,translate] duration-400 hover:translate-y-[-6px] hover:border-lineh max-[400px]:p-4"
+   330→                >
+   331→                  <span className="num-grad pointer-events-none absolute top-3.5 left-4 font-sans text-[2.6rem] leading-none font-black select-none">
+   332→                    {(i + 1).toLocaleString("fa-IR", { minimumIntegerDigits: 2, useGrouping: false })}
+   333→                  </span>
+   334→                  <div className="relative z-1 mb-4 flex size-12 items-center justify-center rounded-[14px] border border-[rgba(255,215,0,.24)] bg-gradient-to-br from-[rgba(255,215,0,.16)] to-[rgba(255,140,0,.06)]">
+   335→                    <s.icon className="size-5 text-gold" />
+   336→                  </div>
+   337→                  <h3 className="relative z-1 font-sans text-base font-bold text-white">{s.t}</h3>
+   338→                  <p className="relative z-1 mt-2 text-[.87rem] leading-[1.85] text-muted2">{s.d}</p>
+   339→                  <span className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-b from-[rgba(255,215,0,.05)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+   340→                </div>
+   341→              </Reveal>
+   342→            ))}
+   343→          </div>
+   344→        </section>
+   345→
+   346→        {/* ═══ ۲: نماهنگ‌ها ═══ */}
+   347→        <section id="videos" className="mt-16 scroll-mt-24">
+   348→          <Reveal>
+   349→            <SectionHead
+   350→              label="نمونه‌کارها"
+   351→              title="هر نماهنگ، یک قصه است"
+   352→              desc="روی هر پوستر بزن تا داخل همین صفحه پخش شود؛ قاب‌ها خودشان از من حرف می‌زنند."
+   353→            />
+   354→          </Reveal>
+   355→
+   356→          {/* فیلتر دسته */}
+   357→          <Reveal delay={0.1}>
+   358→            <div className="mb-8 mt-6 flex flex-wrap justify-center gap-2.5">
+   359→              {(
+   360→                [
+   361→                  ["all", "همه"],
+   362→                  ["نماهنگ", "نماهنگ"],
+   363→                  ["تیزر", "تیزر"],
+   364→                ] as const
+   365→              ).map(([k, l]) => (
+   366→                <button
+   367→                  key={k}
+   368→                  type="button"
+   369→                  onClick={() => setFilter(k)}
+   370→                  aria-pressed={filter === k}
+   371→                  className={`inline-flex items-center gap-1.5 rounded-full border px-5 py-2 text-sm transition-all duration-300 ${
+   372→                    filter === k
+   373→                      ? "border-gold bg-gold font-bold text-black shadow-[0_8px_22px_rgba(255,215,0,.18)]"
+   374→                      : "border-line bg-[rgba(16,16,26,.8)] text-gold hover:border-lineh hover:shadow-[0_8px_22px_rgba(255,215,0,.1)]"
+   375→                  }`}
+   376→                >
+   377→                  {l}
+   378→                </button>
+   379→              ))}
+   380→            </div>
+   381→          </Reveal>
+   382→
+   383→          {/* گرید کارت‌ها */}
+   384→          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+   385→            {shown.map((v, i) => (
+   386→              <Reveal key={v.id} delay={0.06 * (i % 3)}>
+   387→                <button
+   388→                  type="button"
+   389→                  onClick={() => setPlaying(v)}
+   390→                  {...tilt}
+   391→                  {...spot}
+   392→                  className="spot tilt group relative block w-full overflow-hidden rounded-[20px] border border-line bg-gradient-to-b from-[rgba(255,255,255,.025)] to-[rgba(255,255,255,.01)] text-right transition-[border-color,box-shadow] duration-300 hover:border-lineh hover:shadow-[0_14px_40px_rgba(0,0,0,.45)]"
+   393→                  aria-label={`پخش ${v.title}`}
+   394→                >
+   395→                  <div className="relative aspect-video overflow-hidden">
+   396→                    <Image
+   397→                      src={v.poster}
+   398→                      alt={`پوستر ${v.title} — ${v.tagline}`}
+   399→                      fill
+   400→                      priority={i === 0}
+   401→                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+   402→                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+   403→                    />
+   404→                    <span
+   405→                      className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+   406→                      aria-hidden
+   407→                    />
+   408→                    {v.driveUrl && (
+   409→                      <span className="absolute top-3 right-3 z-2 inline-flex items-center gap-1.5 rounded-full border border-[rgba(255,215,0,.25)] bg-black/60 px-3 py-1 text-[0.65rem] text-gold backdrop-blur-sm">
+   410→                        <span className="bdot-pulse size-1.5 rounded-full bg-gold" aria-hidden />
+   411→                        قابل پخش
+   412→                      </span>
+   413→                    )}
+   414→                    {v.category === "تیزر" && (
+   415→                      <span className="absolute top-3 left-3 z-2 rounded-full border border-[rgba(255,255,255,.14)] bg-black/60 px-3 py-1 text-[0.65rem] text-[rgba(235,235,240,.75)] backdrop-blur-sm">
+   416→                        تیزر
+   417→                      </span>
+   418→                    )}
+   419→                    {/* دکمه پخش وسط */}
+   420→                    <span className="absolute inset-0 z-2 flex items-center justify-center">
+   421→                      <span className="flex size-14 items-center justify-center rounded-full border border-[rgba(255,215,0,.7)] bg-black/40 backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:border-transparent group-hover:bg-gradient-to-br group-hover:from-[#ffd700] group-hover:to-[#ff9a00]">
+   422→                        <Play className="size-5 -translate-x-[2px] fill-white text-white transition-colors group-hover:fill-black group-hover:text-black" />
+   423→                      </span>
+   424→                    </span>
+   425→                  </div>
+   426→                  <div className="flex items-center justify-between bg-black/55 px-4 py-3 backdrop-blur-sm">
+   427→                    <span className="font-sans text-[0.92rem] font-bold text-white">{v.title}</span>
+   428→                    <span className="text-[0.68rem] text-muted2">{v.year}</span>
+   429→                  </div>
+   430→                </button>
+   431→              </Reveal>
+   432→            ))}
+   433→          </div>
+   434→        </section>
+   435→
+   436→        {/* ═══ ۳: قبل و بعد ═══ */}
+   437→        <section className="mt-16">
+   438→          <Reveal>
+   439→            <SectionHead
+   440→              label="رنگ و ریتم"
+   441→              title="یک قاب، دو سرنوشت"
+   442→              desc="دستگیره را بکش و ببین نور و رنگ چطور جانِ دوباره به قاب می‌دهند — این همان کاری است که با ویدیوهایت می‌کنم."
+   443→            />
+   444→          </Reveal>
+   445→          <Reveal delay={0.1}>
+   446→            <BeforeAfter before="/images/poster-shabgard.png" after="/images/poster-shabgard.png" />
+   447→          </Reveal>
+   448→        </section>
+   449→
+   450→        {/* ═══ ۴: فرآیند کار ═══ */}
+   451→        <section className="mt-16">
+   452→          <Reveal>
+   453→            <SectionHead
+   454→              label="فرآیند"
+   455→              title="از گفت‌وگو تا تحویل، چهار قدم"
+   456→              desc="مسیر هر پروژه شفاف است؛ می‌دانی در هر قدم کجای کار هستی."
+   457→            />
+   458→          </Reveal>
+   459→          <div className="mt-8 grid gap-4 lg:grid-cols-4">
+   460→            {[
+   461→              {
+   462→                t: "شنیدن",
+   463→                d: "قصه‌ات را کامل می‌شنوم؛ هدف، مخاطب و حال‌وهوای کار را می‌فهمم.",
+   464→              },
+   465→              {
+   466→                t: "پیشنهاد",
+   467→                d: "ایده، زمان‌بندی و قیمتِ شفاف — بدون معما، بدون هزینه‌ی پنهان.",
+   468→              },
+   469→              {
+   470→                t: "ساختن",
+   471→                d: "قاب‌به‌قاب با وسواسِ تدوینگر؛ در هر نسخه، در جریان کار هستی.",
+   472→              },
+   473→              {
+   474→                t: "تحویل",
+   475→                d: "خروجی آماده‌ی پخش در همه‌ی پلتفرم‌ها — و بعد از تحویل هم پشتیبانت هستم.",
+   476→              },
+   477→            ].map((p, i) => (
+   478→              <Reveal key={p.t} delay={0.07 * i}>
+   479→                <div
+   480→                  {...spot}
+   481→                  className="spot relative h-full rounded-[14px] border border-line bg-[rgba(255,255,255,.025)] p-5 transition-[border-color] duration-300 hover:border-lineh"
+   482→                >
+   483→                  <div className="mb-3 flex items-center gap-3">
+   484→                    <span className="conic-frame flex size-10 shrink-0 items-center justify-center rounded-full bg-[#08080e] font-sans text-base font-bold text-gold">
+   485→                      {(i + 1).toLocaleString("fa-IR")}
+   486→                    </span>
+   487→                    {i < 3 && (
+   488→                      <span className="hidden h-px flex-1 bg-gradient-to-l from-[rgba(255,215,0,.25)] to-transparent lg:block" aria-hidden />
+   489→                    )}
+   490→                  </div>
+   491→                  <h3 className="font-sans text-base font-bold text-white">{p.t}</h3>
+   492→                  <p className="mt-2 text-[.87rem] leading-[1.85] text-muted2">{p.d}</p>
+   493→                </div>
+   494→              </Reveal>
+   495→            ))}
+   496→          </div>
+   497→        </section>
+   498→
+   499→        {/* ═══ ۵: آمار ═══ */}
+   500→        <section className="mt-16">
+   501→          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+   502→            {[
+   503→              { icon: Users, count: 15000, suffix: "+", lbl: "کاربرِ محصولی که از صفر ساختم" },
+   504→              { icon: Layers, count: 10, suffix: "+", lbl: "نماهنگ و تدوینِ منتشرشده" },
+   505→              { icon: CalendarCheck, count: 3, suffix: "+", lbl: "سال ساختنِ بی‌وقفه" },
+   506→              { icon: Zap, count: 8, prefix: "زیر ", suffix: "ساعت", lbl: "سقفِ زمان پاسخ به پیام‌ها" },
+   507→            ].map((s, i) => (
+   508→              <Reveal key={s.lbl} delay={0.07 * i}>
+   509→                <div
+   510→                  {...spot}
+   511→                  className="spot group relative h-full overflow-hidden rounded-[20px] border border-line bg-[rgba(255,255,255,.025)] px-4 py-7 text-center transition-[border-color,translate] duration-300 hover:translate-y-[-6px] hover:border-lineh hover:shadow-[0_16px_40px_rgba(0,0,0,.35)] max-[400px]:px-3"
+   512→                >
+   513→                  <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-xl border border-[rgba(255,215,0,.18)] bg-[rgba(255,215,0,.08)]">
+   514→                    <s.icon className="size-5 text-gold opacity-75" />
+   515→                  </div>
+   516→                  <div className="bg-gradient-to-br from-white to-[#ffe9a8] bg-clip-text font-sans text-[2.2rem] leading-[1.1] font-black text-transparent max-[720px]:text-[1.8rem]">
+   517→                    <CountUp to={s.count} suffix={s.suffix} prefix={s.prefix} />
+   518→                  </div>
+   519→                  <div className="mt-2 text-[.85rem] leading-6 text-muted2">{s.lbl}</div>
+   520→                </div>
+   521→              </Reveal>
+   522→            ))}
+   523→          </div>
+   524→        </section>
+   525→
+   526→        {/* ═══ ۶: چرا من ═══ */}
+   527→        <section className="mt-16">
+   528→          <Reveal>
+   529→            <SectionHead
+   530→              label="چرا عیار؟"
+   531→              title="تفاوت از همان فریمِ اول پیدا است"
+   532→              desc="من با پروژه‌ها مثل جواهرساز با طلا رفتار می‌کنم: سنجیدن، پرداخت، عیارسنجی."
+   533→            />
+   534→          </Reveal>
+   535→          <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 max-[400px]:grid-cols-1">
+   536→            {[
+   537→              {
+   538→                icon: Gem,
+   539→                t: "وسواسِ عیار",
+   540→                d: "طلا را با عیارش می‌سنجند؛ من هر فریم را با همان وسواس. تا قاب راضی‌کننده نشود، جایی ندارد.",
+   541→              },
+   542→              {
+   543→                icon: MessageCircleMore,
+   544→                t: "گفت‌وگوی شفاف",
+   545→                d: "در همه‌ی مراحل در جریان کار هستی؛ نسخه‌های میانی، پرسش‌ها و تصمیم‌ها — همه رو و پیداست.",
+   546→              },
+   547→              {
+   548→                icon: Clock,
+   549→                t: "قراری که پای آن می‌مانم",
+   550→                d: "زمان‌بندی از روزِ اول مشخص است و به آن پایبند می‌مانم؛ تعهد، بخشی از کیفیت است.",
+   551→              },
+   552→              {
+   553→                icon: Headset,
+   554→                t: "بعد از تحویل هم",
+   555→                d: "کار من با تحویل فایل تمام نمی‌شود؛ اصلاح‌های بعدی و راهنمایی انتشار هم با من.",
+   556→              },
+   557→            ].map((w, i) => (
+   558→              <Reveal key={w.t} delay={0.07 * i}>
+   559→                <div
+   560→                  {...spot}
+   561→                  className="spot relative h-full overflow-hidden rounded-[18px] border border-line bg-[rgba(255,255,255,.025)] p-6 transition-[border-color,translate] duration-300 hover:translate-y-[-6px] hover:border-lineh max-[720px]:p-4"
+   562→                >
+   563→                  <div className="mb-4 flex size-11 items-center justify-center rounded-xl border border-[rgba(255,215,0,.22)] bg-gradient-to-br from-[rgba(255,215,0,.16)] to-[rgba(255,140,0,.05)]">
+   564→                    <w.icon className="size-5 text-gold" />
+   565→                  </div>
+   566→                  <h3 className="font-sans text-base font-bold text-white">{w.t}</h3>
+   567→                  <p className="mt-2 text-[.87rem] leading-[1.85] text-muted2">{w.d}</p>
+   568→                </div>
+   569→              </Reveal>
+   570→            ))}
+   571→          </div>
+   572→        </section>
+   573→
+   574→        {/* ═══ ۷: درباره من ═══ */}
+   575→        <section id="about" className="mt-16 scroll-mt-24">
+   576→          <Reveal>
+   577→            <SectionHead label="درباره من" title="هنرمندی که مهندسی هم می‌فهمد" />
+   578→          </Reveal>
+   579→          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+   580→            <Reveal>
+   581→              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] border border-line">
+   582→                <Image
+   583→                  src="/images/portrait-editor.png"
+   584→                  alt="محمدحنان زارع در اتاق تدوین استودیو عیار"
+   585→                  fill
+   586→                  sizes="(max-width: 1024px) 100vw, 500px"
+   587→                  className="object-cover"
+   588→                />
+   589→                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" aria-hidden />
+   590→                <div className="absolute right-4 bottom-4 flex items-center gap-2 text-[0.7rem] text-muted2">
+   591→                  <span className="bdot-pulse size-1.5 rounded-full bg-gold" aria-hidden />
+   592→                  اتاق تدوین — استودیو عیار
+   593→                </div>
+   594→              </div>
+   595→            </Reveal>
+   596→
+   597→            <div>
+   598→              <Reveal delay={0.1}>
+   599→                <p className="max-w-[560px] leading-[1.9] text-muted2">
+   600→                  من محمدحنان زارع هستم؛ تدوینگر و کارگردان نماهنگ. استودیو عیار استودیوی شخصی من
+   601→                  است — نه تیم، نه آژانس. هر کاری که از اینجا بیرون می‌رود، از ایده تا آخرین تنظیم
+   602→                  رنگ، دستِ خودم است.
+   603→                </p>
+   604→                <p className="mt-3 max-w-[560px] leading-[1.9] text-muted2">
+   605→                  در این مسیر BozPoint را از صفر ساختم و امروز بیش از ۱۵ هزار نفر از آن استفاده
+   606→                  می‌کنند. حالا کنار تصویر، پایتون، هوش مصنوعی و تحلیل داده یاد می‌گیرم تا آثارم را
+   607→                  با داده بفهمم و بهتر بسازم.
+   608→                </p>
+   609→
+   610→                {/* نقل‌قول */}
+   611→                <blockquote className="gold-hairline relative mt-6 max-w-[560px] rounded-[18px] px-6 py-5">
+   612→                  <Quote className="absolute top-4 right-5 size-7 text-gold/30" aria-hidden />
+   613→                  <p className="font-sans text-[0.98rem] leading-8 font-bold text-[rgba(240,240,245,.9)]">
+   614→                    تا قاب راضی‌کننده نشود، جایی ندارد — هر فریم باید به عیارِ طلا برسد.
+   615→                  </p>
+   616→                </blockquote>
+   617→              </Reveal>
+   618→
+   619→              {/* تایم‌لاین */}
+   620→              <div className="relative mt-8 pr-8">
+   621→                <span
+   622→                  className="absolute top-0 bottom-0 right-0 w-0.5 bg-gradient-to-b from-transparent via-[rgba(255,215,0,.25)] to-transparent"
+   623→                  aria-hidden
+   624→                />
+   625→                {[
+   626→                  ["اکنون", "تدوین و کارگردانی نماهنگ در استودیوی شخصی عیار"],
+   627→                  ["مداوم", "بنیان‌گذار استودیو عیار — هویت بصری و تولید تصویر"],
+   628→                  ["مداوم", "ساخت و توسعه‌ی BozPoint — بیش از ۱۵ هزار کاربر"],
+   629→                  ["در حال یادگیری", "پایتون، هوش مصنوعی و تحلیل داده"],
+   630→                ].map(([y, d]) => (
+   631→                  <Reveal key={d} y={14}>
+   632→                    <div className="relative mb-6">
+   633→                      <span
+   634→                        className="absolute top-1 -right-[2.28rem] size-3.5 rounded-full border-2 border-gold bg-bg shadow-[0_0_10px_rgba(255,215,0,.35)]"
+   635→                        aria-hidden
+   636→                      />
+   637→                      <span className="mb-1 inline-block rounded-full border border-[rgba(255,215,0,.25)] bg-[rgba(255,215,0,.1)] px-2.5 py-0.5 text-[0.75rem] text-gold">
+   638→                        {y}
+   639→                      </span>
+   640→                      <p className="text-sm leading-[1.85] text-muted2">{d}</p>
+   641→                    </div>
+   642→                  </Reveal>
+   643→                ))}
+   644→              </div>
+   645→
+   646→              {/* ابزارها */}
+   647→              <Reveal delay={0.15}>
+   648→                <div className="mt-4 flex flex-wrap gap-2.5">
+   649→                  {[
+   650→                    { icon: Film, t: "Premiere Pro" },
+   651→                    { icon: PenTool, t: "هویت بصری" },
+   652→                    { icon: Code2, t: "Python" },
+   653→                    { icon: Bot, t: "AI" },
+   654→                    { icon: BarChart3, t: "Data" },
+   655→                  ].map((tag) => (
+   656→                    <span
+   657→                      key={tag.t}
+   658→                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-[rgba(255,215,0,.04)] px-4 py-2 text-xs text-muted2 transition-colors hover:border-lineh hover:text-gold"
+   659→                    >
+   660→                      <tag.icon className="size-3.5 text-gold" />
+   661→                      {tag.t}
+   662→                    </span>
+   663→                  ))}
+   664→                </div>
+   665→              </Reveal>
+   666→            </div>
+   667→          </div>
+   668→        </section>
+   669→
+   670→        {/* ═══ ۸: پرسش‌های پرتکرار ═══ */}
+   671→        <section id="faq" className="mt-16 scroll-mt-24">
+   672→          <Reveal>
+   673→            <SectionHead
+   674→              label="پرسش‌های پرتکرار"
+   675→              title="هر چه احتمالاً می‌پرسی"
+   676→              desc="اگر جوابِ سؤالت اینجا نبود، یک پیام بفرست؛ زیر ۸ ساعت جواب می‌دهم."
+   677→            />
+   678→          </Reveal>
+   679→          <Reveal delay={0.08}>
+   680→            <div className="mx-auto mt-8 max-w-[760px]">
+   681→              <Accordion type="single" collapsible className="w-full">
+   682→                {[
+   683→                  {
+   684→                    q: "یک نماهنگ چقدر زمان می‌برد؟",
+   685→                    a: "بسته به ایده و مدت، معمولاً بین یک تا سه هفته. از نخستین گفت‌وگو، زمان دقیق را قبل از شروع مشخص می‌کنم و به آن پایبند می‌مانم.",
+   686→                  },
+   687→                  {
+   688→                    q: "قیمت‌ها چطور محاسبه می‌شود؟",
+   689→                    a: "پروژه‌محور، نه ساعتی. بعد از شنیدن قصه‌ات، پیشنهاد شفاف با قیمتِ قطعی می‌دهم — بدون هزینه‌ی پنهان و بدون معما.",
+   690→                  },
+   691→                  {
+   692→                    q: "فقط نماهنگ می‌سازی؟",
+   693→                    a: "نه؛ تدوین هر نوع ویدیو، ریل و تیزر تبلیغاتی، موشن گرافیک، پوستر و هویت بصری هم بخشی از کارهای روزانه‌ی استودیو است.",
+   694→                  },
+   695→                  {
+   696→                    q: "فرآیند همکاری چطور پیش می‌رود؟",
+   697→                    a: "چهار قدم: شنیدن، پیشنهاد، ساختن، تحویل. در تمام مسیر در جریان کار هستی و نسخه‌های میانی را می‌بینی.",
+   698→                  },
+   699→                  {
+   700→                    q: "از کجا شروع کنیم؟",
+   701→                    a: "از فرم پایین صفحه یا شبکه‌های اجتماعی. کمتر از ۸ ساعت جواب می‌دهم؛ گفت‌وگوی اول کاملاً رایگان است.",
+   702→                  },
+   703→                ].map((f, i) => (
+   704→                  <AccordionItem
+   705→                    key={f.q}
+   706→                    value={`faq-${i}`}
+   707→                    className="mb-3 rounded-[16px] border border-line bg-[rgba(255,255,255,.02)] px-5 transition-colors data-[state=open]:border-lineh"
+   708→                  >
+   709→                    <AccordionTrigger className="py-4 text-right font-sans text-[0.95rem] font-bold text-white hover:no-underline hover:text-gold">
+   710→                      <span className="inline-flex items-center gap-3">
+   711→                        <span className="text-[0.7rem] text-gold/50">
+   712→                          {(i + 1).toLocaleString("fa-IR", { minimumIntegerDigits: 2 })}
+   713→                        </span>
+   714→                        {f.q}
+   715→                      </span>
+   716→                    </AccordionTrigger>
+   717→                    <AccordionContent className="pb-5 leading-[1.95] text-muted2">
+   718→                      {f.a}
+   719→                    </AccordionContent>
+   720→                  </AccordionItem>
+   721→                ))}
+   722→              </Accordion>
+   723→            </div>
+   724→          </Reveal>
+   725→        </section>
+   726→
+   727→        {/* ═══ ۹: CTA نهایی ═══ */}
+   728→        <Reveal className="mt-20">
+   729→          <div className="conic-frame relative overflow-hidden rounded-[32px] bg-[radial-gradient(circle_at_30%_20%,rgba(255,215,0,.06),transparent_55%),radial-gradient(circle_at_75%_85%,rgba(255,140,0,.05),transparent_55%),rgba(255,215,0,.02)] px-8 py-16 text-center max-[720px]:px-6 max-[720px]:py-12">
+   730→            <span
+   731→              className="pointer-events-none absolute inset-0 z-0"
+   732→              style={{
+   733→                backgroundImage:
+   734→                  "linear-gradient(rgba(255,215,0,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,215,0,.035) 1px, transparent 1px)",
+   735→                backgroundSize: "42px 42px",
+   736→                maskImage: "radial-gradient(ellipse 80% 70% at 50% 50%, black 20%, transparent 100%)",
+   737→                WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 50%, black 20%, transparent 100%)",
+   738→              }}
+   739→              aria-hidden
+   740→            />
+   741→            <div className="relative z-1 flex flex-col items-center">
+   742→              <div className="hs-label mx-auto justify-center">
+   743→                <span className="bdot" />
+   744→                شروع همکاری
+   745→              </div>
+   746→              <h2 className="font-sans text-[clamp(1.5rem,4vw,2.6rem)] font-bold text-[#efefef]">
+   747→                قصه‌ی بعدی، <span className="gold-shimmer">قصه‌ی توست</span>
+   748→              </h2>
+   749→              <p className="mt-3 text-[.95rem] leading-8 text-muted2">
+   750→                یک پیام بفرست؛ بقیه‌اش با من — از ایده تا قابِ نهایی.
+   751→              </p>
+   752→              <a
+   753→                href="#contact"
+   754→                className="ctap-pulse relative mt-7 inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-br from-[#ffd700] to-[#ffaa00] px-8 py-3 font-bold text-black shadow-[0_4px_28px_rgba(255,165,0,.3)] transition-transform duration-300 hover:-translate-y-1 hover:scale-[1.03]"
+   755→              >
+   756→                <span className="ctashine" aria-hidden />
+   757→                <Sparkles className="size-4" />
+   758→                همین حالا شروع کن
+   759→                <ArrowLeft className="size-4" />
+   760→              </a>
+   761→            </div>
+   762→          </div>
+   763→        </Reveal>
+   764→      </main>
+   765→
+   766→      {/* ═══ ۱۰: تماس ═══ */}
+   767→      <section id="contact" className="mx-auto w-[90%] max-w-[1300px] scroll-mt-24 px-[15px] pt-20">
+   768→        <Reveal>
+   769→          <SectionHead
+   770→            label="تماس"
+   771→            title="بیا قصه‌ات را شروع کنیم"
+   772→            desc="هر کدام از این مسیرها را که راحت‌تری انتخاب کن؛ برای همه‌شان یک نفر هستم: خودم."
+   773→          />
+   774→        </Reveal>
+   775→
+   776→        {/* کارت‌های ارتباط */}
+   777→        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+   778→          {[
+   779→            {
+   780→              icon: "/images/icon-instagram.png",
+   781→              t: "اینستاگرام",
+   782→              d: "پشت‌صحنه‌ها و نکات تدوین؛ دایرکت باز است",
+   783→              v: "دایرکت بده",
+   784→              href: "https://instagram.com/studio.ayar",
+   785→            },
+   786→            {
+   787→              icon: "/images/icon-eitaa.png",
+   788→              t: "ایتا",
+   789→              d: "کانال استودیو عیار؛ نمونه‌کارهای تازه",
+   790→              v: "عضویت",
+   791→              href: "https://eitaa.com/AyarStudio",
+   792→            },
+   793→            {
+   794→              icon: "/images/icon-aparat.png",
+   795→              t: "آپارات",
+   796→              d: "آرشیو کامل نماهنگ‌ها و تیزرها",
+   797→              v: "تماشا",
+   798→              href: "https://aparat.com/AyarStudio",
+   799→            },
+   800→          ].map((m, i) => (
+   801→            <Reveal key={m.t} delay={0.08 * i}>
+   802→              <div
+   803→                {...spot}
+   804→                className="spot flex items-center justify-between gap-4 rounded-2xl border border-[rgba(255,255,255,.04)] bg-[rgba(0,0,0,.3)] px-5 py-4 transition-colors hover:border-[rgba(255,215,0,.15)] hover:bg-[rgba(255,215,0,.025)]"
+   805→              >
+   806→                <div className="flex items-center gap-3">
+   807→                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[rgba(255,215,0,.22)] bg-[rgba(255,215,0,.08)]">
+   808→                    <Image
+   809→                      src={m.icon}
+   810→                      alt={`نشان ${m.t}`}
+   811→                      width={256}
+   812→                      height={256}
+   813→                      className="size-4 object-contain opacity-90"
+   814→                    />
+   815→                  </span>
+   816→                  <div>
+   817→                    <span className="block font-sans text-[0.95rem] font-bold text-white">{m.t}</span>
+   818→                    <span className="block text-xs text-muted2">{m.d}</span>
+   819→                  </div>
+   820→                </div>
+   821→                <a
+   822→                  href={m.href}
+   823→                  target="_blank"
+   824→                  rel="noopener noreferrer"
+   825→                  className="min-w-[96px] shrink-0 rounded-full border border-gold bg-[rgba(255,215,0,.1)] px-4 py-1.5 text-center text-[0.8rem] text-gold transition-colors hover:bg-gold hover:text-black"
+   826→                >
+   827→                  {m.v}
+   828→                </a>
+   829→              </div>
+   830→            </Reveal>
+   831→          ))}
+   832→        </div>
+   833→
+   834→        <div className="mt-8 flex justify-center pb-4">
+   835→          <ContactForm />
+   836→        </div>
+   837→      </section>
+   838→
+   839→      {/* ═══ فوتر ═══ */}
+   840→      <footer className="relative mt-auto overflow-hidden border-t border-line bg-gradient-to-b from-[#080812] to-bg pb-[calc(22px+env(safe-area-inset-bottom,0px))] pt-14">
+   841→        <span className="absolute top-0 right-0 left-0 h-px bg-gradient-to-r from-transparent via-[rgba(255,215,0,.35)] to-transparent" aria-hidden />
+   842→        <div className="mx-auto flex max-w-[1200px] flex-col items-center px-5 text-center">
+   843→          <a href="#hero" aria-label="استودیو عیار — خانه" className="logo-glow inline-block">
+   844→            <Image
+   845→              src="/images/logo-horizontal.png"
+   846→              alt="استودیو عیار"
+   847→              width={1022}
+   848→              height={221}
+   849→              className="h-auto w-[min(250px,62vw)] object-contain"
+   850→            />
+   851→          </a>
+   852→          <p className="mt-2.5 max-w-[540px] text-[0.92rem] leading-7 text-[#aaa]">
+   853→            استودیو عیار؛ جایی که تصویر به عیارِ طلا می‌رسد.
+   854→          </p>
+   855→
+   856→          <div className="mt-5 flex gap-3">
+   857→            {[
+   858→              { l: "اینستاگرام", icon: "/images/icon-instagram.png", href: "https://instagram.com/studio.ayar" },
+   859→              { l: "آپارات", icon: "/images/icon-aparat.png", href: "https://aparat.com/AyarStudio" },
+   860→              { l: "ایتا", icon: "/images/icon-eitaa.png", href: "https://eitaa.com/AyarStudio" },
+   861→            ].map((s) => (
+   862→              <a
+   863→                key={s.l}
+   864→                href={s.href}
+   865→                target="_blank"
+   866→                rel="noopener noreferrer"
+   867→                className="group flex size-11 items-center justify-center rounded-[13px] border border-line bg-[rgba(0,0,0,.35)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:bg-[rgba(255,215,0,.08)] hover:shadow-[0_6px_20px_rgba(255,215,0,.16)]"
+   868→                aria-label={s.l}
+   869→              >
+   870→                <Image
+   871→                  src={s.icon}
+   872→                  alt={s.l}
+   873→                  width={256}
+   874→                  height={256}
+   875→                  className="size-[22px] object-contain opacity-80 transition-all duration-300 group-hover:scale-[1.12] group-hover:opacity-100 group-hover:drop-shadow-[0_0_8px_rgba(255,215,0,.65)]"
+   876→                />
+   877→              </a>
+   878→            ))}
+   879→          </div>
+   880→
+   881→          <div className="mt-10 flex w-full flex-wrap justify-center gap-x-12 gap-y-6 text-right">
+   882→            {[
+   883→              {
+   884→                h: "دسترسی سریع",
+   885→                links: [
+   886→                  ["#hero", "خانه"],
+   887→                  ["#videos", "نماهنگ‌ها"],
+   888→                  ["#services", "خدمات"],
+   889→                  ["#faq", "پرسش‌ها"],
+   890→                  ["#contact", "تماس"],
+   891→                ],
+   892→              },
+   893→              {
+   894→                h: "کارهایی که می‌کنم",
+   895→                links: [
+   896→                  ["#services", "تدوین نماهنگ"],
+   897→                  ["#services", "عکاسی و فیلم‌برداری"],
+   898→                  ["#services", "هویت بصری"],
+   899→                  ["#services", "تولید محتوا"],
+   900→                ],
+   901→              },
+   902→              {
+   903→                h: "شبکه‌های اجتماعی",
+   904→                links: [
+   905→                  ["https://instagram.com/studio.ayar", "اینستاگرام"],
+   906→                  ["https://aparat.com/AyarStudio", "آپارات"],
+   907→                  ["https://eitaa.com/AyarStudio", "ایتا"],
+   908→                ],
+   909→              },
+   910→            ].map((col) => (
+   911→              <div key={col.h} className="min-w-[150px] flex-1 text-center">
+   912→                <h4 className="relative mb-4 inline-block text-[1.05rem] font-bold text-gold">
+   913→                  {col.h}
+   914→                  <span className="absolute -bottom-1.5 right-0 h-0.5 w-[35%] rounded bg-gradient-to-l from-gold to-transparent" aria-hidden />
+   915→                </h4>
+   916→                <ul className="list-none">
+   917→                  {col.links.map(([href, l]) => (
+   918→                    <li key={l} className="mb-2">
+   919→                      <a
+   920→                        href={href}
+   921→                        className="relative text-[0.87rem] text-[#aaa] transition-all duration-300 hover:pr-1.5 hover:text-gold"
+   922→                      >
+   923→                        {l}
+   924→                      </a>
+   925→                    </li>
+   926→                  ))}
+   927→                </ul>
+   928→              </div>
+   929→            ))}
+   930→          </div>
+   931→
+   932→          <button
+   933→            type="button"
+   934→            aria-label="بازگشت به بالا"
+   935→            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+   936→            className="my-5 flex size-12 items-center justify-center rounded-full border border-gold bg-[rgba(18,18,26,.9)] text-gold shadow-[0_2px_12px_rgba(0,0,0,.4)] transition-all duration-300 hover:-translate-y-1.5 hover:bg-gold hover:text-black hover:shadow-[0_0_22px_rgba(255,215,0,.42)]"
+   937→          >
+   938→            <ArrowUp className="size-5" />
+   939→          </button>
+   940→
+   941→          <div className="w-full border-t border-[rgba(255,255,255,.07)] pt-5">
+   942→            <p className="text-[0.83rem] text-[#555]">
+   943→              تمامی حقوق برای <span className="text-gold">استودیو عیار — محمدحنان زارع</span> محفوظ
+   944→              است © ۱۴۰۴
+   945→            </p>
+   946→          </div>
+   947→        </div>
+   948→      </footer>
+   949→
+   950→      <VideoPlayer video={playing} open={!!playing} onOpenChange={(v) => !v && setPlaying(null)} />
+   951→    </div>
+   952→  );
+   953→}
+   954→
+   955→/** نوار پیشرفت اسکرول */
+   956→function ScrollProgress() {
+   957→  const ref = useRef<HTMLDivElement>(null);
+   958→
+   959→  useEffect(() => {
+   960→    const onScroll = () => {
+   961→      const h = document.documentElement;
+   962→      const max = h.scrollHeight - h.clientHeight;
+   963→      if (ref.current) ref.current.style.width = `${max > 0 ? (h.scrollTop / max) * 100 : 0}%`;
+   964→    };
+   965→    window.addEventListener("scroll", onScroll, { passive: true });
+   966→    onScroll();
+   967→    return () => window.removeEventListener("scroll", onScroll);
+   968→  }, []);
+   969→
+   970→  return <div ref={ref} id="scroll-progress" style={{ width: 0 }} aria-hidden />;
+   971→}
+   972→

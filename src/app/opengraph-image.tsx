@@ -114,7 +114,7 @@ export default async function OpenGraphImage() {
         </div>
 
         <div style={{ marginTop: 16, display: "flex" }}>
-          <FaWords words={["محمدحنان", "زارع"]} size={30} color="#8888a0" gap={14} />
+          <FaWords words={["خلق", "تصویر", "ماندگار"]} size={30} color="#8888a0" gap={14} />
         </div>
 
         {/* خط تزئینی پایین */}
