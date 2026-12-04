@@ -7,9 +7,9 @@ import Link from "next/link";
  * لوگو + تگ‌لاین + سوشال‌ها + سه ستون + بازگشت به بالا + کپی‌رایت ۱۴۰۵
  */
 const SOCIALS = [
-  { l: "آپارات", icon: "/images/icon-aparat.png", href: "https://aparat.com/AyarStudio" },
-  { l: "ایتا", icon: "/images/icon-eitaa.png", href: "https://eitaa.com/AyarStudio" },
-  { l: "اینستاگرام", icon: "/images/icon-instagram.png", href: "https://instagram.com/studio.ayar" },
+  { l: "آپارات", icon: "/uploads/icon-aparat.png", href: "https://aparat.com/AyarStudio" },
+  { l: "ایتا", icon: "/uploads/icon-eitaa.png", href: "https://eitaa.com/AyarStudio" },
+  { l: "اینستاگرام", icon: "/uploads/icon-instagram.png", href: "https://instagram.com/studio.ayar" },
 ];
 
 const COLS: { h: string; links: [string, string][] }[] = [
@@ -48,7 +48,7 @@ export function Footer() {
           <div className="footer-logo">
             { }
             <img
-              src="/images/logo-horizontal.png"
+              src="/uploads/logo-horizontal.png"
               alt="استودیو عیار"
               className="footer-logo-img"
             />

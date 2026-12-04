@@ -23,7 +23,7 @@ export function Header() {
         <div className="logo">
           <Link href="/" aria-label="استودیو عیار — خانه">
             { }
-            <img src="/images/logo-horizontal.png" alt="استودیو عیار" />
+            <img src="/uploads/logo-horizontal.png" alt="استودیو عیار" />
           </Link>
         </div>
         <nav className="desktop-nav" aria-label="ناوبری اصلی">

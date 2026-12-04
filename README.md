@@ -1,0 +1,166 @@
+# استودیو عیار | Ayar Studio
+
+وب‌سایت رسمی **استودیو عیار** — «خلق تصویر ماندگار».
+ساخته‌شده با **Next.js 16 (App Router) + TypeScript + Tailwind CSS 4** — فول‌RTL، فارسی، موبایل‌فرست.
+
+---
+
+## ✨ امکانات
+
+- هیروی سینمایی (کانواس ذرات، پارالاکس، تایپ‌رایتر) + اینتروی لوگو
+- شوکیس تمام‌عرض نماهنگ‌ها با پخش مستقیم ویدیو و فریم‌های فیلمی
+- صفحه‌ی نمونه‌کارها + گالری با جستجو، فیلتر دسته‌بندی و گرید میسونری
+- دسته‌بندی‌ها، آمار، نظرات مشتریان، سوالات متداول، ثبت سفارش
+- **لایه‌ی سازگاری با آپلودی‌ها** — خواندن مستقیم رسانه‌ها از پوشه‌ی آپلود هاست شما
+
+## 🗂 ساختار پروژه
+
+```
+src/
+  app/            صفحات (App Router) + API
+    api/uploads/  ← لایه‌ی خواندن آپلودی‌ها (مهم!)
+  components/ayar/  کامپوننت‌های سایت
+  data/ayar.ts    داده‌ی نمونه‌کارها
+  lib/            db (Prisma) + utils
+prisma/           اسکیمای دیتابیس (SQLite)
+public/           assets استاتیک + uploads
+```
+
+---
+
+## 📦 اجرای سریع (لوکال)
+
+```bash
+git clone https://github.com/<USERNAME>/ayar-studio.git
+cd ayar-studio
+npm install            # یا: bun install
+npm run assets         # رسانه‌ها و فونت‌ها (کپی/دانلود)
+npm run dev            # http://localhost:3000
+```
+
+> فایل‌های باینری (پوسترها، لوگو، فونت‌ها) داخل مخزن نیستند؛ در ابتدای `build`، اسکریپت `scripts/fetch-assets.mjs` طبق `assets.manifest.json` آن‌ها را از هاست فعلی سایت (`ayarst.ir`) دانلود و سر جایشان می‌گذارد. اگر فایل از قبل موجود باشد رد می‌شود — پس با commit کردن فایل واقعی در مسیر مقصد، رسانه‌ها همیشگی و آفلاین می‌شوند. فاوآیکون (`src/app/icon.svg`) داخل مخزن است و همیشه کار می‌کند.
+
+---
+
+## 🖼 سازگاری با آپلودی‌ها (مهم)
+
+تمام URLهای رسانه در سایت به شکل `/uploads/...` هستند و توسط
+`src/app/api/uploads/[...path]/route.ts` با این **اولویت** سرو می‌شوند:
+
+1. **`UPLOADS_DIR`** — پوشه‌ی آپلودی‌های موجود روی هاست شما (مثلاً پوشه‌ی `uploads` پروژه‌ی فعلی/سایت قبلی)
+2. **`public/uploads`** — پوشه‌ی آپلود داخل خود پروژه
+3. **`public/images`** — نسخه‌ی همراه پروژه (fallback)
+
+### حالت ۱ — خواندن مستقیم از آپلودی‌های هاست (پیشنهادی)
+
+اگر روی هاست شما پروژه‌ی فعلی (PHP/قبلی) با پوشه‌ی آپلودی‌هایش وجود دارد، فقط کافی است در `.env`:
+
+```env
+UPLOADS_DIR="/home/USER/public_html/uploads"
+```
+
+را تنظیم کنید. بدون کپی کردن هیچ فایلی، همین پروژه رسانه‌ها را از همان پوشه می‌خواند و لحاظ می‌کند.
+فایل‌هایی که انتظار دارد (نام‌ها همان نام‌های فعلی سایت است):
+
+```
+logo-horizontal.png   logo-mark.png   portrait-editor.png
+poster-shabgard.png   poster-tulu.png poster-mah.png
+poster-ayineh.png     poster-folad.png  poster-khaneh.png
+icon-aparat.png       icon-eitaa.png   icon-instagram.png
+```
+
+### حالت ۲ — همراه خود پروژه (پیش‌فرض)
+
+رسانه‌های بالا در ابتدای build از هاست فعلی سایت دانلود و داخل `public/uploads/` گذاشته می‌شوند (`assets.manifest.json`) — نیازی به کپی دستی نیست.
+
+### فونت‌ها و فاوآیکون
+
+- فونت‌های `Ayandeh-*.woff2` و `Ayandeh-Black.ttf` هم در همان build از هاست فعلی دانلود می‌شوند (اگر در دسترس نبودند، فونت سیستم جایگزین می‌شود).
+- فاوآیکون `src/app/icon.svg` داخل مخزن است.
+
+> برای همیشگی‌کردن هر رسانه‌ای، فایل واقعی‌اش را در مسیر مقصد commit کنید (`git add -f public/uploads/poster-tulu.png`) — دیگر دانلود نمی‌شود.
+
+---
+
+## 🚀 دیپلوی روی هاست (از همین مخزن گیت‌هاب)
+
+### راه سریع — Vercel
+
+مخزن را روی GitHub push کنید و در Vercel از بخش «Import Git Repository» فقط URL مخزن را بدهید؛
+همین! اسکریپت build (`fetch-assets → next build`) رسانه‌ها و فونت‌ها را خودکار از هاست فعلی سایت می‌گیرد و نیازی به `.env` یا تنظیم خاص نیست.
+
+### راه کامل — هاست اختصاصی/cPanel
+
+#### ۱) دریافت و نصب
+
+```bash
+cd ~/apps            # مسیر دلخواه روی هاست (خارج از public_html)
+git pull             # یا: git clone https://github.com/<USERNAME>/ayar-studio.git
+npm install
+cp .env.example .env        # DATABASE_URL و UPLOADS_DIR را تنظیم کنید
+npm run db:push
+```
+
+### ۲) فایل‌های باینری — نیازی به کار دستی نیست (در build دانلود می‌شوند)
+
+- رسانه‌ها: در `public/uploads/` به‌صورت خودکار ساخته می‌شوند (یا `UPLOADS_DIR` برای خواندن مستقیم از هاست)
+- فونت‌ها و فاوآیکون — خودکار
+
+### ۳) بیلد و اجرا (خروجی standalone)
+
+```bash
+npm run build
+npm run start        # اجرای node .next/standalone/server.js روی پورت 3000
+PORT=3001 npm start  # تغییر پورت در صورت نیاز
+```
+
+### ۴) اجرای دائمی (PM2)
+
+```bash
+pm2 start "npm run start" --name ayar-studio
+pm2 save && pm2 startup
+```
+
+### ۵) اتصال دامنه (Nginx)
+
+```nginx
+server {
+    server_name ayarst.ir www.ayarst.ir;
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+```
+
+### آپدیت نسخه‌های بعدی
+
+```bash
+git pull && npm install && npm run build && pm2 restart ayar-studio
+```
+
+---
+
+## 🧰 اسکریپت‌ها
+
+| اسکریپت | کار |
+|---|---|
+| `npm run dev` | اجرای توسعه روی پورت 3000 |
+| `npm run build` | بیلد standalone + کپی static/public |
+| `npm run start` | اجرای سرور تولید |
+| `npm run lint` | بررسی ESLint |
+| `npm run db:push` | همگام‌سازی اسکیمای Prisma با SQLite |
+| `npm run db:generate` | تولید Prisma Client |
+
+## ⚙️ متغیرهای محیط
+
+| متغیر | توضیح |
+|---|---|
+| `DATABASE_URL` | مسیر SQLite (پیش‌فرض `file:../db/custom.db`) |
+| `UPLOADS_DIR` | مسیر مطلق پوشه‌ی آپلودی‌های هاست برای `/uploads/*` |
+
+## 📄 مجوز
+
+تمامی حقوق برای **استودیو عیار** محفوظ است.

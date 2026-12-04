@@ -1,7 +1,7 @@
 import { HeroCinematic } from "@/components/ayar/hero-cinematic";
 import { ServicesSection } from "@/components/ayar/services";
-import { PortfolioCarousel } from "@/components/ayar/portfolio-carousel";
 import { VideoShowcase } from "@/components/ayar/showcase-videos";
+import { PortfolioCarousel } from "@/components/ayar/portfolio-carousel";
 import { HomeCategories } from "@/components/ayar/home-categories";
 import { ProcessSection } from "@/components/ayar/process";
 import { StatsSection } from "@/components/ayar/stats";
@@ -11,9 +11,9 @@ import { FaqSection } from "@/components/ayar/faq";
 import { CtaFinal } from "@/components/ayar/cta-final";
 
 /**
- * صفحه‌ی اصلی — هیروی سینمایی → خدمات → کروسل نمونه‌کارها →
- * شوکیس نماهنگ (تمام‌عرض) → دسته‌بندی‌ها → فرآیند → آمار → چرا عیار →
- * نظرات مشتریان → سوالات متداول → CTA نهایی.
+ * صفحه‌ی اصلی — هیروی سینمایی → خدمات → شوکیس نماهنگ (بولد و پررنگ؛
+ * تخصص اصلی) → کروسل نمونه‌کارها → دسته‌بندی‌ها → فرآیند → آمار →
+ * چرا عیار → نظرات مشتریان → سوالات متداول → CTA نهایی.
  */
 export default function HomePage() {
   return (
@@ -22,8 +22,8 @@ export default function HomePage() {
 
       <main id="main-content" style={{ marginTop: "4rem" }}>
         <ServicesSection />
-        <PortfolioCarousel />
         <VideoShowcase />
+        <PortfolioCarousel />
         <HomeCategories />
         <ProcessSection />
         <StatsSection />

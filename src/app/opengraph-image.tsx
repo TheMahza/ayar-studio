@@ -7,11 +7,18 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 let font: ArrayBuffer | null = null;
-async function getFont() {
-  if (!font) {
-    // next/og فقط TTF/OTF را می‌پذیرد (WOFF2 پشتیبانی نمی‌شود)
-    const buf = await readFile(join(process.cwd(), "src/fonts/Ayandeh-Black.ttf"));
-    font = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+let fontTried = false;
+async function getFont(): Promise<ArrayBuffer | null> {
+  if (!fontTried) {
+    fontTried = true;
+    try {
+      // next/og فقط TTF/OTF را می‌پذیرد (WOFF2 پشتیبانی نمی‌شود)
+      const buf = await readFile(join(process.cwd(), "src/fonts/Ayandeh-Black.ttf"));
+      font = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+    } catch {
+      /* فونت باینری در مخزن نیست — بدون آن، تصویر OG فقط با عناصر تزئینی ساخته می‌شود */
+      font = null;
+    }
   }
   return font;
 }
@@ -93,29 +100,33 @@ export default async function OpenGraphImage() {
           }}
         />
 
-        <FaWords words={["استودیو", "عیار"]} size={34} color="rgba(255,215,0,.75)" />
+        {data && (
+          <>
+            <FaWords words={["استودیو", "عیار"]} size={34} color="rgba(255,215,0,.75)" />
 
-        <div
-          style={{
-            marginTop: 18,
-            fontSize: 172,
-            fontWeight: 900,
-            background: "linear-gradient(135deg, #ffe08a 0%, #ffd700 45%, #c8860b 100%)",
-            backgroundClip: "text",
-            color: "transparent",
-            display: "flex",
-          }}
-        >
-          عیار
-        </div>
+            <div
+              style={{
+                marginTop: 18,
+                fontSize: 172,
+                fontWeight: 900,
+                background: "linear-gradient(135deg, #ffe08a 0%, #ffd700 45%, #c8860b 100%)",
+                backgroundClip: "text",
+                color: "transparent",
+                display: "flex",
+              }}
+            >
+              عیار
+            </div>
 
-        <div style={{ marginTop: 30, display: "flex" }}>
-          <FaWords words={["تدوین", "نماهنگ", "و", "کارگردانی"]} size={48} color="#eeeef0" gap={22} />
-        </div>
+            <div style={{ marginTop: 30, display: "flex" }}>
+              <FaWords words={["تدوین", "نماهنگ", "و", "کارگردانی"]} size={48} color="#eeeef0" gap={22} />
+            </div>
 
-        <div style={{ marginTop: 16, display: "flex" }}>
-          <FaWords words={["خلق", "تصویر", "ماندگار"]} size={30} color="#8888a0" gap={14} />
-        </div>
+            <div style={{ marginTop: 16, display: "flex" }}>
+              <FaWords words={["خلق", "تصویر", "ماندگار"]} size={30} color="#8888a0" gap={14} />
+            </div>
+          </>
+        )}
 
         {/* خط تزئینی پایین */}
         <div
@@ -132,7 +143,7 @@ export default async function OpenGraphImage() {
     ),
     {
       ...size,
-      fonts: [{ name: "Ayandeh", data, weight: 900, style: "normal" }],
+      ...(data ? { fonts: [{ name: "Ayandeh", data, weight: 900, style: "normal" }] } : {}),
     },
   );
 }

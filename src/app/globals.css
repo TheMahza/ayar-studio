@@ -928,7 +928,12 @@ footer.site-footer::before{content:'';position:absolute;top:-1px;left:0;right:0;
   border-bottom:1px solid rgba(255,215,0,.08);
 }
 .hs-showcase .container{position:relative;z-index:1}
-.sc-backdrop{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sc-backdrop{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  /* فِید نرم لبه‌ها — دکورها (اورب/پرتو) در مرز بخش با سُرخوردگی قطع نمی‌شوند */
+  --sc-fade:130px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--sc-fade),#000 calc(100% - var(--sc-fade)),transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 var(--sc-fade),#000 calc(100% - var(--sc-fade)),transparent 100%);
+}
 .sc-watermark{
   position:absolute;top:11%;left:50%;transform:translateX(-50%);
   font-family:"Bold",sans-serif;font-size:clamp(5rem,19vw,16rem);line-height:1;
@@ -940,7 +945,7 @@ footer.site-footer::before{content:'';position:absolute;top:-1px;left:0;right:0;
   background:radial-gradient(circle,rgba(255,200,0,.13),transparent 65%);
   animation:scFloat 12s ease-in-out infinite alternate;will-change:transform;
 }
-.sc-orb1{width:480px;height:480px;top:-16%;right:-8%}
+.sc-orb1{width:480px;height:480px;top:-6%;right:-6%}
 .sc-orb2{width:420px;height:420px;bottom:-15%;left:-8%;animation-delay:-6s}
 @keyframes scFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(-24px,20px) scale(1.12)}}
 .sc-scan{position:absolute;inset:0;
@@ -1065,6 +1070,7 @@ footer.site-footer::before{content:'';position:absolute;top:-1px;left:0;right:0;
 .sc-cta{margin-top:2rem;text-align:center}
 @media(max-width:720px){
   .hs-showcase{padding:3rem 0 3.2rem}
+  .sc-backdrop{--sc-fade:64px}
   .sc-perf{display:none}
   .sc-frame{gap:0}
   .sc-stage{aspect-ratio:4/3;border-radius:14px}
@@ -1081,6 +1087,187 @@ footer.site-footer::before{content:'';position:absolute;top:-1px;left:0;right:0;
   .sc-thumb img{height:74px}
   .sc-watermark{font-size:clamp(4.4rem,25vw,7rem);top:7%}
   .sc-ghost{font-size:.72rem;padding:.55rem .95rem}
+}
+
+/* ── نماهنگ — نسخه‌ی بولد (sc2) ── */
+.sc2{
+  padding:6.5rem 0 5.6rem;
+  border-top:1px solid rgba(255,215,0,.14);
+  border-bottom:1px solid rgba(255,215,0,.14);
+}
+.sc2::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 92% 82% at 50% 50%,transparent 55%,rgba(2,2,7,.55) 100%);
+}
+.sc2-ghost-word{
+  top:47%;font-size:clamp(7rem,26vw,22rem);
+  -webkit-text-stroke:1px rgba(255,215,0,.05);opacity:.8;
+}
+.sc2-orb3{width:560px;height:560px;top:36%;left:34%;animation-delay:-9s;opacity:.75}
+.sc2-beam{
+  position:absolute;top:-32%;height:170%;width:210px;
+  transform:rotate(17deg);filter:blur(28px);opacity:.5;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,.14),transparent);
+  animation:sc2beam 11s ease-in-out infinite alternate;
+}
+.sc2-beam.b1{left:6%}
+.sc2-beam.b2{left:62%;width:140px;animation-duration:14s;animation-delay:-6s}
+@keyframes sc2beam{from{transform:rotate(17deg) translateX(-150px)}to{transform:rotate(17deg) translateX(300px)}}
+.sc2-grain{
+  position:absolute;inset:0;opacity:.055;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23g)'/></svg>");
+}
+
+/* سرتیتر غول */
+.sc2-label{margin-bottom:1.2rem}
+.sc2-title{margin:0 0 1rem;line-height:1.14}
+.sc2-word{
+  display:block;font-family:"Bold",sans-serif;
+  font-size:clamp(2.7rem,10vw,7.4rem);line-height:1.06;letter-spacing:-.01em;
+  background:linear-gradient(135deg,#ffe08a 0%,#ffd700 32%,#c8860b 66%,#ffd700 100%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:scShine 5.5s linear infinite;
+  filter:drop-shadow(0 12px 46px rgba(255,180,0,.26));
+}
+.sc2-tail{
+  display:block;font-family:"Bold",sans-serif;color:#fff;
+  font-size:clamp(1.35rem,4vw,2.5rem);margin-top:.4rem;
+}
+.sc2-sub{max-width:40rem}
+
+/* چیپ‌های ویژگی */
+.sc2-chips{
+  list-style:none;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:.6rem .75rem;margin:1.5rem auto 2.5rem;padding:0;
+}
+.sc2-chips li{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.52rem 1rem;border-radius:999px;
+  background:rgba(10,10,17,.66);border:1px solid rgba(255,215,0,.22);
+  color:#d9dae4;font-size:.78rem;font-weight:600;backdrop-filter:blur(6px);
+  transition:border-color .25s,transform .25s;
+}
+.sc2-chips li:hover{border-color:rgba(255,215,0,.5);transform:translateY(-2px)}
+.sc2-chips li svg{color:#ffd700;flex-shrink:0}
+
+/* قاب سینمایی — حلقه‌ی نور چرخان + براکت‌های دوربین */
+.sc2-frame{max-width:1180px}
+.sc2-cine{position:relative;flex:1;min-width:0}
+.sc2-cine::before{
+  content:"";position:absolute;inset:-24px;z-index:0;border-radius:34px;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(255,215,0,.17) 42deg,transparent 96deg,rgba(255,215,0,.1) 196deg,transparent 258deg);
+  filter:blur(16px);
+  animation:sc2spin 9s linear infinite;
+}
+@keyframes sc2spin{to{transform:rotate(1turn)}}
+.sc2 .sc-stage{
+  position:relative;z-index:1;border-color:rgba(255,215,0,.3);
+  box-shadow:0 42px 110px rgba(0,0,0,.62),0 0 92px rgba(255,190,0,.13),inset 0 0 0 1px rgba(255,215,0,.05);
+}
+.sc2-corner{position:absolute;width:34px;height:34px;z-index:7;pointer-events:none;
+  filter:drop-shadow(0 0 8px rgba(255,215,0,.4))}
+.c-tl{top:-11px;right:-11px;border-top:3px solid #ffd700;border-right:3px solid #ffd700;border-top-right-radius:12px}
+.c-tr{top:-11px;left:-11px;border-top:3px solid #ffd700;border-left:3px solid #ffd700;border-top-left-radius:12px}
+.c-bl{bottom:-11px;right:-11px;border-bottom:3px solid #ffd700;border-right:3px solid #ffd700;border-bottom-right-radius:12px}
+.c-br{bottom:-11px;left:-11px;border-bottom:3px solid #ffd700;border-left:3px solid #ffd700;border-bottom-left-radius:12px}
+
+/* نوار بالای صحنه — REC و تایم‌کد */
+.sc2-topbar{
+  position:absolute;top:0;right:0;left:0;z-index:6;
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.7rem 1.1rem;pointer-events:none;
+  font-family:"Light",sans-serif;font-size:.68rem;letter-spacing:.16em;
+  color:rgba(255,215,0,.78);
+  background:linear-gradient(to bottom,rgba(4,4,10,.72),transparent);
+}
+.sc2-rec{display:inline-flex;align-items:center;gap:.4rem;font-family:"Bold",sans-serif;letter-spacing:.22em}
+.sc2-recdot{
+  width:8px;height:8px;border-radius:50%;background:#ff3b30;
+  box-shadow:0 0 10px rgba(255,59,48,.85);
+  animation:sc2blink 1.3s steps(1) infinite;
+}
+@keyframes sc2blink{50%{opacity:.12}}
+.sc2-tc{font-variant-numeric:tabular-nums}
+.sc2-ar{color:rgba(255,255,255,.42);letter-spacing:.3em}
+.sc2-topbar{transition:opacity .4s}
+.sc2-topbar.sc2-fade{opacity:0}
+
+/* اکولایزر صداگذاری */
+.sc2-eq{
+  position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);
+  z-index:3;display:flex;align-items:flex-end;gap:4px;height:26px;pointer-events:none;
+}
+.sc2-eq i{
+  display:block;width:4px;height:30%;border-radius:2px;
+  background:linear-gradient(to top,#ffd700,#ff9a00);opacity:.85;
+  animation:sc2eq 1.05s ease-in-out infinite alternate;
+  animation-delay:calc(var(--i) * -.13s);
+}
+@keyframes sc2eq{from{height:16%}to{height:100%}}
+
+/* دکمه‌ی پخش با حلقه‌ی چرخان */
+.sc2 .sc-play-btn{width:92px;height:92px;position:relative}
+.sc2-playring{
+  position:absolute;inset:-15px;border-radius:50%;
+  border:1.5px dashed rgba(255,215,0,.55);
+  animation:sc2spin 16s linear infinite;
+}
+
+/* بند انتخاب — بولدتر */
+.sc2-strip{margin-top:2.1rem;gap:1rem}
+.sc2-strip .sc-thumb{width:174px;border-radius:15px}
+.sc2-strip .sc-thumb img{height:104px}
+.sc2-strip .sc-thumb:hover{transform:translateY(-5px)}
+.sc2-strip .sc-thumb.active{
+  border-color:rgba(255,215,0,.85);
+  box-shadow:0 0 36px rgba(255,215,0,.3),0 14px 32px rgba(0,0,0,.5);
+  transform:translateY(-5px);
+}
+
+/* CTA دوگانه */
+.sc2-ctas{
+  margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center;
+}
+.sc2-all{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.95rem 1.7rem;border-radius:999px;white-space:nowrap;
+  border:1px solid rgba(255,215,0,.42);color:#ffd700;
+  font-family:"Bold",sans-serif;font-size:.92rem;text-decoration:none;
+  background:rgba(9,9,15,.55);backdrop-filter:blur(6px);
+  transition:background .25s,transform .25s,border-color .25s,box-shadow .25s;
+}
+.sc2-all:hover{
+  background:rgba(255,215,0,.12);transform:translateY(-2px);
+  border-color:rgba(255,215,0,.8);box-shadow:0 12px 30px rgba(255,180,0,.14);
+}
+
+/* موبایل */
+@media(max-width:720px){
+  .sc2{padding:4.2rem 0 4rem}
+  .sc2-chips{gap:.45rem .55rem;margin:1.2rem auto 1.9rem}
+  .sc2-chips li{font-size:.68rem;padding:.45rem .8rem}
+  .sc2-corner{width:20px;height:20px}
+  .c-tl{top:-8px;right:-8px}
+  .c-tr{top:-8px;left:-8px}
+  .c-bl{bottom:-8px;right:-8px}
+  .c-br{bottom:-8px;left:-8px}
+  .sc2-topbar{font-size:.56rem;padding:.55rem .7rem;letter-spacing:.1em}
+  .sc2-ar{display:none}
+  .sc2-eq{display:none}
+  .sc2 .sc-play-btn{width:66px;height:66px}
+  .sc2-playring{inset:-11px}
+  .sc2-ctas{flex-direction:column;gap:.8rem;margin-top:1.9rem}
+  .sc2-strip{margin-top:1.5rem;gap:.7rem}
+  .sc2-strip .sc-thumb{width:132px}
+  .sc2-strip .sc-thumb img{height:80px}
+  .sc2-ghost-word{display:none}
+}
+
+/* حرکت کمتر */
+@media(prefers-reduced-motion:reduce){
+  .sc2-beam,.sc2-cine::before,.sc2-playring,.sc2-recdot,.sc2-word{animation:none!important}
+  .sc2-eq i{animation:none!important;height:34%}
+  .sc2-grain{display:none}
 }
 
 /* ── CTA نهایی (home-redesign) ── */

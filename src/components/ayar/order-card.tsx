@@ -46,7 +46,7 @@ export function OrderCard() {
       <div className="order-method">
         <div className="method-info">
           { }
-          <img src="/images/icon-eitaa.png" alt="ایتا" className="social-icon" />
+          <img src="/uploads/icon-eitaa.png" alt="ایتا" className="social-icon" />
           <span>MahzaAdmin@</span>
         </div>
         <a

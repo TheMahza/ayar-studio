@@ -42,7 +42,7 @@ const jsonLd = {
       "@type": "Organization",
       name: "استودیو عیار",
       url: SITE_URL,
-      logo: `${SITE_URL}/images/logo-mark.png`,
+      logo: `${SITE_URL}/uploads/logo-mark.png`,
       description: "استودیو خلاقانه عکاسی، فیلمبرداری، تدوین و تولید محتوا",
       contactPoint: {
         "@type": "ContactPoint",

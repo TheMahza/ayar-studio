@@ -13,7 +13,7 @@ export default function Loading() {
     >
       { }
       <img
-        src="/images/logo-mark.png"
+        src="/uploads/logo-mark.png"
         alt="استودیو عیار"
         width={56}
         height={56}

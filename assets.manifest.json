@@ -1,0 +1,117 @@
+{
+  "comment": "رسانه‌های باینری (پوسترها/لوگو/آیکون‌ها/فونت‌ها) از هاست فعلی سایت دانلود و در build بازسازی می‌شوند. اگر فایل از قبل موجود باشد رد می‌شود؛ پس با commit کردن فایل واقعی در مسیر مقصد، دانلود برای همیشه غیرفعال می‌شود.",
+  "files": [
+    {
+      "dest": "public/uploads/poster-shabgard.png",
+      "urls": [
+        "https://ayarst.ir/uploads/poster-shabgard.png",
+        "https://www.ayarst.ir/uploads/poster-shabgard.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/poster-tulu.png",
+      "urls": [
+        "https://ayarst.ir/uploads/poster-tulu.png",
+        "https://www.ayarst.ir/uploads/poster-tulu.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/poster-mah.png",
+      "urls": [
+        "https://ayarst.ir/uploads/poster-mah.png",
+        "https://www.ayarst.ir/uploads/poster-mah.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/poster-ayineh.png",
+      "urls": [
+        "https://ayarst.ir/uploads/poster-ayineh.png",
+        "https://www.ayarst.ir/uploads/poster-ayineh.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/poster-folad.png",
+      "urls": [
+        "https://ayarst.ir/uploads/poster-folad.png",
+        "https://www.ayarst.ir/uploads/poster-folad.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/poster-khaneh.png",
+      "urls": [
+        "https://ayarst.ir/uploads/poster-khaneh.png",
+        "https://www.ayarst.ir/uploads/poster-khaneh.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/logo-horizontal.png",
+      "urls": [
+        "https://ayarst.ir/uploads/logo-horizontal.png",
+        "https://www.ayarst.ir/uploads/logo-horizontal.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/logo-mark.png",
+      "urls": [
+        "https://ayarst.ir/uploads/logo-mark.png",
+        "https://www.ayarst.ir/uploads/logo-mark.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/portrait-editor.png",
+      "urls": [
+        "https://ayarst.ir/uploads/portrait-editor.png",
+        "https://www.ayarst.ir/uploads/portrait-editor.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/icon-aparat.png",
+      "urls": [
+        "https://ayarst.ir/uploads/icon-aparat.png",
+        "https://www.ayarst.ir/uploads/icon-aparat.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/icon-eitaa.png",
+      "urls": [
+        "https://ayarst.ir/uploads/icon-eitaa.png",
+        "https://www.ayarst.ir/uploads/icon-eitaa.png"
+      ]
+    },
+    {
+      "dest": "public/uploads/icon-instagram.png",
+      "urls": [
+        "https://ayarst.ir/uploads/icon-instagram.png",
+        "https://www.ayarst.ir/uploads/icon-instagram.png"
+      ]
+    },
+    {
+      "dest": "public/fonts/Ayandeh-Regular.woff2",
+      "urls": [
+        "https://ayarst.ir/fonts/Ayandeh-Regular.woff2",
+        "https://www.ayarst.ir/fonts/Ayandeh-Regular.woff2"
+      ]
+    },
+    {
+      "dest": "public/fonts/Ayandeh-Light.woff2",
+      "urls": [
+        "https://ayarst.ir/fonts/Ayandeh-Light.woff2",
+        "https://www.ayarst.ir/fonts/Ayandeh-Light.woff2"
+      ]
+    },
+    {
+      "dest": "public/fonts/Ayandeh-Bold.woff2",
+      "urls": [
+        "https://ayarst.ir/fonts/Ayandeh-Bold.woff2",
+        "https://www.ayarst.ir/fonts/Ayandeh-Bold.woff2"
+      ]
+    },
+    {
+      "dest": "src/fonts/Ayandeh-Black.ttf",
+      "urls": [
+        "https://ayarst.ir/fonts/Ayandeh-Black.ttf",
+        "https://www.ayarst.ir/fonts/Ayandeh-Black.ttf"
+      ]
+    }
+  ]
+}

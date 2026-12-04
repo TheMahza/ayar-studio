@@ -2,11 +2,22 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  /* config options here */
   typescript: {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
+  async rewrites() {
+    return {
+      /* /uploads/* — ابتدا فایل استاتیک (مثل public/uploads که در build بازسازی
+         می‌شود) سرو می‌شود؛ فقط مسیرهای غایب به لایه‌ی آپلودی‌ها می‌روند
+         (UPLOADS_DIR هاست یا public/uploads یا fallback به public/images) */
+      afterFiles: [
+        { source: "/uploads/:path*", destination: "/api/uploads/:path*" },
+      ],
+      beforeFiles: [],
+      fallback: [],
+    };
+  },
 };
 
 export default nextConfig;

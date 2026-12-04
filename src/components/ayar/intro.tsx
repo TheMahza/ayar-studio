@@ -91,7 +91,7 @@ export function SiteIntro() {
         <div className="io-particles" ref={partRef} />
         <div className="io-content">
           <div className="io-logo-wrap">
-            <img src="/images/logo-mark.png" alt="استودیو عیار" className="io-logo-img" />
+            <img src="/uploads/logo-mark.png" alt="استودیو عیار" className="io-logo-img" />
             <span className="io-shine" />
           </div>
           <div className="io-line">

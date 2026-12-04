@@ -272,7 +272,7 @@ export function HeroCinematic() {
           <div className="gring" />
           <div className="gring gr2" />
           { }
-          <img src="/images/logo-horizontal.png" alt="استودیو عیار" width={290} height={90} />
+          <img src="/uploads/logo-horizontal.png" alt="استودیو عیار" width={290} height={90} />
         </div>
 
         <h1 className="hheadline han" style={{ "--d": "300ms" } as React.CSSProperties}>
