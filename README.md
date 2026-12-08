@@ -31,14 +31,13 @@ public/           assets استاتیک + uploads
 ## 📦 اجرای سریع (لوکال)
 
 ```bash
-git clone https://github.com/<USERNAME>/ayar-studio.git
+git clone https://github.com/TheMahza/ayar-studio.git
 cd ayar-studio
 npm install            # یا: bun install
-npm run assets         # رسانه‌ها و فونت‌ها (کپی/دانلود)
 npm run dev            # http://localhost:3000
 ```
 
-> فایل‌های باینری (پوسترها، لوگو، فونت‌ها) داخل مخزن نیستند؛ در ابتدای `build`، اسکریپت `scripts/fetch-assets.mjs` طبق `assets.manifest.json` آن‌ها را از هاست فعلی سایت (`ayarst.ir`) دانلود و سر جایشان می‌گذارد. اگر فایل از قبل موجود باشد رد می‌شود — پس با commit کردن فایل واقعی در مسیر مقصد، رسانه‌ها همیشگی و آفلاین می‌شوند. فاوآیکون (`src/app/icon.svg`) داخل مخزن است و همیشه کار می‌کند.
+> همه‌ی رسانه‌های باینری (پوسترها، لوگوها، آیکون‌ها و فونت‌های «آینده») **داخل همین مخزن commit شده‌اند**؛ build کاملاً آفلاین کار می‌کند و نیازی به دانلود چیزی نیست. اسکریپت `scripts/fetch-assets.mjs` فقط به‌عنوان پشتیبان (در صورت گم‌شدن فایل) باقی مانده است.
 
 ---
 
@@ -71,23 +70,23 @@ icon-aparat.png       icon-eitaa.png   icon-instagram.png
 
 ### حالت ۲ — همراه خود پروژه (پیش‌فرض)
 
-رسانه‌های بالا در ابتدای build از هاست فعلی سایت دانلود و داخل `public/uploads/` گذاشته می‌شوند (`assets.manifest.json`) — نیازی به کپی دستی نیست.
+همه‌ی رسانه‌های مورد نیاز داخل مخزن (پوشه‌ی `public/uploads/`) commit شده‌اند و بیلد بدون اینترنت هم کامل است. اگر فایلی گم شود، `scripts/fetch-assets.mjs` طبق `assets.manifest.json` آن را از هاست فعلی سایت بازیابی می‌کند.
 
 ### فونت‌ها و فاوآیکون
 
-- فونت‌های `Ayandeh-*.woff2` و `Ayandeh-Black.ttf` هم در همان build از هاست فعلی دانلود می‌شوند (اگر در دسترس نبودند، فونت سیستم جایگزین می‌شود).
-- فاوآیکون `src/app/icon.svg` داخل مخزن است.
-
-> برای همیشگی‌کردن هر رسانه‌ای، فایل واقعی‌اش را در مسیر مقصد commit کنید (`git add -f public/uploads/poster-tulu.png`) — دیگر دانلود نمی‌شود.
+- فونت‌های `Ayandeh-*.woff2`/`.ttf` و آیکون‌ها — همه داخل مخزن commit شده‌اند و بدون شبکه کار می‌کنند.
 
 ---
 
 ## 🚀 دیپلوی روی هاست (از همین مخزن گیت‌هاب)
 
+### راه سریع — پنل‌های گیت/هاست
+
+فقط URL مخزن را در فرم پنل هاست بگذارید؛ Node ≥ 20، `npm install` → `npm run build` → `npm start` (یا `next build`/`next start`). رسانه‌ها داخل مخزن هستند و هیچ دانلود جانبی لازم نیست.
+
 ### راه سریع — Vercel
 
-مخزن را روی GitHub push کنید و در Vercel از بخش «Import Git Repository» فقط URL مخزن را بدهید؛
-همین! اسکریپت build (`fetch-assets → next build`) رسانه‌ها و فونت‌ها را خودکار از هاست فعلی سایت می‌گیرد و نیازی به `.env` یا تنظیم خاص نیست.
+مخزن را روی GitHub push کنید و در Vercel از بخش «Import Git Repository» فقط URL مخزن را بدهید؛ همین!
 
 ### راه کامل — هاست اختصاصی/cPanel
 
@@ -101,16 +100,16 @@ cp .env.example .env        # DATABASE_URL و UPLOADS_DIR را تنظیم کنی
 npm run db:push
 ```
 
-### ۲) فایل‌های باینری — نیازی به کار دستی نیست (در build دانلود می‌شوند)
+### ۲) فایل‌های باینری — داخل مخزن هستند
 
-- رسانه‌ها: در `public/uploads/` به‌صورت خودکار ساخته می‌شوند (یا `UPLOADS_DIR` برای خواندن مستقیم از هاست)
-- فونت‌ها و فاوآیکون — خودکار
+- رسانه‌های `public/uploads/`، فونت‌ها و آیکون‌ها همه commit شده‌اند؛ کار دستی لازم نیست.
+- (اختیاری) اگر آپلودی‌های هاست فعلی را ترجیح می‌دهید، `UPLOADS_DIR` را تنظیم کنید تا مستقیم از همان‌جا خوانده شود.
 
-### ۳) بیلد و اجرا (خروجی standalone)
+### ۳) بیلد و اجرا
 
 ```bash
 npm run build
-npm run start        # اجرای node .next/standalone/server.js روی پورت 3000
+npm run start        # next start روی پورت 3000
 PORT=3001 npm start  # تغییر پورت در صورت نیاز
 ```
 
@@ -148,7 +147,7 @@ git pull && npm install && npm run build && pm2 restart ayar-studio
 | اسکریپت | کار |
 |---|---|
 | `npm run dev` | اجرای توسعه روی پورت 3000 |
-| `npm run build` | بیلد standalone + کپی static/public |
+| `npm run build` | آماده‌سازی رسانه‌ها (پشتیبان) + بیلد تولید |
 | `npm run start` | اجرای سرور تولید |
 | `npm run lint` | بررسی ESLint |
 | `npm run db:push` | همگام‌سازی اسکیمای Prisma با SQLite |

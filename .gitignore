@@ -19,14 +19,17 @@ server.log
 db/*.db
 db/*.db-journal
 
-# ── آپلودی‌ها (محتوای رسانه به مخزن تعلق ندارد؛ از UPLOADS_DIR هاست یا public/uploads خوانده می‌شود) ──
-public/uploads/*
-!public/uploads/.gitkeep
-
-# ── فایل‌های باینری بازسازی‌شده از assets.b64 در build (تولیدشده — commit نمی‌شوند) ──
-public/fonts/
-src/fonts/
-src/app/icon.png
+# ── فایل‌های محیط توسعه (به مخزن دیپلوی تعلق ندارند) ──
+skills/
+upload/
+tool-results/
+.zscripts/
+tests/
+examples/
+download/
+mini-services/
+bundle/
+Caddyfile
 
 # ── سیستم‌عامل ──
 .DS_Store
