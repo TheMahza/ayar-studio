@@ -19,7 +19,7 @@ server.log
 db/*.db
 db/*.db-journal
 
-# ── فایل‌های محیط توسعه (به مخزن دیپلوی تعلق ندارند) ──
+# ── فایل‌های محیط توسعه (به مخزن تعلق ندارند) ──
 skills/
 upload/
 tool-results/
@@ -28,8 +28,8 @@ tests/
 examples/
 download/
 mini-services/
-bundle/
 Caddyfile
+bun.lock
 
 # ── سیستم‌عامل ──
 .DS_Store
