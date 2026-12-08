@@ -1105,17 +1105,21 @@ footer.site-footer::before{content:'';position:absolute;top:-1px;left:0;right:0;
 }
 .sc2-orb3{width:560px;height:560px;top:36%;left:34%;animation-delay:-9s;opacity:.75}
 .sc2-beam{
-  position:absolute;top:-32%;height:170%;width:210px;
+  position:absolute;top:6%;height:132%;width:210px;
   transform:rotate(17deg);filter:blur(28px);opacity:.5;
   background:linear-gradient(90deg,transparent,rgba(255,215,0,.14),transparent);
+  /* فِید عمودی خودِ پرتو — دو سرش در لبه‌ها سُرخورده قطع نمی‌شود */
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 78%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 78%,transparent 100%);
   animation:sc2beam 11s ease-in-out infinite alternate;
 }
 .sc2-beam.b1{left:6%}
 .sc2-beam.b2{left:62%;width:140px;animation-duration:14s;animation-delay:-6s}
 @keyframes sc2beam{from{transform:rotate(17deg) translateX(-150px)}to{transform:rotate(17deg) translateX(300px)}}
 .sc2-grain{
-  position:absolute;inset:0;opacity:.055;pointer-events:none;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23g)'/></svg>");
+  position:absolute;inset:0;opacity:.05;pointer-events:none;
+  /* نویز تک‌رنگ (بدون رنگ‌های زنگاری/قهوه‌ای) — feColorMatrix اشباع را صفر می‌کند */
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23g)'/></svg>");
 }
 
 /* سرتیتر غول */
