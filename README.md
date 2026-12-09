@@ -21,8 +21,7 @@ src/
     api/uploads/  ← لایه‌ی خواندن آپلودی‌ها (مهم!)
   components/ayar/  کامپوننت‌های سایت
   data/ayar.ts    داده‌ی نمونه‌کارها
-  lib/            db (Prisma) + utils
-prisma/           اسکیمای دیتابیس (SQLite)
+  lib/            ابزارها (utils)
 public/           assets استاتیک + uploads
 bundle/           نسخه‌ی فشرده‌ی globals.css (در build بازسازی می‌شود)
 ```
@@ -157,8 +156,6 @@ git pull && npm install && npm run build && pm2 restart ayar-studio
 | `npm run build` | آماده‌سازی رسانه‌ها + بیلد تولید |
 | `npm run start` | اجرای سرور تولید |
 | `npm run lint` | بررسی ESLint |
-| `npm run db:push` | همگام‌سازی اسکیمای Prisma با SQLite |
-| `npm run db:generate` | تولید Prisma Client |
 
 ## ⚙️ متغیرهای محیط
 
