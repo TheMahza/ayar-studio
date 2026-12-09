@@ -10,7 +10,7 @@
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "assets": "node scripts/fetch-assets.mjs",
     "build": "node scripts/fetch-assets.mjs && next build",
-    "start": "next start",
+    "start": "next start -p ${PORT:-3000}",
     "lint": "eslint .",
     "db:push": "prisma db push --accept-data-loss",
     "db:generate": "prisma generate"
