@@ -25,6 +25,7 @@ export interface AyarItem {
 }
 
 export const CATEGORIES: AyarCategory[] = [
+  { slug: "nemahang", name: "نماهنگ", c1: "#22190b", c2: "#0d0d13" },
   { slug: "ad-design", name: "طراحی تبلیغاتی", c1: "#221d0e", c2: "#0d0d13" },
   { slug: "mazhabi-design", name: "طراحی مذهبی", c1: "#1a1822", c2: "#0d0d13" },
   { slug: "logo-design", name: "طراحی لوگو", c1: "#211910", c2: "#0d0d13" },
@@ -36,7 +37,7 @@ export const ITEMS: AyarItem[] = [
   {
     id: 1,
     title: "نماهنگ شبگرد",
-    category: "video-editing",
+    category: "nemahang",
     mediaType: "video",
     mediaUrl: "/uploads/poster-shabgard.png",
     driveUrl: "https://drive.google.com/file/d/18hcVv9EZCFPMVJ_3LnDc6wBxEubtZQEp/preview",
@@ -48,7 +49,7 @@ export const ITEMS: AyarItem[] = [
   {
     id: 2,
     title: "طلوع",
-    category: "video-editing",
+    category: "nemahang",
     mediaType: "image",
     mediaUrl: "/uploads/poster-tulu.png",
     description: "تدوین نماهنگ کویر در اولین نور صبح؛ برش‌های آروم و پالت گرم.",
@@ -57,7 +58,7 @@ export const ITEMS: AyarItem[] = [
   {
     id: 3,
     title: "ماه",
-    category: "video-editing",
+    category: "nemahang",
     mediaType: "image",
     mediaUrl: "/uploads/poster-mah.png",
     description: "نماهنگ شبانه با مهتاب، موج و رنگ‌های سرد؛ تدوین و کالر گریید اختصاصی.",
@@ -66,7 +67,7 @@ export const ITEMS: AyarItem[] = [
   {
     id: 4,
     title: "آینه",
-    category: "video-editing",
+    category: "nemahang",
     mediaType: "image",
     mediaUrl: "/uploads/poster-ayineh.png",
     description: "نماهنگی درباره‌ی هویت و بازتاب؛ ساختار روایی و موشن آرام.",
@@ -75,7 +76,7 @@ export const ITEMS: AyarItem[] = [
   {
     id: 5,
     title: "فولاد",
-    category: "short-video",
+    category: "nemahang",
     mediaType: "image",
     mediaUrl: "/uploads/poster-folad.png",
     description: "تیزر کوتاه با ساختار، سایه و جرقه؛ ریتم تند و برش‌های تیز.",
@@ -84,7 +85,7 @@ export const ITEMS: AyarItem[] = [
   {
     id: 6,
     title: "خانه",
-    category: "short-video",
+    category: "nemahang",
     mediaType: "image",
     mediaUrl: "/uploads/poster-khaneh.png",
     description: "تیزر یک دقیقه‌ای؛ یک اتاق و یک شعاع نور — قاب‌بندی مینیمال.",

@@ -11,7 +11,7 @@ import { ITEMS, catName, toFa, type AyarItem } from "@/data/ayar";
  * صحنه، براکت‌های دوربین، نوار REC + تایم‌کد زنده، اکولایزر صداگذاری،
  * چیپ‌های ویژگی و CTA دوگانه (سفارش + همه‌ی نماهنگ‌ها).
  */
-const VIDEOS: AyarItem[] = ITEMS.filter((i) => i.category === "video-editing");
+const VIDEOS: AyarItem[] = ITEMS.filter((i) => i.category === "nemahang");
 
 const CHIPS = [
   { icon: Sparkles, label: "تدوین ریتمیک" },
@@ -70,7 +70,7 @@ export function VideoShowcase() {
 
       <div className="container">
         <div className="hs-label hs-label-center sc2-label">
-          <span className="bdot" /> تخصص اصلی استودیو
+          <span className="bdot" /> تخصص من — محمدحنان زارع
         </div>
         <h2 className="sc-title sc2-title" id="sc-title">
           <span className="sc2-word">نماهنگ</span>
@@ -212,7 +212,7 @@ export function VideoShowcase() {
             سفارش نماهنگ
             <span className="ctaarrow">←</span>
           </Link>
-          <Link href="/portfolio?cat=video-editing" className="sc2-all">
+          <Link href="/nemahang" className="sc2-all">
             همه‌ی نماهنگ‌ها
             <span aria-hidden>←</span>
           </Link>

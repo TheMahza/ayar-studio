@@ -19,31 +19,51 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "استودیو عیار | خلق تصویر ماندگار",
+    default: "محمدحنان زارع | استودیو عیار — خلق تصویر ماندگار",
     template: "%s | استودیو عیار",
   },
   description:
-    "استودیو عیار ارائه‌دهنده خدمات حرفه‌ای عکاسی، فیلمبرداری، تدوین و تولید محتوای دیجیتال",
+    "محمدحنان زارع؛ سازنده نماهنگ، تدوینگر و بنیان‌گذار استودیو عیار. نماهنگ می‌سازد، تدوین می‌کند و طراحی می‌کند.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "استودیو عیار | خلق تصویر ماندگار",
-    description: "خدمات حرفه‌ای عکاسی، فیلمبرداری، تدوین و تولید محتوای دیجیتال",
+    title: "محمدحنان زارع | استودیو عیار — خلق تصویر ماندگار",
+    description:
+      "سازنده نماهنگ، تدوینگر و بنیان‌گذار استودیو عیار. مشاهده نماهنگ‌ها و سفارش پروژه.",
     url: SITE_URL,
     type: "website",
     locale: "fa_IR",
   },
 };
 
-/* Schema JSON-LD — مثل index.php اصلی */
+/* Schema JSON-LD — مثل index.php اصلی (نسخه‌ی شخصی) */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Person",
+      "@id": "https://ayarst.ir/#mohammadhanan-zare",
+      name: "محمدحنان زارع",
+      alternateName: ["Mohammad Hanan Zare", "Mohammadhanan Zare"],
+      url: SITE_URL,
+      mainEntityOfPage: "https://ayarst.ir/about",
+      jobTitle: "سازنده نماهنگ و تدوینگر",
+      description: "سازنده نماهنگ، تدوینگر و طراح؛ بنیان‌گذار استودیو عیار.",
+      worksFor: { "@type": "Organization", name: "استودیو عیار", url: SITE_URL },
+      knowsAbout: ["نماهنگ", "تدوین ویدیو", "طراحی گرافیک", "طراحی لوگو"],
+      sameAs: [
+        "https://instagram.com/studio.ayar",
+        "https://eitaa.com/AyarStudio",
+        "https://aparat.com/AyarStudio",
+      ],
+    },
+    {
       "@type": "Organization",
+      "@id": "https://ayarst.ir/#organization",
       name: "استودیو عیار",
       url: SITE_URL,
       logo: `${SITE_URL}/uploads/logo-mark.png`,
       description: "استودیو خلاقانه عکاسی، فیلمبرداری، تدوین و تولید محتوا",
+      founder: { "@id": "https://ayarst.ir/#mohammadhanan-zare" },
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",

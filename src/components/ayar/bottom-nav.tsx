@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Home, Images, PenTool, User } from "lucide-react";
+import { Home, Images, Music, PenTool, User } from "lucide-react";
 
 /**
  * BottomNav — ناوبری پایین موبایل با pill لغزان (parts/bottom_nav.php + script.js)
@@ -18,8 +18,9 @@ export function BottomNav() {
   const items = [
     { href: "/", id: "home", label: "خانه", icon: Home },
     { href: "/portfolio", id: "portfolio", label: "نمونه‌کارها", icon: Images },
+    { href: "/nemahang", id: "nemahang", label: "نماهنگ", icon: Music },
     { href: "/order", id: "order", label: "سفارش", icon: PenTool },
-    { href: "/about", id: "about", label: "درباره ما", icon: User },
+    { href: "/about", id: "about", label: "درباره", icon: User },
   ];
 
   const isActive = (href: string) => pathname === href;

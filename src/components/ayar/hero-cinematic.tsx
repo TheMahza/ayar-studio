@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
  * بج اسکن‌دار + لوگو با رینگ‌های چرخان + تایپ‌رایتر + CTA + فلش پایین‌رو.
  */
 
-const WORDS = ["ماندگار می‌کنیم", "جاودان می‌سازیم", "متمایز می‌کنیم", "برجسته می‌نماییم"];
+const WORDS = ["در یاد می‌ماند", "دلت را می‌لرزاند", "ریتم دارد", "قاب‌قاب می‌شود"];
 
 export function HeroCinematic() {
   const pathname = usePathname();
@@ -264,7 +264,7 @@ export function HeroCinematic() {
       <div className="hcontent" id="hcontent">
         <div className="hbadge han" style={{ "--d": "0ms" } as React.CSSProperties}>
           <span className="bdot" />
-          <span>استودیو خلاق&nbsp;|&nbsp;۲۰۲۶</span>
+          <span>سازنده نماهنگ&nbsp;|&nbsp;استودیو عیار</span>
           <span className="bscan" />
         </div>
 
@@ -275,28 +275,32 @@ export function HeroCinematic() {
           <img src="/uploads/logo-horizontal.png" alt="استودیو عیار" width={290} height={90} />
         </div>
 
-        <h1 className="hheadline han" style={{ "--d": "300ms" } as React.CSSProperties}>
-          <span className="hline1">ما ایده‌های شما را</span>
+        <h1 className="hname han" style={{ "--d": "300ms" } as React.CSSProperties}>
+          محمدحنان <span className="gold-fill">زارع</span>
+        </h1>
+
+        <p className="hheadline han" style={{ "--d": "430ms" } as React.CSSProperties}>
+          <span className="hline1">نماهنگ می‌سازم که</span>
           <span className="hline2">
             <span id="tw" ref={twRef} />
             <span className="tcursor">|</span>
           </span>
-        </h1>
+        </p>
 
-        <p className="hsub han" style={{ "--d": "450ms" } as React.CSSProperties}>
-          از طراحی لوگو و هویت بصری گرفته تا تدوین ویدیو و تولید محتوا،
-          با تیمی خلاق و ابزارهای مدرن، هر پروژه را به اثری ماندگار تبدیل می‌کنیم.
+        <p className="hsub han" style={{ "--d": "560ms" } as React.CSSProperties}>
+          محمدحنان زارع؛ بنیان‌گذار استودیو عیار. نماهنگ می‌سازم، تدوین می‌کنم و طراحی می‌کنم —
+          از ایده‌ی اول تا تصویری که در یاد بماند.
         </p>
 
         <div className="hcta han" style={{ "--d": "600ms" } as React.CSSProperties}>
-          <a href="/portfolio" className="ctap">
+          <a href="/nemahang" className="ctap">
             <span className="ctashine" />
-            <span className="ctaicon">✦</span>
-            مشاهده نمونه کارها
+            <span className="ctaicon">▶</span>
+            دیدن نماهنگ‌ها
             <span className="ctaarrow">←</span>
           </a>
           <a href="/order" className="ctas">
-            ثبت سفارش
+            سفارش نماهنگ
           </a>
         </div>
       </div>

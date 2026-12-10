@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
-import { Target, Eye, Users } from "lucide-react";
+import Link from "next/link";
+import { Target, Eye, Users, Gem } from "lucide-react";
 import { Reveal } from "@/components/ayar/reveal";
+import { MePortrait } from "@/components/ayar/me-portrait";
 
-/** صفحه‌ی درباره ما — بازسازی وفادارِ about.php */
+/** صفحه‌ی درباره — شخصی، به نام محمدحنان زارع (بازسازی about.php پچ شخصی‌سازی) */
+
 export const metadata: Metadata = {
-  title: "درباره ما",
+  title: "محمدحنان زارع — درباره",
+  description:
+    "محمدحنان زارع؛ سازنده نماهنگ، تدوینگر و بنیان‌گذار استودیو عیار. نماهنگ می‌سازد، تدوین می‌کند و طراحی می‌کند.",
   alternates: { canonical: "/about" },
 };
 
 const CARDS = [
   {
     icon: Target,
-    title: "مأموریت ما",
-    desc: "استودیو عیار با هدف ارائه خدمات خلاقانه بصری در حوزه طراحی گرافیک، تدوین ویدیو و هویت بصری برند تأسیس شده است.",
+    title: "مأموریت من",
+    desc: "ساختن تصویری که در یاد بماند — از ایده‌ی اول تا تدوین نهایی، همه‌ی مراحل با وسواس و دقت.",
   },
   {
     icon: Eye,
-    title: "دیدگاه ما",
-    desc: "ما باور داریم هر برند داستانی منحصربه‌فرد دارد. وظیفه ما روایت آن داستان با زبان تصویر است.",
+    title: "دیدگاه من",
+    desc: "هر پروژه یک روایت است؛ قاب، صدا و ریتم باید در خدمت همان روایت باشند، نه تزئین آن.",
   },
   {
     icon: Users,
-    title: "تیم ما",
-    desc: "تیم عیار از طراحان، متخصصان تدوین و استراتژیست‌های محتوا تشکیل شده که همگی با شور و اشتیاق کار می‌کنند.",
+    title: "همراهی مشتری",
+    desc: "از جلسه‌ی اول تا تحویل نهایی کنار مشتری هستم — بازخورد، اصلاح و تکرار تا رضایت کامل.",
   },
 ];
 
@@ -43,16 +48,54 @@ export default function AboutPage() {
         <div className="container phb-inner">
           <div className="phb-badge">
             <span className="bdot" />
-            درباره ما
+            درباره
           </div>
           <h1 className="phb-title">
-            استودیو <span className="gold-grad">عیار</span>
+            محمدحنان <span className="gold-grad">زارع</span>
           </h1>
-          <p className="phb-sub">تیمی از خلاقان متعهد به ساختن تصاویر ماندگار</p>
+          <p className="phb-sub">
+            سازنده نماهنگ · تدوینگر · بنیان‌گذار استودیو عیار
+          </p>
         </div>
       </div>
 
       <main className="container about-content">
+        {/* معرفی من */}
+        <section className="me-sec about-intro reveal">
+          <MePortrait />
+          <div className="me-text">
+            <h2 className="me-name">
+              من <span className="gold-fill">محمدحنان</span> هستم
+            </h2>
+            <div className="me-role gold-fill">کسی که نماهنگ می‌سازد</div>
+            <p>
+              نماهنگ‌سازی برای من شغل نیست؛ طرز نگاه کردنه. از ایده و قاب‌بندی تا تدوین و
+              صداگذاری، همه‌ی مراحل را خودم انجام می‌دهم تا خروجی، دقیقاً همون چیزی باشد که
+              سر ضبط شدن، در ذهنم بوده.
+            </p>
+            <p>
+              محصول هم می‌سازم؛ <strong>BozPoint</strong> با بیش از ۱۵ هزار کاربر یکی از
+              اون‌هاست. برای همین هم نگاه هنری دارم، هم نگاه محصول.
+            </p>
+            <div className="me-chips">
+              <span className="me-chip main">سازنده نماهنگ</span>
+              <span className="me-chip">تدوین ویدیو</span>
+              <span className="me-chip">طراحی گرافیک</span>
+              <span className="me-chip">بنیان‌گذار استودیو عیار</span>
+              <span className="me-chip">مالک BozPoint</span>
+            </div>
+            <div className="me-cta">
+              <Link href="/nemahang" className="ctap">
+                <span className="ctashine" />
+                دیدن نماهنگ‌ها
+              </Link>
+              <Link href="/order" className="ctas">
+                سفارش نماهنگ
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <div className="about-grid">
           {CARDS.map((c, i) => (
             <Reveal key={c.title} className="about-card" delay={i * 0.15}>
@@ -65,9 +108,21 @@ export default function AboutPage() {
           ))}
         </div>
 
+        {/* عیار یعنی چه */}
+        <Reveal className="about-card about-card--wide" delay={0.3}>
+          <div className="ac-icon">
+            <Gem aria-hidden />
+          </div>
+          <h3>عیار یعنی چه؟</h3>
+          <p>
+            عیار یعنی سنجیدن خلوص. این استودیو را با همین وسواس ساخته‌ام: هر کاری باید قبل از
+            تحویل، «عیار» بخورد.
+          </p>
+        </Reveal>
+
         <div className="about-timeline">
           <h2 className="category-title">
-            <span className="cat-title-text">مسیر ما</span>
+            <span className="cat-title-text">مسیر من</span>
           </h2>
           <div className="timeline">
             {TIMELINE.map((t, i) => (
@@ -88,10 +143,10 @@ export default function AboutPage() {
         <div className="container">
           <div className="cta-banner">
             <div className="ctab-orb" />
-            <span className="ctab-title">با ما همراه شوید</span>
-            <a href="/order" className="ctap">
-              ثبت سفارش <span className="ctaarrow">←</span>
-            </a>
+            <span className="ctab-title">نماهنگ بعدی، مال تو باشد</span>
+            <Link href="/order" className="ctap">
+              سفارش نماهنگ <span className="ctaarrow">←</span>
+            </Link>
           </div>
         </div>
       </div>

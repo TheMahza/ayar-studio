@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 /**
  * server.js — اجرای اپ Next.js بدون داکر (cPanel Passenger / Setup Node.js App)
  *
