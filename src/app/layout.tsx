@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./mahza.css";
 import { SiteIntro } from "@/components/ayar/intro";
 import { ScrollProgress } from "@/components/ayar/scroll-progress";
 import { Header } from "@/components/ayar/header";
@@ -43,13 +44,21 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://ayarst.ir/#mohammadhanan-zare",
       name: "محمدحنان زارع",
-      alternateName: ["Mohammad Hanan Zare", "Mohammadhanan Zare"],
+      alternateName: ["Mohammad Hanan Zare", "Mohammadhanan Zare", "محزا", "Mahza"],
       url: SITE_URL,
       mainEntityOfPage: "https://ayarst.ir/about",
       jobTitle: "سازنده نماهنگ و تدوینگر",
-      description: "سازنده نماهنگ، تدوینگر و طراح؛ بنیان‌گذار استودیو عیار.",
+      description:
+        "سازنده نماهنگ، تدوینگر و طراح؛ بنیان‌گذار استودیو عیار و مالک برند محزا (mahza.art).",
       worksFor: { "@type": "Organization", name: "استودیو عیار", url: SITE_URL },
-      knowsAbout: ["نماهنگ", "تدوین ویدیو", "طراحی گرافیک", "طراحی لوگو"],
+      knowsAbout: [
+        "نماهنگ",
+        "تدوین ویدیو",
+        "طراحی گرافیک",
+        "طراحی لوگو",
+        "طراحی وب",
+        "ساخت بازی و بات",
+      ],
       sameAs: [
         "https://instagram.com/studio.ayar",
         "https://eitaa.com/AyarStudio",

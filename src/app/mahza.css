@@ -1,0 +1,180 @@
+/* ═══════════════════════════════════════════════════════════════
+   MAHZA ECOSYSTEM — «دنیای محزا»
+   بازآفرینیِ محتوای hub شخصیِ mahza.art روی سیستم طراحی عیار:
+   امضای برندِ محزا روی همه‌ی کارهای محمدحنان زارع.
+   ═══════════════════════════════════════════════════════════════ */
+
+.mz-sec{
+  position:relative;
+  margin:3.5rem 0;
+  padding:clamp(2.2rem,5vw,3.2rem) 0;
+  overflow:hidden;
+  isolation:isolate;
+  border-top:1px solid rgba(255,215,0,.07);
+  border-bottom:1px solid rgba(255,215,0,.07);
+  background:
+    radial-gradient(900px 460px at 88% -12%,rgba(255,200,0,.065),transparent 62%),
+    radial-gradient(760px 420px at 8% 112%,rgba(255,140,0,.05),transparent 62%),
+    linear-gradient(180deg,#05050b,#08080f);
+}
+.mz-grid-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,215,0,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,215,0,.03) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 85% 80% at 50% 45%,#000 25%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 85% 80% at 50% 45%,#000 25%,transparent 100%);
+}
+.mz-ghost{
+  position:absolute;bottom:2%;left:50%;transform:translateX(-50%);
+  z-index:0;pointer-events:none;user-select:none;
+  font-family:"Bold",sans-serif;
+  font-size:clamp(6rem,22vw,16rem);line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(255,215,0,.05);
+  white-space:nowrap;
+}
+.mz-inner{position:relative;z-index:1}
+.mz-head{margin-bottom:.4rem}
+.mz-title{
+  font-size:clamp(1.5rem,4vw,2.3rem);
+  font-family:"Bold",system-ui,sans-serif;color:#fff;
+  line-height:1.35;margin:.35rem 0 0;
+}
+.mz-gold{
+  background:linear-gradient(135deg,#ffd700,#ff8c00,#ffd700);
+  background-size:200% auto;
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  animation:shimmer 3.2s linear infinite;
+}
+.mz-intro{
+  max-width:660px;
+  color:#b9b9c4;font-size:.95rem;line-height:2;
+  margin:.9rem 0 0;
+}
+.mz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2.2rem}
+.mz-card{
+  position:relative;overflow:hidden;
+  border-radius:20px;padding:1.6rem 1.5rem;
+  background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,.012));
+  border:1px solid rgba(255,215,0,.1);
+  transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s;
+}
+.mz-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,.3),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.mz-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(255,215,0,.32);
+  box-shadow:0 16px 44px rgba(0,0,0,.45),0 0 30px rgba(255,215,0,.05);
+}
+.mz-card:hover::before{opacity:1}
+.mz-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.05rem}
+.mz-ic{
+  width:50px;height:50px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(255,215,0,.16),rgba(255,140,0,.06));
+  border:1px solid rgba(255,215,0,.24);
+  display:flex;align-items:center;justify-content:center;
+  color:#ffd700;font-size:1.25rem;
+  transition:background .3s,box-shadow .3s;
+}
+.mz-card:hover .mz-ic{background:rgba(255,215,0,.2);box-shadow:0 0 20px rgba(255,215,0,.16)}
+.mz-tag{
+  font-size:.66rem;padding:.3rem .8rem;border-radius:50px;white-space:nowrap;
+  background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.22);color:rgba(255,215,0,.85);
+  font-family:"Light",sans-serif;letter-spacing:.04em;
+}
+.mz-fa{font-family:"Bold",system-ui,sans-serif;font-size:1.05rem;color:#fff;margin-bottom:.18rem}
+.mz-en{
+  font-family:"Light",sans-serif;font-size:.62rem;letter-spacing:.2em;
+  color:rgba(255,215,0,.5);margin-bottom:.7rem;
+}
+.mz-desc{font-size:.83rem;color:rgba(200,200,215,.62);line-height:1.85;margin:0}
+.mz-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.2rem;min-height:34px}
+.mz-kicker{font-size:.7rem;color:rgba(255,215,0,.55);font-family:"Light",sans-serif;letter-spacing:.05em}
+.mz-go{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  border:1px solid rgba(255,215,0,.3);color:#ffd700;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,215,0,.06);
+  transition:background .25s,color .25s,transform .25s,box-shadow .25s;
+}
+.mz-go svg{width:15px;height:15px}
+@media(hover:hover){
+  .mz-card:hover .mz-go{background:#ffd700;color:#000;transform:translateX(-4px);box-shadow:0 0 16px rgba(255,215,0,.35)}
+}
+.mz-more{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:1.7rem}
+.mz-more-label{font-size:.72rem;color:rgba(200,200,215,.45);font-family:"Light",sans-serif}
+.mz-more-chip{
+  font-size:.72rem;padding:.42rem .95rem;border-radius:50px;
+  background:rgba(255,255,255,.03);
+  border:1px dashed rgba(255,215,0,.2);color:#c9c9d4;
+}
+.mz-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden;
+  background:rgba(255,255,255,.015);
+  margin-top:1.7rem;
+}
+.mz-stat{text-align:center;padding:1.5rem 1rem;transition:background .3s}
+.mz-stat + .mz-stat{border-inline-start:1px solid rgba(255,255,255,.06)}
+.mz-stat:hover{background:rgba(255,215,0,.03)}
+.mz-stat b{
+  display:block;font-family:"Bold",system-ui,sans-serif;font-size:1.75rem;line-height:1.2;
+  background:linear-gradient(135deg,#fff,#ffe9a8);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.mz-stat span{display:block;font-size:.72rem;color:rgba(200,200,215,.5);margin-top:.4rem}
+.mz-sig{
+  position:relative;overflow:hidden;text-align:center;
+  margin-top:2.6rem;padding:2.7rem 1rem 2.3rem;
+  border:1px solid rgba(255,215,0,.14);border-radius:26px;
+  background:linear-gradient(160deg,rgba(255,215,0,.05),rgba(255,140,0,.015) 55%,transparent);
+}
+.mz-sig::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,215,0,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,215,0,.03) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 20%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 20%,transparent 100%);
+}
+.mz-mark{
+  position:relative;
+  font-family:"Bold",system-ui,sans-serif;
+  font-size:clamp(3rem,9vw,5.2rem);line-height:1.15;
+  background:linear-gradient(135deg,#ffe08a 0%,#ffd700 32%,#c8860b 66%,#ffd700 100%);
+  background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;
+  animation:shimmer 5.5s linear infinite;
+  filter:drop-shadow(0 10px 40px rgba(255,180,0,.22));
+}
+.mz-sig-sub{position:relative;font-size:.92rem;color:#b9b9c4;margin:.8rem auto 0;max-width:520px}
+.mz-sig-en{
+  position:relative;font-family:"Light",sans-serif;font-size:.64rem;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,215,0,.4);margin-top:.6rem;
+}
+.mz-cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:2.2rem}
+
+@media(max-width:768px){
+  .mz-sec{margin:2.5rem 0}
+  .mz-ghost{display:none}
+  .mz-grid{grid-template-columns:1fr;gap:.85rem;margin-top:1.8rem}
+  .mz-card{padding:1.3rem 1.15rem}
+  .mz-stats{grid-template-columns:repeat(2,1fr);margin-top:1.5rem}
+  .mz-stat{padding:1.15rem .8rem}
+  .mz-stat + .mz-stat{border-inline-start:none}
+  .mz-stat:nth-child(even){border-inline-start:1px solid rgba(255,255,255,.06)}
+  .mz-stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.06)}
+  .mz-sig{margin-top:2rem;padding:2.1rem .8rem 1.9rem;border-radius:20px}
+  .mz-cta{flex-direction:column;align-items:stretch;margin-top:1.8rem}
+  .mz-cta .ctap,.mz-cta .ctas{justify-content:center;width:100%}
+  .mz-more{gap:.45rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .mz-gold,.mz-mark{animation:none!important}
+  .mz-card,.mz-go{transition:none!important}
+}

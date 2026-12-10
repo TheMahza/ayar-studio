@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Target, Eye, Users, Gem } from "lucide-react";
+import { Target, Eye, Users, Gem, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/ayar/reveal";
 import { MePortrait } from "@/components/ayar/me-portrait";
 
@@ -118,6 +118,26 @@ export default function AboutPage() {
             عیار یعنی سنجیدن خلوص. این استودیو را با همین وسواس ساخته‌ام: هر کاری باید قبل از
             تحویل، «عیار» بخورد.
           </p>
+        </Reveal>
+
+        {/* محزا — امضای همه‌ی کارها (بازآفرینیِ hub mahza.art) */}
+        <Reveal className="about-card about-card--wide mz-about-brand" delay={0.4}>
+          <div className="ac-icon">
+            <Sparkles aria-hidden />
+          </div>
+          <h3>محزا؛ امضای همه‌ی کارها</h3>
+          <p>
+            دنیای من فقط استودیو نیست. محزا برندِ مشترکِ همه‌ی محصولاتم است — از
+            <strong> بزپوینت </strong>با ۱۵ هزار بازیکن و <strong>بوز آکادمی</strong>،
+            تا پروژه‌های وبِ سفارشی مثل <strong>فروشگاه یاس نبوی</strong>. همه‌شان یک
+            وسواس مشترک دارند: محصولی که بماند.
+          </p>
+          <div className="me-chips mz-about-chips">
+            <span className="me-chip main">محزا · Mahza</span>
+            <span className="me-chip">بزپوینت</span>
+            <span className="me-chip">بوز آکادمی</span>
+            <span className="me-chip">فروشگاه یاس نبوی</span>
+          </div>
         </Reveal>
 
         <div className="about-timeline">
