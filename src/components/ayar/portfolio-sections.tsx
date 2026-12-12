@@ -29,7 +29,7 @@ export function PfHero() {
     e.preventDefault();
     const target = document.getElementById("pf-grid-anchor");
     if (!target) return;
-    const hdr = document.querySelector("header.site-header");
+    const hdr = document.querySelector<HTMLElement>("header.site-header");
     const offset = hdr ? hdr.offsetHeight + 16 : 72;
     window.scrollTo({
       top: target.getBoundingClientRect().top + window.scrollY - offset,
@@ -121,7 +121,7 @@ const CAT_ICONS: Record<string, typeof Brush> = {
 
 export function PfCats() {
   return (
-    <PfReveal className="pf-cats" as="section">
+    <PfReveal className="pf-cats">
       <div className="pf-eyebrow">
         <span className="bdot" /> دسته‌بندی‌ها
       </div>
