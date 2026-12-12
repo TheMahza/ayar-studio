@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "include": [
+    "next-env.d.ts",
+    "next.config.ts",
+    "src/app/**/*.ts",
+    "src/app/**/*.tsx",
+    "src/components/ayar/**/*.ts",
+    "src/components/ayar/**/*.tsx",
+    "src/data/**/*.ts",
+    "src/lib/**/*.ts",
+    ".next/types/**/*.ts"
+  ]
+}

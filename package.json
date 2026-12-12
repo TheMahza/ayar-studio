@@ -9,10 +9,9 @@
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "assets": "node scripts/fetch-assets.mjs",
-    "build": "node scripts/fetch-assets.mjs && next build",
+    "build": "node scripts/fetch-assets.mjs && next build --webpack",
     "start": "next start -p ${PORT:-3000}",
-    "lint": "eslint .",
-    "postinstall": "node scripts/fetch-assets.mjs && next build"
+    "lint": "eslint ."
   },
   "dependencies": {
     "clsx": "^2.1.1",
