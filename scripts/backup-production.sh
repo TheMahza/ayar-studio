@@ -107,7 +107,9 @@ full_extras() {
   tar -C "$root" -czf "$dest/uploads.tar.gz" uploads
   # Files changed from now on belong to the next archive.
   touch "$dest/STAMP"
-  base=$(<"$state/backup-path" 2>/dev/null) || base=
+  base=
+  # bash 4 reads the file only when the redirection is the whole substitution.
+  [[ -r "$state/backup-path" ]] && base=$(<"$state/backup-path")
   [[ -n "$base" && -f "$base/public_html.tar" ]] && reference="$base/public_html.tar"
   for marker in "$state"/backups/*-full/STAMP; do
     [[ "$marker" -ef "$dest/STAMP" ]] && continue
