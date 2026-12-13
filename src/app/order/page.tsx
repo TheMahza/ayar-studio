@@ -1,3 +1,5 @@
+import { Brief } from "@/components/ayar/brief";
+import { services } from "@/lib/studio-content";
 import { Questions } from "@/components/ayar/studio-pages";
 import { Phone, Send } from "lucide-react";
 export const metadata = {
@@ -17,7 +19,7 @@ export default function Order() {
             موضوع کار و تاریخی که در نظر داری رو بگو. اگر نمونه‌ای دیدی که به
             سلیقه‌ات نزدیکه، لینک اون رو هم توی ایتا بفرست.
           </p>
-          <div className="paths">
+          <div className="order-actions">
             <a className="gold-link" href="https://eitaa.com/mahzaadmin">
               <Send size={18} />
               پیام در ایتا
@@ -29,6 +31,11 @@ export default function Order() {
           </div>
         </div>
       </div>
+      <Brief services={services.map((s) => s.title)} />
+      <nav className="next-paths">
+        <a href="/services">انتخاب خدمت ←</a>
+        <a href="/about">دربارهٔ من ←</a>
+      </nav>
       <Questions />
     </main>
   );

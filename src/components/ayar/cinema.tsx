@@ -6,6 +6,7 @@ import {
   Clapperboard,
   ListChecks,
   Play,
+  Expand,
 } from "lucide-react";
 import type { publishedProjects } from "@/lib/studio-content";
 
@@ -94,7 +95,11 @@ export function Frame({ project }: { project: Project }) {
       )}
       <span className="caption">
         {project.title}
-        <Play size={16} fill="currentColor" />
+        {project.video ? (
+          <Play size={16} fill="currentColor" />
+        ) : (
+          <Expand size={16} />
+        )}
       </span>
     </a>
   );
@@ -161,11 +166,21 @@ export function Collaboration({
     let pending = 0;
     function update() {
       pending = 0;
-      const distances = rows.map((row) => {
-        const box = row.getBoundingClientRect();
-        return Math.abs(box.top + box.height / 2 - innerHeight * 0.46);
+      const centers = rows.map((row) => {
+        const r = row.getBoundingClientRect();
+        return r.top + r.height / 2;
       });
-      setActive(distances.indexOf(Math.min(...distances)));
+      const distances = centers.map((y) => Math.abs(y - innerHeight * 0.46));
+      const nearest = distances.indexOf(Math.min(...distances));
+      setActive(nearest);
+      const line = innerHeight * 0.46;
+      let progress = 0;
+      for (let i = 1; i < centers.length; i++)
+        progress += Math.min(
+          1,
+          Math.max(0, (line - centers[i - 1]) / (centers[i] - centers[i - 1])),
+        );
+      section.current?.style.setProperty("--travel", String(progress));
     }
     function queue() {
       if (!pending) pending = requestAnimationFrame(update);
@@ -185,40 +200,67 @@ export function Collaboration({
         {dedicated ? <h1>فرایند همکاری</h1> : <h2>فرایند همکاری</h2>}
         <a href="/process#questions">پرسش‌های رایج ←</a>
       </div>
-      <div className="scenes">
-        {steps.map(([Icon, title, body], i) => (
-          <article
-            key={title}
-            className="scene"
-            aria-current={active === i ? "step" : undefined}
-          >
-            <header>
-              <Icon strokeWidth={1.4} />
-              <span>۰{(i + 1).toLocaleString("fa-IR")}</span>
-              <h3>{title}</h3>
-            </header>
-            <p>
-              {body}
-              {dedicated && (
-                <small>
-                  {
-                    [
-                      "از تو می‌پرسیم مخاطبت بعد از دیدن کار، چه چیزی رو باید به خاطر بسپره؟",
-                      "پیش از اجرا مشخص می‌کنیم چه فایل‌هایی لازمه و هر کدوم رو چه کسی آماده می‌کنه.",
-                      "نسخهٔ اول رو که دیدی، می‌تونی بخش‌هایی رو که به نظرت نیاز به تغییر دارن مشخص کنی.",
-                      "مثلاً اگر ویدیو برای نمایشگر سالن و گوشی لازمه، موقع تحویل هر دو نسخه رو بررسی می‌کنیم.",
-                    ][i]
+      <div className="cut-sequence">
+        <div className="scenes">
+          {steps.map(([Icon, title, body], i) => (
+            <article
+              key={title}
+              className="scene"
+              aria-current={active === i ? "step" : undefined}
+            >
+              <header>
+                <Icon strokeWidth={1.4} />
+                <span>۰{(i + 1).toLocaleString("fa-IR")}</span>
+                <h3>{title}</h3>
+              </header>
+              <p>
+                {body}
+                {dedicated && (
+                  <small>
+                    {
+                      [
+                        "از تو می‌پرسیم مخاطبت بعد از دیدن کار، چه چیزی رو باید به خاطر بسپره؟",
+                        "پیش از اجرا مشخص می‌کنیم چه فایل‌هایی لازمه و هر کدوم رو چه کسی آماده می‌کنه.",
+                        "نسخهٔ اول رو که دیدی، می‌تونی بخش‌هایی رو که به نظرت نیاز به تغییر دارن مشخص کنی.",
+                        "مثلاً اگر ویدیو برای نمایشگر سالن و گوشی لازمه، موقع تحویل هر دو نسخه رو بررسی می‌کنیم.",
+                      ][i]
+                    }
+                  </small>
+                )}
+              </p>
+            </article>
+          ))}
+        </div>
+        {projects.length > 0 && (
+          <aside className="film-window" aria-label="قاب‌های منتخب">
+            <div
+              className="film-track"
+              style={
+                {
+                  "--current": active,
+                  "--offset": Math.max(
+                    0,
+                    Math.floor((projects.length - 4) / 2),
+                  ),
+                } as React.CSSProperties
+              }
+            >
+              {projects.map((w, i) => (
+                <div
+                  key={w.id}
+                  className={
+                    i ===
+                    active + Math.max(0, Math.floor((projects.length - 4) / 2))
+                      ? "lit"
+                      : ""
                   }
-                </small>
-              )}
-            </p>
-            {projects[i] && (
-              <aside>
-                <Frame project={projects[i]} />
-              </aside>
-            )}
-          </article>
-        ))}
+                >
+                  <Frame project={w} />
+                </div>
+              ))}
+            </div>
+          </aside>
+        )}
       </div>
     </section>
   );

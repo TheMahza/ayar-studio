@@ -1,10 +1,18 @@
-import { ArrowLeft, Film, Clapperboard, Globe } from "lucide-react";
-import { services, studio } from "@/lib/studio-content";
+import {
+  ArrowLeft,
+  Film,
+  Clapperboard,
+  Globe,
+  Camera,
+  PenTool,
+  Blend,
+} from "lucide-react";
+import { services } from "@/lib/studio-content";
 export function ServicesList() {
   return (
     <div className="offer">
       {services.map(({ title, intro, slug }, i) => {
-        const Icon = [Film, Clapperboard, Globe][i];
+        const Icon = [Film, Clapperboard, Globe, Camera, PenTool, Blend][i];
         return (
           <a key={slug} href={"/services/" + slug}>
             <Icon />
@@ -29,7 +37,7 @@ export function Invitation() {
           چه چیزهایی نیاز داریم.
         </p>
         <a className="gold-link" href="/order">
-          گفت‌وگو با محزا <ArrowLeft size={18} />
+          گفت‌وگو با من <ArrowLeft size={18} />
         </a>
       </div>
     </section>
@@ -58,13 +66,13 @@ export function Page({
 export function JournalLinks() {
   return (
     <div className="journal-links">
-      <a href={studio + "/blog/post/استودیو-عیار-چگونه-ایجاد-شد"}>
+      <a href="/journal/origin">
         <img src="/stills/117.jpg" loading="lazy" alt="" />
         <span>
           استودیو عیار چگونه ایجاد شد؟ <ArrowLeft />
         </span>
       </a>
-      <a href={studio + "/blog/post/about"}>
+      <a href="/journal/studio">
         <img loading="lazy" src="/uploads/logo-horizontal.png" alt="" />
         <span>
           معرفی کامل استودیو <ArrowLeft />

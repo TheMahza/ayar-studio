@@ -11,14 +11,20 @@ export function Catalogue({ works }: { works: Works }) {
   const [group, select] = useState(0);
   const filtered = works.filter(
     (w) =>
-      (!group || (group === 2) === w.short) &&
+      (!group ||
+        (group === 3 ? !w.video : w.video && (group === 2) === w.short)) &&
       fold(w.title).includes(fold(query)),
   );
   return (
     <>
       <div className="filters">
         <div>
-          {["همه", "تدوین ویدیو", "ویدیوی کوتاه"].map((name, i) => (
+          {[
+            "همه",
+            "تدوین ویدیو",
+            "ویدیوی کوتاه",
+            ...(works.some((w) => !w.video) ? ["تصویر"] : []),
+          ].map((name, i) => (
             <button
               key={i}
               aria-pressed={i === group}

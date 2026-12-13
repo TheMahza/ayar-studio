@@ -23,64 +23,112 @@ export const services = [
       "طراحی و توسعهٔ سایت فارسی برای معرفی کسب‌وکار، انتشار محتوا یا دریافت درخواست.",
     inputs: "هدف سایت، صفحه‌های موردنیاز و امکاناتی را که لازم داری توضیح بده.",
   },
+  {
+    slug: "filming",
+    title: "فیلم‌برداری",
+    intro: "از انتخاب لوکیشن و چیدن فهرست نماها تا ضبط اجرا و رویداد.",
+    inputs:
+      "زمان، محل اجرا، مدت برنامه و فهرست لحظه‌هایی که باید ثبت شوند را بفرست.",
+  },
+  {
+    slug: "graphic",
+    title: "طراحی گرافیک",
+    intro: "طراحی نشانه، پوستر، جلد و اقلام چاپی برای یک مجموعه یا رویداد.",
+    inputs: "متن نهایی، نشان مجموعه، ابعاد و محل نمایش یا چاپ را مشخص کن.",
+  },
+  {
+    slug: "motion",
+    title: "موشن‌گرافیک",
+    intro: "جان دادن به نوشته‌ها و عناصر گرافیکی برای تیتراژ و ویدیوهای کوتاه.",
+    inputs: "فایل‌های گرافیکی، متن، مدت تقریبی و محل انتشار را بفرست.",
+  },
 ];
-async function shortVideoIds() {
-  const ids = new Set(snapshot.filter((w) => w.short).map((w) => w.id));
-  try {
-    const response = await fetch(studio + "/api/get_all_portfolio.php?page=1", {
-      next: { revalidate: 300 },
-      signal: AbortSignal.timeout(3500),
-    });
-    if (response.ok)
-      for (const item of (await response.json()).items) {
-        if (item.category_slug === "short-video-editing")
-          ids.add(String(item.id));
-      }
-  } catch {
-    /* Keep the last published classifications during an outage. */
-  }
-  return ids;
+
+type Work = {
+  id: string;
+  title: string;
+  media: string;
+  video: boolean;
+  poster?: string;
+  short: boolean;
+};
+async function read(path: string) {
+  const r = await fetch(studio + path, {
+    next: { revalidate: 300 },
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!r.ok) throw Error("Archive unavailable");
+  return r;
 }
-export async function publishedProjects() {
-  try {
-    const [shorts, response] = await Promise.all([
-      shortVideoIds(),
-      fetch(studio + "/nemahang", {
-        next: { revalidate: 300 },
-        signal: AbortSignal.timeout(6000),
-      }),
-    ]);
-    if (!response.ok) return snapshot;
-    const html = await response.text();
-    const projects = [
-      ...html.matchAll(
-        /<a class="nm-card[^"]*" href="item\.php\?id=(\d+)">([\s\S]*?)<\/a>/g,
-      ),
-    ].flatMap(([, id, card]) => {
-      const title = card
-        .match(/<h2 class="nm-card-title">([^<]+)<\/h2>/)?.[1]
-        ?.trim();
-      const media = card.match(
-        /<(video|img)[^>]+src="\/?(uploads\/[\w.-]+)(?:#[^"]*)?"/,
-      );
-      const poster = existsSync("public/stills/" + id + ".jpg")
-        ? "/stills/" + id + ".jpg"
-        : undefined;
-      return title && media
-        ? [
-            {
-              id,
-              title,
-              short: shorts.has(id),
-              poster,
-              media: studio + "/" + media[2],
-              video: media[1] === "video",
-            },
-          ]
-        : [];
-    });
-    return projects.length ? projects : snapshot;
-  } catch {
-    return snapshot;
+async function gallery() {
+  const items: Work[] = [];
+  for (let page = 1; page <= 50; page++) {
+    try {
+      const data = await (
+        await read("/api/get_all_portfolio.php?page=" + page)
+      ).json();
+      for (const row of data.items) {
+        const id = String(row.id),
+          title = String(row.title || "").trim();
+        const file = String(row.media_url || "")
+          .replace(/^https:\/\/ayarst\.ir\//, "")
+          .replace(/^\/?(uploads\/)?/, "");
+        if (
+          !/^\d+$/.test(id) ||
+          !title ||
+          !/^[^/?#\\]+\.(png|jpe?g|gif|webp|avif|mp4|webm|mov|m4v)$/i.test(file)
+        )
+          continue;
+        const video = /\.(mp4|webm|mov|m4v)$/i.test(file);
+        items.push({
+          id,
+          title,
+          video,
+          media: studio + "/uploads/" + encodeURIComponent(file),
+          short: video && row.category_slug === "short-video-editing",
+        });
+      }
+      if (!data.has_more || !data.items.length) break;
+    } catch {
+      break;
+    }
   }
+  return items;
+}
+export async function publishedProjects(): Promise<Work[]> {
+  const [items, html] = await Promise.all([
+    gallery(),
+    read("/nemahang")
+      .then((r) => r.text())
+      .catch(() => ""),
+  ]);
+  const films: Work[] = [];
+  for (const [, id, card] of html.matchAll(
+    /<a class="nm-card[^"]*" href="item\.php\?id=(\d+)">([\s\S]*?)<\/a>/g,
+  )) {
+    const title = card
+      .match(/<h2 class="nm-card-title">([^<]+)<\/h2>/)?.[1]
+      ?.trim();
+    const media = card.match(
+      /<(video|img)[^>]+src="\/?(uploads\/[\w.-]+)(?:#[^"]*)?"/,
+    );
+    if (title && media)
+      films.push({
+        id,
+        title,
+        short: snapshot.some((w) => w.id === id && w.short),
+        media: studio + "/" + media[2],
+        video: media[1] === "video",
+      });
+  }
+  const all = new Map(
+    [...(films.length ? films : snapshot), ...items].map((w) => [w.id, w]),
+  );
+  return Array.from(all.values(), (w) => ({
+    ...w,
+    poster:
+      w.video && existsSync("public/stills/" + w.id + ".jpg")
+        ? "/stills/" + w.id + ".jpg"
+        : undefined,
+  }));
 }

@@ -1,15 +1,20 @@
 import { Page, JournalLinks } from "@/components/ayar/studio-pages";
 export const metadata = {
-  title: "مجلهٔ عیار",
+  title: "مجلهٔ استودیو عیار",
   alternates: { canonical: "/journal" },
 };
 export default function Journal() {
   return (
-    <Page title="مجلهٔ عیار">
+    <Page title="مجلهٔ استودیو عیار">
+      <p>
+        یادداشت‌های محمدحنان زارع دربارهٔ آغاز عیار و کارهایی که در استودیو انجام
+        می‌دهیم.
+      </p>
       <JournalLinks />
-      <a className="studio-button" href="https://ayarst.ir/blog/">
-        ورود به وبلاگ عیار ←
-      </a>
+      <nav className="next-paths">
+        <a href="/about">دربارهٔ نویسنده ←</a>
+        <a href="/">بازگشت به خانه ←</a>
+      </nav>
     </Page>
   );
 }

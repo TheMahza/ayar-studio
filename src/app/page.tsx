@@ -14,7 +14,13 @@ export default async function Home() {
   const picks = ["117", "87", "81", "85", "123", "62"]
     .map((id) => works.find((work) => work.id === id))
     .filter((work) => work !== undefined);
-  const selected = picks.length >= 4 ? picks : works.slice(0, 6);
+  const selected = Array.from(
+    new Map(
+      [...works.filter((w) => !w.video).slice(0, 2), ...picks, ...works].map(
+        (w) => [w.id, w],
+      ),
+    ).values(),
+  ).slice(0, 6);
   return (
     <main id="main" className="premiere">
       <section className="opening">
@@ -35,7 +41,7 @@ export default async function Home() {
             </a>
           </div>
           <nav className="glass" aria-label="خدمات استودیو">
-            {services.map(({ slug, title }, i) => {
+            {services.slice(0, 3).map(({ slug, title }, i) => {
               const Icon = icons[i];
               return (
                 <a key={slug} href={"/services/" + slug}>
@@ -62,28 +68,28 @@ export default async function Home() {
       <section className="studio-wrap offerings">
         <div className="studio-heading">
           <h2>خدمات استودیو</h2>
-          <a href="/services">همهٔ خدمات ←</a>
+          <a href="/services">جزئیات خدمات ←</a>
         </div>
         <ServicesList />
       </section>
-      <section className="feature music-video studio-wrap">
-        <div>
-          <h2>نماهنگ‌های عیار</h2>
-          <p>از «شب‌های جمعه» تا «مثل حسین» را در فهرست پخش عیار ببین.</p>
-          <a className="gold-link" href="/nemahang">
-            تماشای نماهنگ‌ها ←
-          </a>
-        </div>
-      </section>
-      <Collaboration projects={works.slice(5, 9)} />
-      <div className="studio-wrap paths">
-        <a href="/process">جزئیات همکاری و پرسش‌ها ←</a>
-        <a href="/about">آشنایی با محزا ←</a>
-      </div>
+      <Collaboration
+        projects={[
+          ...works.filter((w) => !w.video),
+          ...works.filter((w) => w.video),
+        ].slice(0, 8)}
+      />
+      <nav className="studio-wrap next-paths">
+        <a href="/process">
+          مراحل همکاری <ArrowLeft size={17} />
+        </a>
+        <a href="/about">
+          دربارهٔ من <ArrowLeft size={17} />
+        </a>
+      </nav>
       <section className="paper reading">
         <div className="studio-wrap">
           <div className="studio-heading">
-            <h2>مجلهٔ عیار</h2>
+            <h2>مجلهٔ استودیو عیار</h2>
             <a href="/journal">فهرست مطالب ←</a>
           </div>
           <JournalLinks />
