@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./studio.css";
+import "./premiere.css";
 import { ScrollProgress } from "@/components/ayar/scroll-progress";
 import { Header } from "@/components/ayar/header";
 import { BottomNav } from "@/components/ayar/bottom-nav";

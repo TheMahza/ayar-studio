@@ -1,4 +1,12 @@
-import Link from "next/link";
-import {Page} from "@/components/ayar/studio-pages";
-export const metadata={title:"فرایند همکاری",alternates:{canonical:"/process"}};
-export default function Process(){return <Page title="فرایند همکاری"><ol><li>هدف، مخاطب و مواد اولیه را باهم مرور می‌کنیم.</li><li>محدودهٔ کار، هزینه و زمان پیشنهادی را مشخص می‌کنیم.</li><li>نسخهٔ اولیه را می‌بینی و بازخوردت را می‌دهی.</li><li>فایل نهایی را برای محل انتشار آماده می‌کنیم.</li></ol><Link className="studio-button" href="/order">شروع همکاری ←</Link></Page>}
+import { Collaboration } from "@/components/ayar/cinema";
+import { publishedProjects } from "@/lib/studio-content";
+
+export const metadata = {title:"فرایند همکاری", alternates:{canonical:"/process"}};
+
+export default async function Process() {
+  const projects = await publishedProjects();
+  return <main id="main">
+    <Collaboration projects={projects.slice(0,4)}/>
+    <div className="studio-wrap studio-band"><a className="gold-link" href="/order">شروع همکاری ←</a></div>
+  </main>;
+}

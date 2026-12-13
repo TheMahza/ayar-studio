@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 export const studio = "https://ayarst.ir";
 export const services = [
   {slug:"video-editing", title:"تدوین ویدیو", intro:"از مرتب کردن راش‌ها تا تدوین، اصلاح رنگ و آماده‌سازی نسخهٔ انتشار.", inputs:"راش‌ها، زمان تقریبی خروجی و نمونه‌ای از ریتم یا سبک مدنظرت را بفرست."},
@@ -12,7 +13,9 @@ export async function publishedProjects() {
     return [...html.matchAll(/<a class="nm-card[^"]*" href="item\.php\?id=(\d+)">([\s\S]*?)<\/a>/g)].flatMap(([,id,card])=>{
       const title=card.match(/<h2 class="nm-card-title">([^<]+)<\/h2>/)?.[1]?.trim();
       const media=card.match(/<(video|img)[^>]+src="\/?(uploads\/[\w.-]+)(?:#[^"]*)?"/);
-      return title && media ? [{id,title,media:studio+"/"+media[2],video:media[1]==="video"}] : [];
+      const poster=existsSync("public/stills/"+id+".jpg") ? "/stills/"+id+".jpg" : undefined;
+      return title && media ? [{id,title,poster,media:studio+"/"+media[2],video:media[1]==="video"}] : [];
     });
   } catch { return []; }
 }
+
