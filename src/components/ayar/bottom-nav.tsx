@@ -23,7 +23,19 @@ export function BottomNav() {
     { href: "/about", id: "about", label: "درباره", icon: User },
   ];
 
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) => pathname === href || (href==="/portfolio" && (pathname.startsWith("/portfolio/")||pathname==="/gallery"));
+  const [shown,show]=useState(false);
+  useEffect(()=>{
+    let last=window.scrollY;
+    function direction(){
+      const y=window.scrollY;
+      if(Math.abs(y-last)<14 && y>12)return;
+      show(y>60 && y<last);
+      last=y;
+    }
+    window.addEventListener("scroll",direction,{passive:true});
+    return ()=>window.removeEventListener("scroll",direction);
+  },[pathname]);
 
   // جابه‌جایی pill روی آیتم فعال (مثل movePill در script.js)
   useEffect(() => {
@@ -58,13 +70,13 @@ export function BottomNav() {
   }, [pathname]);
 
   return (
-    <nav className="bottom-nav" aria-label="ناوبری موبایل">
+    <nav className="bottom-nav" data-shown={shown} aria-label="ناوبری موبایل">
       <div className="bnav-inner" ref={innerRef}>
         <div
           className="bnav-pill"
           id="bnav-pill"
           ref={pillRef}
-          style={{ opacity: ready ? undefined : 0 }}
+          style={{ opacity: ready && items.some(it=>isActive(it.href)) ? undefined : 0 }}
           aria-hidden
         />
         {items.map((it) => (
