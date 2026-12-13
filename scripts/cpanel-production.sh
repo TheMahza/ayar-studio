@@ -18,6 +18,8 @@ mode=${1:-deploy}
   exit 1
 }
 mkdir -p "$state/releases" "$state/failed" "$app/tmp"
+# Passenger watches this directory for restart.txt and must be able to enter it.
+chmod 755 "$app/tmp"
 if [[ "$mode" == deploy && -f "$state/paused" ]]; then exit 0; fi
 exec 9>"$state/lock"
 flock -n 9 || exit 0
