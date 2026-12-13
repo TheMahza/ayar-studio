@@ -1,4 +1,5 @@
 "use client";
+import { Player } from "./player";
 import { useState, useRef, useEffect } from "react";
 import { Search, Play, ArrowLeft, ArrowRight } from "lucide-react";
 import { Frame } from "./cinema";
@@ -187,14 +188,12 @@ export function Screening({ works }: { works: Works }) {
   return (
     <div className="screening">
       <div>
-        <video
+        <Player
           key={w.id}
-          controls
-          playsInline
+          id={w.id}
+          title={w.title}
+          external={player}
           poster={w.poster}
-          ref={player}
-          data-work={w.id}
-          preload="none"
         />
         <div className="studio-heading">
           <a href={"/portfolio/" + w.id}>{w.title} ←</a>

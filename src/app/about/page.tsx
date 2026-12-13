@@ -32,7 +32,7 @@ export default function About() {
           <div>
             <span className="rubric">پشت دوربین</span>
             <h2>
-              از تدوین روی گوشی
+              از تدوین روی گوشی{" "}
               <br />
               تا ساختن عیار
             </h2>

@@ -1,6 +1,7 @@
+import { Player } from "@/components/ayar/player";
 import { notFound } from "next/navigation";
 import { Page } from "@/components/ayar/studio-pages";
-import { publishedProjects, studio } from "@/lib/studio-content";
+import { publishedProjects } from "@/lib/studio-content";
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
@@ -18,14 +19,11 @@ export default async function Project({ params }: Props) {
   return (
     <Page title={project.title}>
       {project.video ? (
-        <video
-          data-work={project.id}
-          className="project-media"
-          poster={project.poster}
+        <Player
+          id={project.id}
           src={project.media}
-          controls
-          preload="metadata"
-          playsInline
+          poster={project.poster}
+          title={project.title}
         />
       ) : (
         <img
@@ -38,11 +36,6 @@ export default async function Project({ params }: Props) {
         <a href="/portfolio">آرشیو آثار</a>
         <a href={"/portfolio/" + next.id}>اثر بعدی، {next.title} ←</a>
       </nav>
-      {project.video && !project.media.startsWith("/api/") && (
-        <p>
-          <a href={studio + "/item.php?id=" + id}>پروندهٔ اثر در آرشیو عیار ←</a>
-        </p>
-      )}
     </Page>
   );
 }

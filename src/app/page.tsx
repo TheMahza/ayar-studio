@@ -1,3 +1,4 @@
+import { Tagline } from "@/components/ayar/tagline";
 import { settings } from "@/lib/desk";
 import {
   ServicesList,
@@ -47,10 +48,11 @@ export default async function Home() {
           <div className="credits">
             <h1>
               {prefs.heading}
-              <br />و <em>{prefs.subheading.split(" ")[0]}</em>{" "}
-              {prefs.subheading.split(" ").slice(1).join(" ")}
+              <br />
+              {prefs.subheading.split(" ").slice(0, -1).join(" ")}{" "}
+              <em>{prefs.subheading.split(" ").at(-1)}</em>
             </h1>
-            <p>{prefs.lead}</p>
+            <Tagline lead={prefs.lead} />
             <a href="#archive" className="gold-link">
               مشاهدهٔ نمونه‌کارها <ArrowLeft size={19} />
             </a>

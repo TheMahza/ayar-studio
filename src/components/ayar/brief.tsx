@@ -4,10 +4,12 @@ import { Copy, Check } from "lucide-react";
 export function Brief({
   services,
   music = false,
+  openForm = false,
   eitaa,
 }: {
   services: string[];
   music?: boolean;
+  openForm?: boolean;
   eitaa: string;
 }) {
   const [service, pick] = useState(music ? "ساخت نماهنگ" : services[0]);
@@ -26,7 +28,7 @@ export function Brief({
   }
   return (
     <details
-      open={music || undefined}
+      open={music || openForm || undefined}
       className="brief"
       onChange={() => notify("")}
     >

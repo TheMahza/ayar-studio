@@ -34,20 +34,64 @@ const steps = [
   ],
 ] as const;
 
-export function Frame({ project }: { project: Project }) {
+export function Frame({
+  project,
+  strip = false,
+  lit = false,
+}: {
+  project: Project;
+  strip?: boolean;
+  lit?: boolean;
+}) {
   const preview = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = preview.current;
+    if (
+      !v ||
+      !strip ||
+      !lit ||
+      !project.preview ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData
+    )
+      return;
+    const src = project.preview;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && entries[0].intersectionRatio > 0.5) {
+          if (!v.getAttribute("src")) v.src = src;
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+          v.classList.remove("playing");
+        }
+      },
+      { threshold: [0, 0.5] },
+    );
+    observer.observe(v);
+    return () => {
+      observer.disconnect();
+      v.pause();
+      v.classList.remove("playing");
+    };
+  }, [lit, strip, project.preview]);
   function play() {
     if (
+      strip ||
       !preview.current ||
       !matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)")
         .matches
     )
       return;
     const player = preview.current;
-    if (!player.getAttribute("src")) player.src = project.media + "#t=7";
+    if (!player.getAttribute("src"))
+      player.src = project.preview || project.media + "#t=7";
     player.play().catch(() => player.classList.remove("playing"));
   }
   function stop() {
+    if (strip) return;
     preview.current?.pause();
     preview.current?.classList.remove("playing");
   }
@@ -85,7 +129,8 @@ export function Frame({ project }: { project: Project }) {
           ref={preview}
           muted
           playsInline
-          loop
+          loop={!strip}
+          onEnded={(e) => e.currentTarget.classList.remove("playing")}
           preload="none"
           onPlaying={(e) => {
             if (!e.currentTarget.paused)
@@ -255,7 +300,15 @@ export function Collaboration({
                       : ""
                   }
                 >
-                  <Frame project={w} />
+                  <Frame
+                    project={w}
+                    strip
+                    lit={
+                      i ===
+                      active +
+                        Math.max(0, Math.floor((projects.length - 4) / 2))
+                    }
+                  />
                 </div>
               ))}
             </div>

@@ -7,7 +7,13 @@ export const metadata = {
   title: "ثبت سفارش",
   alternates: { canonical: "/order" },
 };
-export default function Order() {
+export default async function Order({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
+  const { service } = await searchParams;
+  const selected = services.find((s) => s.slug === service);
   return (
     <main id="main" className="studio-wrap studio-page">
       <div className="feature contact">
@@ -15,7 +21,7 @@ export default function Order() {
           <a href="/process" className="rubric">
             فرایند همکاری
           </a>
-          <h1>از پروژه‌ات بگو</h1>
+          <h1>{selected ? "سفارش " + selected.title : "از پروژه‌ات بگو"}</h1>
           <p>
             از چیزی که می‌خوای بسازی بگو. یک نمونه، تاریخ انتشار یا حتی چند خط
             دربارهٔ مخاطبت برای شروع کافیه.
@@ -38,7 +44,16 @@ export default function Order() {
       <a className="film-entry" href="/order/music-video">
         سفارش اختصاصی نماهنگ ←
       </a>
-      <Brief eitaa={settings().eitaa} services={services.map((s) => s.title)} />
+      <Brief
+        eitaa={settings().eitaa}
+        services={[
+          ...new Set([
+            ...(selected ? [selected.title] : []),
+            ...services.map((s) => s.title),
+          ]),
+        ]}
+        openForm={!!selected}
+      />
       <nav className="next-paths">
         <a href="/services">انتخاب خدمت ←</a>
         <a href="/about">دربارهٔ من ←</a>

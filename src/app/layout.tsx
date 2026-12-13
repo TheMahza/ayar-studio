@@ -8,6 +8,7 @@ import "./premiere.css";
 import "./edition.css";
 import "./reel.css";
 import "./polish.css";
+import "./director.css";
 import { ScrollProgress } from "@/components/ayar/scroll-progress";
 import { Header } from "@/components/ayar/header";
 import { BottomNav } from "@/components/ayar/bottom-nav";
