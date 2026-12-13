@@ -1,3 +1,4 @@
+import { settings } from "./desk";
 import snapshot from "./published.json";
 import { existsSync } from "node:fs";
 export const studio = "https://ayarst.ir";
@@ -45,6 +46,7 @@ export const services = [
 ];
 
 type Work = {
+  hls?: boolean;
   id: string;
   title: string;
   media: string;
@@ -95,7 +97,7 @@ async function gallery() {
   }
   return items;
 }
-export async function publishedProjects(): Promise<Work[]> {
+export async function sourceWorks(): Promise<Work[]> {
   const [items, html] = await Promise.all([
     gallery(),
     read("/nemahang")
@@ -131,4 +133,30 @@ export async function publishedProjects(): Promise<Work[]> {
         ? "/stills/" + w.id + ".jpg"
         : undefined,
   }));
+}
+
+export async function publishedProjects(): Promise<Work[]> {
+  const prefs = settings().works;
+  const works = await sourceWorks();
+  for (const [id, p] of Object.entries(prefs))
+    if (p.image || p.clip)
+      works.push({
+        id,
+        title: p.title,
+        media: p.clip || p.image!,
+        poster: p.clip ? p.image : undefined,
+        video: !!p.clip,
+        short: !!p.short,
+      });
+  return works
+    .filter((w) => !prefs[w.id]?.hidden)
+    .map((w) => ({
+      ...w,
+      hls: existsSync("public/cinema/" + w.id + "/index.m3u8"),
+      title: prefs[w.id]?.title || w.title,
+    }))
+    .sort(
+      (a, b) =>
+        Number(!!prefs[b.id]?.featured) - Number(!!prefs[a.id]?.featured),
+    );
 }

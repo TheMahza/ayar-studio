@@ -1,3 +1,4 @@
+import { settings } from "@/lib/desk";
 import { Brief } from "@/components/ayar/brief";
 import { services } from "@/lib/studio-content";
 import { Questions } from "@/components/ayar/studio-pages";
@@ -16,22 +17,28 @@ export default function Order() {
           </a>
           <h1>از پروژه‌ات بگو</h1>
           <p>
-            موضوع کار و تاریخی که در نظر داری رو بگو. اگر نمونه‌ای دیدی که به
-            سلیقه‌ات نزدیکه، لینک اون رو هم توی ایتا بفرست.
+            از چیزی که می‌خوای بسازی بگو. یک نمونه، تاریخ انتشار یا حتی چند خط
+            دربارهٔ مخاطبت برای شروع کافیه.
           </p>
           <div className="order-actions">
-            <a className="gold-link" href="https://eitaa.com/mahzaadmin">
+            <a
+              className="gold-link"
+              href={"https://eitaa.com/" + settings().eitaa}
+            >
               <Send size={18} />
               پیام در ایتا
             </a>
-            <a href="tel:09942899165">
+            <a href={"tel:" + settings().phone}>
               <Phone size={18} />
-              <bdi dir="ltr">۰۹۹۴ ۲۸۹ ۹۱۶۵</bdi>
+              <bdi dir="ltr">{settings().phone}</bdi>
             </a>
           </div>
         </div>
       </div>
-      <Brief services={services.map((s) => s.title)} />
+      <a className="film-entry" href="/order/music-video">
+        سفارش اختصاصی نماهنگ ←
+      </a>
+      <Brief eitaa={settings().eitaa} services={services.map((s) => s.title)} />
       <nav className="next-paths">
         <a href="/services">انتخاب خدمت ←</a>
         <a href="/about">دربارهٔ من ←</a>

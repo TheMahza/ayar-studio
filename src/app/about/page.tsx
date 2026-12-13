@@ -1,3 +1,4 @@
+import { settings } from "@/lib/desk";
 import { ArrowLeft, Phone } from "lucide-react";
 export const metadata = {
   title: "محمدحنان زارع | محزا",
@@ -15,10 +16,7 @@ export default function About() {
           <h2>
             منو به اسم <em>محزا</em> می‌شناسن.
           </h2>
-          <p>
-            من بین تایم‌لاین تدوین، لایه‌های فتوشاپ، فریم‌های انیمیشن و خط فرمان
-            پایتون زندگی می‌کنم.
-          </p>
+          <p>{settings().about}</p>
           <a className="gold-link" href="/portfolio">
             کارهایی که ساختم <ArrowLeft size={18} />
           </a>
@@ -78,9 +76,9 @@ export default function About() {
         </p>
         <nav className="next-paths">
           <a href="/order">گفت‌وگو با من ←</a>
-          <a href="tel:09942899165">
+          <a href={"tel:" + settings().phone}>
             <Phone size={17} />
-            <bdi dir="ltr">۰۹۹۴ ۲۸۹ ۹۱۶۵</bdi>
+            <bdi dir="ltr">{settings().phone}</bdi>
           </a>
         </nav>
       </section>

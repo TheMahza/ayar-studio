@@ -1,3 +1,4 @@
+import { settings } from "@/lib/desk";
 import {
   ServicesList,
   JournalLinks,
@@ -10,32 +11,46 @@ import { publishedProjects, services } from "@/lib/studio-content";
 const icons = [Film, Clapperboard, Globe];
 
 export default async function Home() {
+  const prefs = settings();
   const works = await publishedProjects();
   const picks = ["117", "87", "81", "85", "123", "62"]
     .map((id) => works.find((work) => work.id === id))
     .filter((work) => work !== undefined);
   const selected = Array.from(
     new Map(
-      [...works.filter((w) => !w.video).slice(0, 2), ...picks, ...works].map(
-        (w) => [w.id, w],
-      ),
+      [
+        ...works.filter((w) => prefs.works[w.id]?.featured),
+        ...works.filter((w) => !w.video).slice(0, 2),
+        ...picks,
+        ...works,
+      ].map((w) => [w.id, w]),
     ).values(),
   ).slice(0, 6);
   return (
     <main id="main" className="premiere">
       <section className="opening">
-        <div className="listener" aria-hidden="true" />
+        <div
+          className="listener"
+          style={
+            prefs.hero
+              ? {
+                  backgroundImage:
+                    "linear-gradient(270deg,#100f0ecc,transparent),url(" +
+                    prefs.hero +
+                    ")",
+                }
+              : undefined
+          }
+          aria-hidden="true"
+        />
         <div className="studio-wrap opening-inner">
           <div className="credits">
             <h1>
-              تدوین سینمایی
-              <br />و <em>روایت</em> تصویری
+              {prefs.heading}
+              <br />و <em>{prefs.subheading.split(" ")[0]}</em>{" "}
+              {prefs.subheading.split(" ").slice(1).join(" ")}
             </h1>
-            <p>
-              از اولین راش تا آخرین برش،
-              <br />
-              داستانت را با تصویر روایت می‌کنیم.
-            </p>
+            <p>{prefs.lead}</p>
             <a href="#archive" className="gold-link">
               مشاهدهٔ نمونه‌کارها <ArrowLeft size={19} />
             </a>

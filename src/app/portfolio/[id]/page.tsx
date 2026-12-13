@@ -19,6 +19,7 @@ export default async function Project({ params }: Props) {
     <Page title={project.title}>
       {project.video ? (
         <video
+          data-work={project.id}
           className="project-media"
           poster={project.poster}
           src={project.media}
@@ -37,9 +38,11 @@ export default async function Project({ params }: Props) {
         <a href="/portfolio">آرشیو آثار</a>
         <a href={"/portfolio/" + next.id}>اثر بعدی، {next.title} ←</a>
       </nav>
-      <p>
-        <a href={studio + "/item.php?id=" + id}>پروندهٔ اثر در آرشیو عیار ←</a>
-      </p>
+      {project.video && !project.media.startsWith("/api/") && (
+        <p>
+          <a href={studio + "/item.php?id=" + id}>پروندهٔ اثر در آرشیو عیار ←</a>
+        </p>
+      )}
     </Page>
   );
 }

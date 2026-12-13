@@ -1,8 +1,16 @@
 "use client";
 import { useRef, useState } from "react";
 import { Copy, Check } from "lucide-react";
-export function Brief({ services }: { services: string[] }) {
-  const [service, pick] = useState(services[0]);
+export function Brief({
+  services,
+  music = false,
+  eitaa,
+}: {
+  services: string[];
+  music?: boolean;
+  eitaa: string;
+}) {
+  const [service, pick] = useState(music ? "ساخت نماهنگ" : services[0]);
   const [note, write] = useState("");
   const [date, plan] = useState("");
   const [status, notify] = useState("");
@@ -17,8 +25,15 @@ export function Brief({ services }: { services: string[] }) {
     }
   }
   return (
-    <details className="brief" onChange={() => notify("")}>
-      <summary>متن پیامم رو آماده کنم</summary>
+    <details
+      open={music || undefined}
+      className="brief"
+      onChange={() => notify("")}
+    >
+      <summary>
+        <Copy size={18} />
+        {music ? "مشخصات نماهنگ" : "برای نوشتن پیام سفارش اینجا بزن"}
+      </summary>
       <div>
         <label>
           نوع پروژه
@@ -37,7 +52,7 @@ export function Brief({ services }: { services: string[] }) {
           />
         </label>
         <label>
-          موضوع و محل انتشار
+          {music ? "نام قطعه، مدت، محل ضبط و ایدهٔ اجرا" : "موضوع و محل انتشار"}
           <textarea
             rows={3}
             value={note}
@@ -64,7 +79,7 @@ export function Brief({ services }: { services: string[] }) {
             {status.startsWith("کپی") ? <Check /> : <Copy />}کپی متن
           </button>
           <a
-            href="https://eitaa.com/mahzaadmin"
+            href={"https://eitaa.com/" + eitaa}
             target="_blank"
             rel="noopener noreferrer"
           >

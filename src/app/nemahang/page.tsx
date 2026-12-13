@@ -12,7 +12,7 @@ export default async function Films() {
         works={(await publishedProjects()).filter((w) => w.video && !w.short)}
       />
       <nav className="paths">
-        <a href="/services/music-video">ساخت نماهنگ برای قطعهٔ شما ←</a>
+        <a href="/order/music-video">ساخت نماهنگ برای قطعهٔ شما ←</a>
         <a href="/portfolio">همهٔ نمونه‌کارها ←</a>
       </nav>
     </Page>

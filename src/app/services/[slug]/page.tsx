@@ -42,7 +42,9 @@ export default async function Service({ params }: Props) {
       </div>
       <nav className="paths">
         <a href="/process">فرایند همکاری ←</a>
-        <a href="/order">درخواست {service.title} ←</a>
+        <a href={music ? "/order/music-video" : "/order"}>
+          درخواست {service.title} ←
+        </a>
       </nav>
       <ServicesList />
     </Page>

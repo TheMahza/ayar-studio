@@ -3,7 +3,7 @@ const links = [
   ["/", "خانه"],
   ["/portfolio", "نمونه‌کارها"],
   ["/nemahang", "نماهنگ‌ها"],
-  ["/gallery", "گالری"],
+
   ["/services", "خدمات"],
   ["/process", "فرایند همکاری"],
   ["/journal", "مجله"],

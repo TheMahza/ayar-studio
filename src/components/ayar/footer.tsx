@@ -1,3 +1,4 @@
+import {settings} from "@/lib/desk";
 export function Footer() {
   return (
     <footer className="end">
@@ -15,8 +16,8 @@ export function Footer() {
           <a href="/process">فرایند همکاری</a>
           <a href="/journal">مجله</a>
           <a href="/about">درباره</a>
-        </nav>
-        <a href="https://eitaa.com/mahzaadmin">تماس در ایتا ←</a>
+        <a href="/privacy">حریم خصوصی</a></nav>
+        <a href={"https://eitaa.com/"+settings().eitaa}>تماس در ایتا ←</a>
       </div>
     </footer>
   );

@@ -10,7 +10,7 @@ export default function Journal() {
         یادداشت‌های محمدحنان زارع دربارهٔ آغاز عیار و کارهایی که در استودیو انجام
         می‌دهیم.
       </p>
-      <JournalLinks />
+      <JournalLinks all />
       <nav className="next-paths">
         <a href="/about">دربارهٔ نویسنده ←</a>
         <a href="/">بازگشت به خانه ←</a>

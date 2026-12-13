@@ -1,3 +1,4 @@
+import { articles, settings } from "@/lib/desk";
 import {
   ArrowLeft,
   Film,
@@ -9,6 +10,7 @@ import {
 } from "lucide-react";
 import { services } from "@/lib/studio-content";
 export function ServicesList() {
+  const cfg = settings();
   return (
     <div className="offer">
       {services.map(({ title, intro, slug }, i) => {
@@ -18,7 +20,10 @@ export function ServicesList() {
             <Icon />
             <div>
               <h3>{title}</h3>
-              <p>{intro}</p>
+              <p>
+                <span className="mobile-copy">{cfg.short[i]}</span>
+                <span className="wide-copy">{cfg.long[i] || intro}</span>
+              </p>
             </div>
             <ArrowLeft />
           </a>
@@ -63,21 +68,28 @@ export function Page({
     </main>
   );
 }
-export function JournalLinks() {
+export function JournalLinks({ all = false }: { all?: boolean }) {
+  const posts = articles();
   return (
-    <div className="journal-links">
-      <a href="/journal/origin">
-        <img src="/stills/117.jpg" loading="lazy" alt="" />
-        <span>
-          استودیو عیار چگونه ایجاد شد؟ <ArrowLeft />
-        </span>
-      </a>
-      <a href="/journal/studio">
-        <img loading="lazy" src="/uploads/logo-horizontal.png" alt="" />
-        <span>
-          معرفی کامل استودیو <ArrowLeft />
-        </span>
-      </a>
+    <div className="press">
+      {posts.slice(0, all ? undefined : 2).map((p) => (
+        <a href={"/journal/" + p.id} key={p.id}>
+          <img loading="lazy" src={p.cover || "/stills/117.jpg"} alt="" />
+          <div>
+            <small>
+              {p.category} ·{" "}
+              {Math.ceil(p.body.split(/\s+/).length / 180).toLocaleString(
+                "fa-IR",
+              )}{" "}
+              دقیقه مطالعه
+            </small>
+            <h3>{p.title}</h3>
+            <span>
+              خواندن یادداشت <ArrowLeft size={17} />
+            </span>
+          </div>
+        </a>
+      ))}
     </div>
   );
 }

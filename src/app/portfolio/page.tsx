@@ -8,11 +8,9 @@ export const metadata = {
 export default async function Portfolio() {
   return (
     <Page title="نمونه‌کارهای عیار">
-      <nav className="paths">
-        <a href="/nemahang">تماشای نماهنگ‌ها ←</a>
-        <a href="/gallery">گالری قاب‌ها ←</a>
-      </nav>
-      <Catalogue works={await publishedProjects()} />
+      <section className="showroom">
+        <Catalogue works={await publishedProjects()} />
+      </section>
     </Page>
   );
 }
