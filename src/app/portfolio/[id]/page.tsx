@@ -1,44 +1,14 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ITEMS, catName, findItem } from "@/data/ayar";
-import { ItemView } from "@/components/ayar/item-view";
-
-/** صفحه‌ی جزئیات نمونه کار (item.php) */
-export function generateStaticParams() {
-  return ITEMS.map((i) => ({ id: String(i.id) }));
+import {notFound} from "next/navigation";
+import {Page} from "@/components/ayar/studio-pages";
+import {publishedProjects,studio} from "@/lib/studio-content";
+type Props={params:Promise<{id:string}>};
+export async function generateMetadata({params}:Props){
+ const {id}=await params;
+ return {title:(await publishedProjects()).find(item=>item.id===id)?.title,alternates:{canonical:`/portfolio/${id}`}};
 }
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
-  const { id } = await params;
-  const item = findItem(Number(id));
-  if (!item) return { title: "نمونه کار" };
-  return {
-    title: item.title,
-    alternates: { canonical: `/portfolio/${id}` },
-  };
-}
-
-export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  const item = findItem(Number(id));
-  if (!item) notFound();
-
-  return (
-    <ItemView
-      item={{
-        id: item.id,
-        title: item.title,
-        category: item.category,
-        categoryName: catName(item.category),
-        mediaType: item.mediaType,
-        mediaUrl: item.mediaUrl,
-        driveUrl: item.driveUrl,
-        description: item.description,
-      }}
-    />
-  );
+export default async function Project({params}:Props){
+ const {id}=await params;
+ const project=(await publishedProjects()).find(item=>item.id===id);
+ if(!project) notFound();
+ return <Page title={project.title}>{project.video ? <video className="project-media" src={project.media} controls preload="metadata" playsInline/> : <img className="project-media" src={project.media} alt={project.title}/>}<p><a href={studio+"/item.php?id="+id}>پروندهٔ اثر در آرشیو عیار ←</a></p></Page>;
 }

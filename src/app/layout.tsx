@@ -1,12 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "./mahza.css";
-import { SiteIntro } from "@/components/ayar/intro";
+import "./studio.css";
 import { ScrollProgress } from "@/components/ayar/scroll-progress";
 import { Header } from "@/components/ayar/header";
 import { BottomNav } from "@/components/ayar/bottom-nav";
 import { Footer } from "@/components/ayar/footer";
-import { Ripple } from "@/components/ayar/ripple";
 
 const SITE_URL = "https://ayarst.ir";
 
@@ -24,12 +22,12 @@ export const metadata: Metadata = {
     template: "%s | استودیو عیار",
   },
   description:
-    "محمدحنان زارع؛ سازنده نماهنگ، تدوینگر و بنیان‌گذار استودیو عیار. نماهنگ می‌سازد، تدوین می‌کند و طراحی می‌کند.",
+    "تدوین ویدیو، ساخت نماهنگ و طراحی وب‌سایت در استودیو عیار.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "محمدحنان زارع | استودیو عیار — خلق تصویر ماندگار",
     description:
-      "سازنده نماهنگ، تدوینگر و بنیان‌گذار استودیو عیار. مشاهده نماهنگ‌ها و سفارش پروژه.",
+      "نمونه‌کارها و خدمات تدوین ویدیو، ساخت نماهنگ و طراحی وب استودیو عیار.",
     url: SITE_URL,
     type: "website",
     locale: "fa_IR",
@@ -106,9 +104,9 @@ export default function RootLayout({
         />
 
         {/* اینتروی لوگو — هر بار لود صفحه */}
-        <SiteIntro />
+
         <ScrollProgress />
-        <Ripple />
+
 
         <Header />
         {children}
