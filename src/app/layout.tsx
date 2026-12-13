@@ -1,12 +1,18 @@
+import { Pulse } from "@/components/ayar/pulse";
+
+export const dynamic = "force-dynamic";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "./mahza.css";
-import { SiteIntro } from "@/components/ayar/intro";
+import "./studio.css";
+import "./premiere.css";
+import "./edition.css";
+import "./reel.css";
+import "./polish.css";
+import "./director.css";
 import { ScrollProgress } from "@/components/ayar/scroll-progress";
 import { Header } from "@/components/ayar/header";
 import { BottomNav } from "@/components/ayar/bottom-nav";
 import { Footer } from "@/components/ayar/footer";
-import { Ripple } from "@/components/ayar/ripple";
 
 const SITE_URL = "https://ayarst.ir";
 
@@ -23,13 +29,12 @@ export const metadata: Metadata = {
     default: "محمدحنان زارع | استودیو عیار — خلق تصویر ماندگار",
     template: "%s | استودیو عیار",
   },
-  description:
-    "محمدحنان زارع؛ سازنده نماهنگ، تدوینگر و بنیان‌گذار استودیو عیار. نماهنگ می‌سازد، تدوین می‌کند و طراحی می‌کند.",
+  description: "تدوین ویدیو، ساخت نماهنگ و طراحی وب‌سایت در استودیو عیار.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "محمدحنان زارع | استودیو عیار — خلق تصویر ماندگار",
     description:
-      "سازنده نماهنگ، تدوینگر و بنیان‌گذار استودیو عیار. مشاهده نماهنگ‌ها و سفارش پروژه.",
+      "نمونه‌کارها و خدمات تدوین ویدیو، ساخت نماهنگ و طراحی وب استودیو عیار.",
     url: SITE_URL,
     type: "website",
     locale: "fa_IR",
@@ -44,13 +49,22 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://ayarst.ir/#mohammadhanan-zare",
       name: "محمدحنان زارع",
-      alternateName: ["Mohammad Hanan Zare", "Mohammadhanan Zare", "محزا", "Mahza"],
+      alternateName: [
+        "Mohammad Hanan Zare",
+        "Mohammadhanan Zare",
+        "محزا",
+        "Mahza",
+      ],
       url: SITE_URL,
       mainEntityOfPage: "https://ayarst.ir/about",
       jobTitle: "سازنده نماهنگ و تدوینگر",
       description:
         "سازنده نماهنگ، تدوینگر و طراح؛ بنیان‌گذار استودیو عیار و مالک برند محزا (mahza.art).",
-      worksFor: { "@type": "Organization", name: "استودیو عیار", url: SITE_URL },
+      worksFor: {
+        "@type": "Organization",
+        name: "استودیو عیار",
+        url: SITE_URL,
+      },
       knowsAbout: [
         "نماهنگ",
         "تدوین ویدیو",
@@ -98,7 +112,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="fa"
+      dir="rtl"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className="home-page">
         <script
           type="application/ld+json"
@@ -106,11 +125,11 @@ export default function RootLayout({
         />
 
         {/* اینتروی لوگو — هر بار لود صفحه */}
-        <SiteIntro />
+
         <ScrollProgress />
-        <Ripple />
 
         <Header />
+        <Pulse />
         {children}
         <Footer />
         <BottomNav />

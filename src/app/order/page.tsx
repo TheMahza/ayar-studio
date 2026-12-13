@@ -1,34 +1,64 @@
-import type { Metadata } from "next";
-import { OrderCard } from "@/components/ayar/order-card";
-
-/** صفحه‌ی ثبت سفارش — بازسازی وفادارِ order.php */
-export const metadata: Metadata = {
+import { settings } from "@/lib/desk";
+import { Brief } from "@/components/ayar/brief";
+import { services } from "@/lib/studio-content";
+import { Questions } from "@/components/ayar/studio-pages";
+import { Phone, Send } from "lucide-react";
+export const metadata = {
   title: "ثبت سفارش",
   alternates: { canonical: "/order" },
 };
-
-export default function OrderPage() {
+export default async function Order({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
+  const { service } = await searchParams;
+  const selected = services.find((s) => s.slug === service);
   return (
-    <>
-      <div className="page-hero-banner phb-sm">
-        <div className="phb-orb phb-o1" />
-        <div className="phb-grid" />
-        <div className="container phb-inner">
-          <div className="phb-badge">
-            <span className="bdot" />
-            ثبت سفارش
+    <main id="main" className="studio-wrap studio-page">
+      <div className="feature contact">
+        <div>
+          <a href="/process" className="rubric">
+            فرایند همکاری
+          </a>
+          <h1>{selected ? "سفارش " + selected.title : "از پروژه‌ات بگو"}</h1>
+          <p>
+            از چیزی که می‌خوای بسازی بگو. یک نمونه، تاریخ انتشار یا حتی چند خط
+            دربارهٔ مخاطبت برای شروع کافیه.
+          </p>
+          <div className="order-actions">
+            <a
+              className="gold-link"
+              href={"https://eitaa.com/" + settings().eitaa}
+            >
+              <Send size={18} />
+              پیام در ایتا
+            </a>
+            <a href={"tel:" + settings().phone}>
+              <Phone size={18} />
+              <bdi dir="ltr">{settings().phone}</bdi>
+            </a>
           </div>
-          <h1 className="phb-title">
-            شروع پروژه با <span className="gold-grad">عیار</span>
-          </h1>
         </div>
       </div>
-
-      <main className="container">
-        <div className="order-container">
-          <OrderCard />
-        </div>
-      </main>
-    </>
+      <a className="film-entry" href="/order/music-video">
+        سفارش اختصاصی نماهنگ ←
+      </a>
+      <Brief
+        eitaa={settings().eitaa}
+        services={[
+          ...new Set([
+            ...(selected ? [selected.title] : []),
+            ...services.map((s) => s.title),
+          ]),
+        ]}
+        openForm={!!selected}
+      />
+      <nav className="next-paths">
+        <a href="/services">انتخاب خدمت ←</a>
+        <a href="/about">دربارهٔ من ←</a>
+      </nav>
+      <Questions />
+    </main>
   );
 }

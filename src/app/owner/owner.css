@@ -1,0 +1,396 @@
+body:has(.backstage) :is(.mast, .end, .dock, .scroll-progress) {
+  display: none;
+}
+.backstage {
+  --line: #ffffff16;
+  --tint: #d5b47c;
+  background:
+    radial-gradient(ellipse at 30% 0, #33291e50, transparent 55%), #100f0e;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  color: #f7ecdb;
+}
+.backstage.login {
+  display: grid;
+  place-items: center;
+  grid-template-columns: 1fr;
+  background:
+    linear-gradient(90deg, #09080650, #0e0c0a 85%),
+    url(/listener.webp) 20% center/cover;
+}
+.backstage.login form {
+  width: min(90%, 420px);
+  padding: 36px;
+  border-radius: 26px;
+  background: #1a1815da;
+  border: 1px solid #ffddb431;
+  backdrop-filter: blur(27px);
+  box-shadow: 0 28px 90px #0007;
+}
+.login form > a {
+  display: block;
+  margin-bottom: 50px;
+}
+.login form > svg {
+  color: var(--tint);
+}
+.backstage h1 {
+  font: clamp(25px, 2.3vw, 36px)/1.7 Bold;
+}
+.backstage h2 {
+  font: 22px Bold;
+  margin-bottom: 18px;
+}
+.backstage :is(button, input, textarea, select) {
+  font: 15px/1.8 Regular;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 14px;
+  background: #141312;
+  max-width: 100%;
+}
+.backstage :is(button, header a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.25s;
+}
+.backstage button:hover,
+.backstage button[aria-pressed="true"] {
+  color: #ffdc9c;
+  background: #cda8631c;
+  border-color: #ffc37735;
+}
+.backstage button.primary {
+  background: #e8c287;
+  color: #1b1610;
+  font-family: Bold;
+}
+.backstage button:disabled {
+  opacity: 0.55;
+}
+.backstage label {
+  display: block;
+  color: #e3d8c6;
+  font-size: 15px;
+  margin: 16px 0;
+}
+.backstage :is(input:not([type="checkbox"]), textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+}
+.backstage input[type="checkbox"] {
+  accent-color: #e4b46a;
+  margin-left: 6px;
+}
+.backstage svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.6;
+}
+.backstage aside {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  padding: 36px 20px;
+  background: #141311;
+  border-left: 1px solid var(--line);
+  height: 100svh;
+  position: sticky;
+  top: 0;
+}
+.backstage aside > a {
+  padding-inline: 14px;
+}
+.backstage aside nav {
+  display: grid;
+  gap: 10px;
+}
+.backstage aside button {
+  border-color: transparent;
+  justify-content: start;
+  background: none;
+}
+.backstage aside > button {
+  margin-top: auto;
+}
+.backstage .desk {
+  padding: 38px 4vw;
+  min-width: 0;
+  max-width: 1540px;
+  width: 100%;
+  margin: auto;
+  margin-top: 0;
+}
+.desk > header,
+.desk .tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.desk > header {
+  justify-content: space-between;
+}
+.desk > header a {
+  color: var(--tint);
+}
+.metrics,
+.assets,
+.split {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.metrics section,
+.desk .panel {
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 21px;
+  background: linear-gradient(125deg, #211f1a, #181714);
+  min-width: 0;
+  margin-bottom: 22px;
+}
+.metrics section:first-child {
+  background: linear-gradient(125deg, #473827, #211d18);
+  border-color: #e7ad5a40;
+}
+.metrics section svg {
+  display: block;
+  color: #efc586;
+  margin-bottom: 22px;
+}
+.metrics span,
+.desk p,
+.desk small {
+  color: #c3b9a9;
+  font-size: 14px;
+}
+.metrics b {
+  display: block;
+  font: clamp(19px, 1.8vw, 32px) Bold;
+  margin-top: 6px;
+}
+.table-scroll {
+  overflow: auto;
+  max-height: 650px;
+}
+.desk table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.desk :is(td, th) {
+  border-bottom: 1px solid var(--line);
+  padding: 13px 10px;
+}
+.desk th {
+  color: #dcb782;
+}
+.desk td button {
+  font: 13px monospace;
+  color: #e6c286;
+}
+.desk .ranking {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.4fr 1.4fr 1fr 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.desk meter {
+  width: 100%;
+  height: 12px;
+}
+.desk meter::-webkit-meter-optimum-value {
+  background: #dcb577;
+}
+.desk .notice {
+  position: sticky;
+  top: 10px;
+  z-index: 5;
+  background: #3a2e1f;
+  color: #fbe2b8;
+  border: 1px solid #e6b66e4a;
+  padding: 13px 20px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+.desk .assets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.desk .assets .panel {
+  padding: 12px;
+  margin: 0;
+}
+.assets img {
+  width: 100%;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.assets .tools {
+  justify-content: space-between;
+  margin: 0;
+}
+.desk .split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.desk .paper-preview {
+  background: #eee3cf url(/paper.webp);
+  color: #261e14;
+}
+.desk .paper-preview :is(p, small) {
+  color: #352c1e;
+  font-size: 16px;
+}
+.import summary {
+  color: #f1c57b;
+  cursor: pointer;
+}
+.import summary:before {
+  content: "＋ ";
+  margin-left: 10px;
+}
+.import p {
+  margin: 15px 0;
+}
+@media (max-width: 1000px) {
+  .backstage {
+    display: block;
+  }
+  .backstage aside {
+    position: static;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 18px 4%;
+    gap: 16px;
+  }
+  .backstage aside nav {
+    grid-column: span 2;
+    grid-row: 2;
+    display: flex;
+    overflow: auto;
+    gap: 5px;
+  }
+  .backstage aside button {
+    white-space: nowrap;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .backstage .desk {
+    padding-top: 18px;
+  }
+  .desk .assets,
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .metrics section {
+    margin-bottom: 0;
+  }
+  .metrics {
+    margin-bottom: 20px;
+  }
+  .desk .ranking,
+  .desk .split {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .desk .panel,
+  .metrics section {
+    padding: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .desk .split,
+  .desk .assets {
+    display: block;
+  }
+  .desk .assets .panel {
+    margin-bottom: 14px;
+  }
+  .desk .tools button {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+  .backstage.login form {
+    padding: 22px;
+  }
+  .desk > header a {
+    font-size: 13px;
+  }
+  .backstage aside nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.graph {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  height: 135px;
+  margin-top: 24px;
+  border-bottom: 1px solid #e6ca9333;
+  background: repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 33%);
+}
+.graph div {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+}
+.graph i {
+  display: block;
+  width: 85%;
+  max-width: 31px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(#e9ba77, #60482b);
+  position: relative;
+  min-height: 2px;
+}
+.graph i span {
+  position: absolute;
+  bottom: 100%;
+  right: 50%;
+  transform: translateX(50%);
+  font-style: normal;
+  color: var(--tint);
+  font-size: 12px;
+}
+.route-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.route-row bdi {
+  overflow-wrap: anywhere;
+}
+.route-row span {
+  color: var(--tint);
+  flex: none;
+}
+
+.desk .editor-actions button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.desk .editor-actions {
+  gap: 6px;
+  margin-bottom: 0;
+}

@@ -1,44 +1,41 @@
-import type { Metadata } from "next";
+import { Player } from "@/components/ayar/player";
 import { notFound } from "next/navigation";
-import { ITEMS, catName, findItem } from "@/data/ayar";
-import { ItemView } from "@/components/ayar/item-view";
-
-/** صفحه‌ی جزئیات نمونه کار (item.php) */
-export function generateStaticParams() {
-  return ITEMS.map((i) => ({ id: String(i.id) }));
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}): Promise<Metadata> {
+import { Page } from "@/components/ayar/studio-pages";
+import { publishedProjects } from "@/lib/studio-content";
+type Props = { params: Promise<{ id: string }> };
+export async function generateMetadata({ params }: Props) {
   const { id } = await params;
-  const item = findItem(Number(id));
-  if (!item) return { title: "نمونه کار" };
   return {
-    title: item.title,
+    title: (await publishedProjects()).find((item) => item.id === id)?.title,
     alternates: { canonical: `/portfolio/${id}` },
   };
 }
-
-export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function Project({ params }: Props) {
   const { id } = await params;
-  const item = findItem(Number(id));
-  if (!item) notFound();
-
+  const works = await publishedProjects();
+  const project = works.find((item) => item.id === id);
+  if (!project) notFound();
+  const next = works[(works.indexOf(project) + 1) % works.length];
   return (
-    <ItemView
-      item={{
-        id: item.id,
-        title: item.title,
-        category: item.category,
-        categoryName: catName(item.category),
-        mediaType: item.mediaType,
-        mediaUrl: item.mediaUrl,
-        driveUrl: item.driveUrl,
-        description: item.description,
-      }}
-    />
+    <Page title={project.title}>
+      {project.video ? (
+        <Player
+          id={project.id}
+          src={project.media}
+          poster={project.poster}
+          title={project.title}
+        />
+      ) : (
+        <img
+          className="project-media"
+          src={project.media}
+          alt={project.title}
+        />
+      )}
+      <nav className="paths">
+        <a href="/portfolio">آرشیو آثار</a>
+        <a href={"/portfolio/" + next.id}>اثر بعدی، {next.title} ←</a>
+      </nav>
+    </Page>
   );
 }

@@ -1,3 +1,4 @@
+import {Readable} from "node:stream";
 import { createReadStream } from "fs";
 import { stat, readFile } from "fs/promises";
 import { extname, join, resolve, sep } from "path";
@@ -48,7 +49,7 @@ function candidateDirs(): string[] {
 }
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   ctx: { params: Promise<{ path?: string[] }> },
 ): Promise<Response> {
   const { path: segments } = await ctx.params;
@@ -73,6 +74,18 @@ export async function GET(
       "Cache-Control": "public, max-age=86400",
     };
 
+    if(type.startsWith("video/")||type.startsWith("audio/")){
+      headers["Accept-Ranges"]="bytes";
+      const r=req.headers.get("range")?.match(/^bytes=(\d*)-(\d*)$/);
+      if(r){
+        const start=r[1]?Number(r[1]):Math.max(0,info.size-Number(r[2]));
+        const end=r[1]&&r[2]?Math.min(Number(r[2]),info.size-1):info.size-1;
+        if(start>end||start>=info.size)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+info.size}});
+        headers["Content-Length"]=String(end-start+1);
+        headers["Content-Range"]="bytes "+start+"-"+end+"/"+info.size;
+        return new Response(Readable.toWeb(createReadStream(abs,{start,end})) as ReadableStream,{status:206,headers})
+      }
+    }
     /* فایل‌های بزرگ استریم می‌شوند؛ کوچک‌ها یکجا خوانده */
     if (info.size > 8 * 1024 * 1024) {
       const stream = createReadStream(abs);

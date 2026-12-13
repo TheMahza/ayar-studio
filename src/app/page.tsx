@@ -1,43 +1,118 @@
-import { HeroCinematic } from "@/components/ayar/hero-cinematic";
-import { ServicesSection } from "@/components/ayar/services";
-import { VideoShowcase } from "@/components/ayar/showcase-videos";
-import { MeSection } from "@/components/ayar/me-section";
-import { MahzaEcosystem } from "@/components/ayar/mahza-ecosystem";
-import { PortfolioCarousel } from "@/components/ayar/portfolio-carousel";
-import { HomeCategories } from "@/components/ayar/home-categories";
-import { ProcessSection } from "@/components/ayar/process";
-import { StatsSection } from "@/components/ayar/stats";
-import { WhySection } from "@/components/ayar/why";
-import { Testimonials } from "@/components/ayar/testimonials";
-import { FaqSection } from "@/components/ayar/faq";
-import { CtaFinal } from "@/components/ayar/cta-final";
+import { Tagline } from "@/components/ayar/tagline";
+import { settings } from "@/lib/desk";
+import {
+  ServicesList,
+  JournalLinks,
+  Invitation,
+} from "@/components/ayar/studio-pages";
+import { ArrowLeft, Clapperboard, Film, Globe } from "lucide-react";
+import { Collaboration, FilmArchive } from "@/components/ayar/cinema";
+import { publishedProjects, services } from "@/lib/studio-content";
 
-/**
- * صفحه‌ی اصلی — هیروی سینمایی شخصی → خدمات → شوکیس نماهنگ (تخصص اصلی) →
- * معرفی من → دنیای محزا (بازآفرینیِ محتوای hub mahza.art) → کروسل نمونه‌کارها →
- * دسته‌بندی‌ها → فرآیند → آمار → چرا عیار → نظرات مشتریان → سوالات متداول → CTA نهایی.
- */
-export default function HomePage() {
+const icons = [Film, Clapperboard, Globe];
+
+export default async function Home() {
+  const prefs = settings();
+  const works = await publishedProjects();
+  const picks = ["117", "87", "81", "85", "123", "62"]
+    .map((id) => works.find((work) => work.id === id))
+    .filter((work) => work !== undefined);
+  const selected = Array.from(
+    new Map(
+      [
+        ...works.filter((w) => prefs.works[w.id]?.featured),
+        ...works.filter((w) => !w.video).slice(0, 2),
+        ...picks,
+        ...works,
+      ].map((w) => [w.id, w]),
+    ).values(),
+  ).slice(0, 6);
   return (
-    <>
-      <HeroCinematic />
-
-      <main id="main-content" style={{ marginTop: "4rem" }}>
-        <ServicesSection />
-        <VideoShowcase />
-        <MeSection />
-        <MahzaEcosystem />
-        <PortfolioCarousel />
-        <HomeCategories />
-        <ProcessSection />
-        <StatsSection />
-        <WhySection />
-        <Testimonials />
-        <FaqSection />
-        <div className="container">
-          <CtaFinal />
+    <main id="main" className="premiere">
+      <section className="opening">
+        <div
+          className="listener"
+          style={
+            prefs.hero
+              ? {
+                  backgroundImage:
+                    "linear-gradient(270deg,#100f0ecc,transparent),url(" +
+                    prefs.hero +
+                    ")",
+                }
+              : undefined
+          }
+          aria-hidden="true"
+        />
+        <div className="studio-wrap opening-inner">
+          <div className="credits">
+            <h1>
+              {prefs.heading}
+              <br />
+              {prefs.subheading.split(" ").slice(0, -1).join(" ")}{" "}
+              <em>{prefs.subheading.split(" ").at(-1)}</em>
+            </h1>
+            <Tagline lead={prefs.lead} />
+            <a href="#archive" className="gold-link">
+              مشاهدهٔ نمونه‌کارها <ArrowLeft size={19} />
+            </a>
+          </div>
+          <nav className="glass" aria-label="خدمات استودیو">
+            {services.slice(0, 3).map(({ slug, title }, i) => {
+              const Icon = icons[i];
+              return (
+                <a key={slug} href={"/services/" + slug}>
+                  <Icon strokeWidth={1.35} />
+                  {title}
+                </a>
+              );
+            })}
+          </nav>
         </div>
-      </main>
-    </>
+      </section>
+      <section className="paper" id="archive">
+        <div className="studio-wrap">
+          <span className="rubric">انتخاب سردبیر</span>
+          <div className="studio-heading">
+            <h2>پروژه‌های شاخص</h2>
+            <a href="/portfolio">
+              آرشیو کامل <ArrowLeft size={17} />
+            </a>
+          </div>
+          <FilmArchive projects={selected} />
+        </div>
+      </section>
+      <section className="studio-wrap offerings">
+        <div className="studio-heading">
+          <h2>خدمات استودیو</h2>
+          <a href="/services">جزئیات خدمات ←</a>
+        </div>
+        <ServicesList />
+      </section>
+      <Collaboration
+        projects={[
+          ...works.filter((w) => !w.video),
+          ...works.filter((w) => w.video),
+        ].slice(0, 8)}
+      />
+      <nav className="studio-wrap next-paths">
+        <a href="/process">
+          مراحل همکاری <ArrowLeft size={17} />
+        </a>
+        <a href="/about">
+          دربارهٔ من <ArrowLeft size={17} />
+        </a>
+      </nav>
+      <section className="paper reading">
+        <div className="studio-wrap">
+          <div className="studio-heading">
+            <h2>مجلهٔ استودیو عیار</h2>
+            <a href="/journal">فهرست مطالب ←</a>
+          </div>
+          <JournalLinks />
+        </div>
+      </section>
+      <Invitation />
+    </main>
   );
 }

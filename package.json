@@ -4,26 +4,31 @@
   "private": true,
   "description": "استودیو عیار — خلق تصویر ماندگار | وب‌سایت رسمی (Next.js 16 + App Router)",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "assets": "node scripts/fetch-assets.mjs",
     "build": "node scripts/fetch-assets.mjs && next build --webpack",
     "start": "next start -p ${PORT:-3000}",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "screenings": "node scripts/prepare-screenings.mjs"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4",
     "clsx": "^2.1.1",
+    "hls.js": "^1.7.5",
     "lucide-react": "^0.525.0",
     "next": "^16.1.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.3.1",
     "tailwindcss": "^4",
-    "@tailwindcss/postcss": "^4",
     "tailwindcss-animate": "^1.0.7",
-    "typescript": "^5"
+    "typescript": "^5",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/node": "26.6.11",

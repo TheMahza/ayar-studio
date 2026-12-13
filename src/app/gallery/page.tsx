@@ -1,6 +1,4 @@
-import { redirect } from "next/navigation";
-
-/** گالری به بخش نمونه‌کارها منتقل شد — ریدایرکت دائمی */
-export default function GalleryPage() {
-  redirect("/portfolio");
+import { permanentRedirect } from "next/navigation";
+export default function Gallery() {
+  permanentRedirect("/portfolio");
 }
