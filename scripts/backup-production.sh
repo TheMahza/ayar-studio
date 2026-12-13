@@ -22,7 +22,18 @@ defaults=
 
 [[ "$mode" == data || "$mode" == full ]] || exit 2
 [[ -d "$state" && -d "$root" ]] || { echo 'Run this on the production host.' >&2; exit 1; }
-trap 'if [[ -n "$defaults" ]]; then rm -f -- "$defaults"; fi' EXIT
+dest=
+
+# An interrupted backup leaves nothing half-written behind.
+finish_on_exit() {
+  local status=$?
+  if [[ -n "$defaults" ]]; then rm -f -- "$defaults"; fi
+  if [[ $status -ne 0 && -d "$dest" && ! -f "$dest/VERIFIED" ]]; then
+    rm -rf -- "$dest"
+    echo "Incomplete backup $dest was removed." >&2
+  fi
+}
+trap finish_on_exit EXIT
 
 dest="$state/backups/$stamp-$mode${label:+-$label}"
 mkdir -p "$state/backups"
@@ -50,8 +61,12 @@ app_data_snapshot() {
 }
 
 mysql_dump() {
-  local db
+  local db dumper
   mkdir "$dest/mysql"
+  # The dump tool reads only our option file; the server-wide client settings
+  # are not readable from the account.
+  dumper=$(command -v mariadb-dump || command -v mysqldump) || true
+  [[ -n "$dumper" ]] || { echo 'No MySQL dump tool was found.' >&2; return 1; }
   defaults=$(mktemp "$state/.mysql.XXXXXX")
   # The credentials stay on the host: PHP writes them into a private option file
   # for mysqldump, which is removed when this script exits.
@@ -80,7 +95,7 @@ if (file_put_contents($target, $ini) === false) {
 chmod($target, 0600);
 PHP
   for db in "${databases[@]}"; do
-    mysqldump --defaults-extra-file="$defaults" --single-transaction --quick "$db" \
+    "$dumper" --defaults-file="$defaults" --single-transaction --quick "$db" \
       | gzip > "$dest/mysql/$db.sql.gz"
   done
   rm -f -- "$defaults"
@@ -95,6 +110,7 @@ full_extras() {
   base=$(<"$state/backup-path" 2>/dev/null) || base=
   [[ -n "$base" && -f "$base/public_html.tar" ]] && reference="$base/public_html.tar"
   for marker in "$state"/backups/*-full/STAMP; do
+    [[ "$marker" -ef "$dest/STAMP" ]] && continue
     [[ -z "$reference" || "$marker" -nt "$reference" ]] && reference=$marker
   done
   if [[ -n "$reference" ]]; then
@@ -120,7 +136,8 @@ App data  : $data
 Restore
   studio.db             consistent SQLite copy; put it back in $data
   data-files.tar.gz     tar -xzf data-files.tar.gz -C $data
-  mysql/*.sql.gz        gunzip -c mysql/<database>.sql.gz | mysql -u <user> -p <database>
+  mysql/*.sql.gz        gunzip -c mysql/<database>.sql.gz | mariadb --defaults-file=<client.cnf> <database>
+                        (the server-wide client settings are not readable from the account)
   uploads.tar.gz        tar -xzf uploads.tar.gz -C $root
   site-changed.tar.gz   public_html files changed since the archive named in
                         site-changed.since; extract on top of it:
