@@ -111,7 +111,7 @@ full_extras() {
   # bash 4 reads the file only when the redirection is the whole substitution.
   [[ -r "$state/backup-path" ]] && base=$(<"$state/backup-path")
   [[ -n "$base" && -f "$base/public_html.tar" ]] && reference="$base/public_html.tar"
-  for marker in "$state"/backups/*-full/STAMP; do
+  for marker in "$state"/backups/*-full*/STAMP; do
     [[ "$marker" -ef "$dest/STAMP" ]] && continue
     [[ -z "$reference" || "$marker" -nt "$reference" ]] && reference=$marker
   done
