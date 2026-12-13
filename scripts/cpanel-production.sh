@@ -1,20 +1,24 @@
 #!/usr/bin/env bash
+# Production deploy entry point for the cron job on the cPanel host.
+#   deploy    fetch the latest GitHub release, snapshot the site data, switch, health-check
+#   rollback  switch back to the release recorded in "$state/previous"
 set -euo pipefail
 umask 077
 
 repo=TheMahza/ayar-studio
-app="$HOME/apps/ayar-studio"
-state="$HOME/.ayar-deploy/stage"
-node="$HOME/nodevenv/apps/ayar-studio/22/bin/node"
-url=https://stage.ayarst.ir
+app="$HOME/apps/ayar-production"
+state="$HOME/.ayar-deploy/production"
+node="/opt/alt/alt-nodejs22/root/usr/bin/node"
+url=https://ayarst.ir
 mode=${1:-deploy}
 
 [[ "$mode" == deploy || "$mode" == rollback ]] || exit 2
-[[ -x "$node" && -d "$app" && -f "$app/server.legacy.cjs" ]] || {
-  echo 'The Stage startup wrapper has not been installed.' >&2
+[[ -x "$node" && -d "$app" && -f "$app/server.js" ]] || {
+  echo 'The Production startup wrapper has not been installed.' >&2
   exit 1
 }
 mkdir -p "$state/releases" "$state/failed" "$app/tmp"
+if [[ "$mode" == deploy && -f "$state/paused" ]]; then exit 0; fi
 exec 9>"$state/lock"
 flock -n 9 || exit 0
 
@@ -134,6 +138,13 @@ if [[ ! -d "$destination" ]]; then
   mv -T -- "$work/payload" "$destination"
 fi
 
+# The site's own data is snapshotted before every switch; a failed snapshot stops the release.
+[[ -x "$state/backup-production.sh" ]] || {
+  echo 'backup-production.sh is missing; refusing to switch without a data snapshot.' >&2
+  exit 1
+}
+"$state/backup-production.sh" data "pre-${sha:0:12}"
+
 printf '%s %s\n' "$active" "$sha" > "$work/pending"
 mv -T -- "$work/pending" "$state/pending"
 switch_release "$sha"
@@ -141,7 +152,7 @@ if healthy "$sha"; then
   printf '%s\n' "$active" > "$work/previous"
   mv -T -- "$work/previous" "$state/previous"
   mv -f "$state/pending" "$state/deployed"
-  printf 'Published Stage release %s\n' "$sha"
+  printf 'Published Production release %s\n' "$sha"
   exit 0
 fi
 
@@ -149,5 +160,5 @@ switch_release "$active"
 touch "$state/failed/$sha"
 mv -f "$state/pending" "$state/recovered"
 if [[ "$active" != legacy ]]; then healthy "$active"; fi
-echo "Stage health checks failed for $sha. Restored $active." >&2
+echo "Production health checks failed for $sha. Restored $active." >&2
 exit 1

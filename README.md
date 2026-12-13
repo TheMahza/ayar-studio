@@ -83,6 +83,30 @@ icon-aparat.png       icon-eitaa.png   icon-instagram.png
 
 ## 🚀 دیپلوی روی هاست (از همین مخزن گیت‌هاب)
 
+### مسیر انتشار اصلی — GitHub Actions → Release → هاست
+
+سایت زنده فقط یک محیط دارد: `ayarst.ir`. Stage وجود ندارد و انتشار به محیط دیگری وابسته نیست.
+
+- **Pull Request به `main`:** فقط build، بررسی TypeScript، بررسی اسکریپت‌های انتشار و smoke-test اجرا می‌شود؛ چیزی منتشر نمی‌شود.
+- **Merge به `main`:** همان آزمون‌ها و سپس بستهٔ `ayar-linux-x64.tar.gz` به‌عنوان Release منتشر می‌شود.
+- **روی هاست:** کرون هر پنج دقیقه `scripts/cpanel-production.sh deploy` را اجرا می‌کند. اسکریپت آخرین Release را با SHA-256 می‌سنجد، با `backup-production.sh data` از داده‌های سایت snapshot می‌گیرد، نسخه را فعال می‌کند و سلامت را بررسی می‌کند؛ اگر سلامت تأیید نشود نسخهٔ قبلی برمی‌گردد.
+
+| فایل مخزن | محل نصب روی هاست |
+|---|---|
+| `scripts/cpanel-production.sh` | `~/.ayar-deploy/production/cpanel-production.sh` |
+| `scripts/backup-production.sh` | `~/.ayar-deploy/production/backup-production.sh` |
+| `scripts/cpanel-production-start.cjs` | `~/apps/ayar-production/server.js` (فایل راه‌اندازی Passenger) |
+
+```cron
+*/5 * * * * (umask 077; /bin/bash /home/ayarstir/.ayar-deploy/production/cpanel-production.sh deploy; rc=$?; echo "$(date -Is) production-cron status=$rc") >> /home/ayarstir/.ayar-deploy/production/cron.log 2>&1
+```
+
+**بکاپ و بازگشت**
+
+- هر بار قبل از سوییچ، یک snapshot سریع از دیتابیس، فایل‌های داده، `.htaccess` و کرون در `~/.ayar-deploy/production/backups/` گرفته می‌شود.
+- `backup-production.sh full` بکاپ کامل‌تر و قابل بازیابی می‌گیرد: رسانه‌های `uploads`، dump دیتابیس‌های MySQL سایت قبلی، فایل‌های تغییرکرده و تنظیمات. راهنمای بازیابی داخل همان پوشه (`MANIFEST.txt`) است.
+- `cpanel-production.sh rollback` به نسخهٔ قبلی برمی‌گردد. نسخهٔ زنده در `https://ayarst.ir/release-id.txt` دیده می‌شود.
+
 ### راه سریع — پنل‌های گیت/هاست
 
 فقط URL مخزن را در فرم پنل هاست بگذارید؛ Node.js ≥ 20،
@@ -163,6 +187,8 @@ git pull && npm install && npm run build && pm2 restart ayar-studio
 |---|---|
 | `DATABASE_URL` | مسیر SQLite (پیش‌فرض `file:../db/custom.db`) |
 | `UPLOADS_DIR` | مسیر مطلق پوشه‌ی آپلودی‌های هاست برای `/uploads/*` |
+| `AYAR_DATA_DIR` | پوشه‌ی دیتابیس و فایل‌های پنل `/owner` (پیش‌فرض `~/.ayar-stage`؛ روی هاست `~/.ayar-production`) |
+| `AYAR_OWNER_KEY` | کلید ورود پنل `/owner`؛ اگر تنظیم نشود از `owner-key.txt` در پوشه‌ی داده خوانده می‌شود |
 
 ## 📄 مجوز
 
