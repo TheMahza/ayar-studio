@@ -51,7 +51,7 @@ export function Frame({
       !strip ||
       !lit ||
       !project.preview ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches ||
       (navigator as Navigator & { connection?: { saveData?: boolean } })
         .connection?.saveData
     )
@@ -225,7 +225,7 @@ export function Collaboration({
           1,
           Math.max(0, (line - centers[i - 1]) / (centers[i] - centers[i - 1])),
         );
-      section.current?.style.setProperty("--travel", String(progress));
+const frac=progress%1; const eased=Math.max(0,Math.min(1,(frac-.2)/.6));section.current?.style.setProperty("--travel",String((Math.floor(progress)+eased*eased*(3-2*eased))*Math.min(1,(projects.length-1)/3)));
     }
     function queue() {
       if (!pending) pending = requestAnimationFrame(update);
@@ -238,7 +238,7 @@ export function Collaboration({
       window.removeEventListener("resize", queue);
       cancelAnimationFrame(pending);
     };
-  }, []);
+  }, [projects.length]);
   return (
     <section ref={section} className="studio-wrap sequence" id="process">
       <div className="studio-heading">
@@ -295,7 +295,7 @@ export function Collaboration({
                   key={w.id}
                   className={
                     i ===
-                    active + Math.max(0, Math.floor((projects.length - 4) / 2))
+                    Math.round(active*Math.min(1,(projects.length-1)/3)) + Math.max(0, Math.floor((projects.length - 4) / 2))
                       ? "lit"
                       : ""
                   }

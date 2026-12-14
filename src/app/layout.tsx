@@ -8,7 +8,7 @@ import "./premiere.css";
 import "./edition.css";
 import "./reel.css";
 import "./polish.css";
-import "./director.css";
+import "./director.css";import "./finish.css";
 import { ScrollProgress } from "@/components/ayar/scroll-progress";
 import { Header } from "@/components/ayar/header";
 import { BottomNav } from "@/components/ayar/bottom-nav";
@@ -29,16 +29,7 @@ export const metadata: Metadata = {
     default: "محمدحنان زارع | استودیو عیار — خلق تصویر ماندگار",
     template: "%s | استودیو عیار",
   },
-  description: "تدوین ویدیو، ساخت نماهنگ و طراحی وب‌سایت در استودیو عیار.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "محمدحنان زارع | استودیو عیار — خلق تصویر ماندگار",
-    description:
-      "نمونه‌کارها و خدمات تدوین ویدیو، ساخت نماهنگ و طراحی وب استودیو عیار.",
-    url: SITE_URL,
-    type: "website",
-    locale: "fa_IR",
-  },
+  description: "تدوین ویدیو، ساخت نماهنگ، طراحی گرافیک و توسعهٔ وب‌سایت در استودیو عیار.",
 };
 
 /* Schema JSON-LD — مثل index.php اصلی (نسخه‌ی شخصی) */

@@ -1,51 +1,38 @@
+import {verify} from "@node-rs/argon2";
 import { writeFile, unlink } from "node:fs/promises";
 import { join } from "node:path";
 import { root } from "@/lib/desk";
 import { NextRequest } from "next/server";
 import { cookies } from "next/headers";
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import sharp from "sharp";
-import { db, allowed, password, digest, settings } from "@/lib/desk";
-let attempts: number[] = [];
+import { db, allowed, ownerHash, sessionId, sameSite, quota, settings } from "@/lib/desk";
+
 const no = (status = 400) => Response.json({ ok: false }, { status });
 export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin");
-  if (
-    !origin ||
-    !/^https?:\/\//.test(origin) ||
-    new URL(origin).host !== req.headers.get("host") ||
-    req.headers.get("sec-fetch-site") === "cross-site"
-  )
-    return no(403);
+  if(!sameSite(req)||req.headers.get("x-ayar-owner")!=="1")return no(403);
 
   const action = req.nextUrl.searchParams.get("do");
   const size = Number(req.headers.get("content-length"));
+  if(action!=="logout" && (!Number.isSafeInteger(size)||size<=0)) return no(411);
   if (size > (action === "clip" ? 536870912 : 12000000)) return no(413);
   const jar = await cookies();
   if (action === "login") {
     const now = Date.now();
-    attempts = attempts.filter((t) => now - t < 60000);
-    if (attempts.length >= 8) return no(429);
-    const key = password();
-    if (
-      !key ||
-      !timingSafeEqual(
-        Buffer.from(digest(await req.text())),
-        Buffer.from(digest(key)),
-      )
-    ) {
-      attempts.push(now);
-      return no(401);
-    }
+    if(size>256)return no(400);
+    if(!quota("owner",8,60000))return no(429);
+    const hash=ownerHash();
+    if(!hash || !await verify(hash,await req.text()).catch(()=>false))return no(401);
     const token = randomBytes(32).toString("hex");
-    db().prepare("DELETE FROM auth WHERE expires<=?").run(now);
+    db().prepare("DELETE FROM sessions WHERE expires<=? OR activity<=?").run(now,now-1800000);
     db()
-      .prepare("INSERT INTO auth VALUES (?,?)")
-      .run(digest(token), now + 28800000);
+      .prepare("INSERT INTO sessions VALUES (?,?,?)")
+      .run(sessionId(token), now + 28800000,now);
     jar.set("ayar-session", token, {
       httpOnly: true,
       sameSite: "strict",
-      secure: origin.startsWith("https:"),
+      secure: origin!.startsWith("https:"),
       path: "/",
       maxAge: 28800,
     });
@@ -54,8 +41,8 @@ export async function POST(req: NextRequest) {
   if (!(await allowed())) return no(403);
   if (action === "logout") {
     db()
-      .prepare("DELETE FROM auth WHERE token=?")
-      .run(digest(jar.get("ayar-session")!.value));
+      .prepare("DELETE FROM sessions WHERE token=?")
+      .run(sessionId(jar.get("ayar-session")!.value));
     jar.delete("ayar-session");
   } else if (action === "clip") {
     if (!req.body || !size) return no();
@@ -111,12 +98,16 @@ export async function POST(req: NextRequest) {
     } catch {
       return no();
     }
+  } else if(action==="order"){
+    const value=await req.json().catch(()=>null);
+    if(!value||typeof value.id!=="string"||!["new","contact","accepted","done","closed"].includes(value.status)||typeof value.note!=="string"||value.note.length>3000)return no();
+    if(!db().prepare("UPDATE orders SET status=?,note=? WHERE id=?").run(value.status,value.note,value.id).changes)return no(404);
   } else if (action === "post" || action === "settings") {
-    const value = await req.json();
+    const value = await req.json().catch(()=>null); if(!value||typeof value!=="object")return no();
     if (action === "post") {
       if (
         !/^[a-z0-9-]{1,80}$/.test(value.id) ||
-        !value.title?.trim() ||
+        typeof value.title!=="string"||typeof value.body!=="string"||typeof value.category!=="string"||typeof value.cover!=="string"||[value.description,value.seoTitle].some(t=>t!==undefined && (typeof t!=="string"||t.length>400))||!value.title.trim() ||
         !value.body?.trim() ||
         typeof value.published !== "boolean"
       )
@@ -130,7 +121,8 @@ export async function POST(req: NextRequest) {
         !/^\w{3,60}$/.test(value.eitaa) ||
         !Array.isArray(value.short) ||
         !Array.isArray(value.long) ||
-        !value.works ||
+        !value.works || typeof value.works!=="object"||Array.isArray(value.works)||
+        Object.entries(value.works).some(([id,p]:[string,any])=>!/^\d{1,20}$/.test(id)||!p||typeof p.title!=="string"||!p.title.trim()||typeof p.hidden!=="boolean"||typeof p.featured!=="boolean"||[p.category,p.description].some(t=>t!=null&&typeof t!=="string")||[p.image,p.thumbnail].some(t=>t && !/^\/api\/pictures\/[a-f0-9]{40}$/.test(t))||p.clip&&!/^\/api\/clips\/[a-f0-9]{40}\.(mp4|webm)$/.test(p.clip))||
         !value.heading?.trim()
       )
         return no();

@@ -44,16 +44,7 @@ export default async function Order({
       <a className="film-entry" href="/order/music-video">
         سفارش اختصاصی نماهنگ ←
       </a>
-      <Brief
-        eitaa={settings().eitaa}
-        services={[
-          ...new Set([
-            ...(selected ? [selected.title] : []),
-            ...services.map((s) => s.title),
-          ]),
-        ]}
-        openForm={!!selected}
-      />
+      <Brief initial={service}/>
       <nav className="next-paths">
         <a href="/services">انتخاب خدمت ←</a>
         <a href="/about">دربارهٔ من ←</a>

@@ -1,4 +1,4 @@
-import { allowed, articles, settings, stats } from "@/lib/desk";
+import { allowed, articles, settings, stats, orders } from "@/lib/desk";
 import { sourceWorks, services } from "@/lib/studio-content";
 import { Console, Login } from "./console";
 import "./owner.css";
@@ -10,7 +10,7 @@ export default async function Owner() {
   if (!(await allowed())) return <Login />;
   return (
     <Console
-      settings={settings()}
+      settings={settings()} orders={orders()}
       posts={articles(true)}
       visits={stats()}
       services={services}

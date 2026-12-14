@@ -12,7 +12,8 @@ umask 077
 state="$HOME/.ayar-deploy/production"
 root="$HOME/public_html"
 data="${AYAR_DATA_DIR:-$HOME/.ayar-production}"
-legacy="$root/api/config.php"   # holds the MySQL credentials of the previous PHP site
+legacy="$state/private/config.php"
+[[ -f "$legacy" ]] || legacy="$root/api/config.php"   # holds the MySQL credentials of the previous PHP site
 databases=(ayarstir_ayarst ayarstir_terminal)
 keep_data=10
 mode=${1:-data}

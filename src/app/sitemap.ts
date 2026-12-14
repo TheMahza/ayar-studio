@@ -1,15 +1,16 @@
+export const dynamic="force-dynamic";
 import { articles } from "@/lib/desk";
 import type { MetadataRoute } from "next";
 import { services, studio, publishedProjects } from "@/lib/studio-content";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = [
     "",
-    "/services",
+    "/services","/services/video-editing/music-video",
     "/portfolio",
     "/nemahang",
     "/about",
-    "/journal",
-    ...articles().map((a) => "/journal/" + a.id),
+    "/blog",
+    ...articles().map((a) => "/blog/" + a.id),
     "/process",
     "/order",
     "/order/music-video",

@@ -1,0 +1,59 @@
+
+@media(min-width:761px){
+#archive .negative:has(>:nth-child(6)){grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,clamp(170px,17vw,310px));grid-auto-flow:row}
+#archive .negative:has(>:nth-child(6))>.still:nth-child(n){grid-column:span 3;grid-row:auto;aspect-ratio:auto}
+#archive .negative:has(>:nth-child(6))>.still:is(:first-child,:nth-child(2)){grid-column:span 6}
+.offer{grid-template-columns:repeat(3,minmax(0,1fr));gap:3%}
+.offer a{align-items:flex-start;gap:12px}
+.offer h3{line-height:1.75;font-size:clamp(17px,1.42vw,22px)}
+.offer p{margin-top:8px}
+.craft.music-video .craft-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5%}
+.craft.music-video .craft-copy{max-width:none;width:auto}
+.press>a:first-child:nth-last-child(n+3){grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:5%}
+}
+.viewer .still{aspect-ratio:16/9}
+.cutting{min-width:0;width:100%;isolation:isolate;position:relative;padding:10px;border:1px solid #e8c58542;border-radius:16px;background:linear-gradient(140deg,#372d20,#0e0d0b 50%);box-shadow:0 18px 70px #0007}
+.craft.music-video{background-image:none}
+.samples,.shuttle,.options>div{display:flex;align-items:center;gap:6px}
+.samples{margin:10px 0;padding:13px 0;background:repeating-linear-gradient(90deg,#d9bc8759 0 7px, transparent 7px 14px) top/100% 5px no-repeat,repeating-linear-gradient(90deg,#d9bc8759 0 7px,transparent 7px 14px) bottom/100% 5px no-repeat}
+.samples button{flex:1;min-width:0;min-height:44px;aspect-ratio:1.45;overflow:hidden;border-radius:3px;opacity:.62;transition:opacity .25s}
+.samples img{width:100%;height:100%;object-fit:cover}
+.samples button[aria-pressed=true],.samples button:hover{opacity:1;outline:1px solid #ffc876}
+.shuttle{justify-content:space-between;font:15px/1.6 Regular;color:#ffddab}
+.shuttle button,.options button{min-height:44px;padding:0 12px;color:inherit;display:grid;place-items:center;cursor:pointer}
+.options{padding:24px 0;border-block:1px solid #ebc48038}
+.options>div{flex-wrap:wrap}
+.options button{border:1px solid #ebc48047;border-radius:32px;font:16px Regular}
+.options button[aria-pressed=true]{color:#24190c;background:#f4cd8a}
+.options p,.bio-lines p,.biography p,.request-box{font:clamp(16px,1.35vw,20px)/2.08 Regular;max-width:65ch;text-wrap:pretty;margin:18px 0}
+.options a,.request-box a{color:#f4cd8a;display:inline-flex;align-items:center;min-height:44px}
+.letterpress{background:#e2c99e url('/paper.webp') center/cover;display:grid;justify-items:center;align-content:center;position:absolute;inset:5% 14%;overflow:hidden;transform:rotate(-4deg);box-shadow:12px 10px 0 #b77631;color:#252018}
+.letterpress span{font:clamp(84px,11vw,195px)/1.1 Bold}
+.letterpress img{filter:brightness(.15);width:38%;margin-top:12px}
+.request-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;max-width:none;margin:36px 0;padding:clamp(16px,3vw,44px);border:1px solid #dfaa5b44;background:linear-gradient(135deg,#272018,#11100f);border-radius:24px;scroll-margin-top:110px}
+.request-box h2,.request-box .full{grid-column:1/-1}
+.request-box label{min-width:0;display:grid;gap:6px;color:#eadac2}
+.request-box :is(input:not([hidden]),textarea,select){width:100%;min-width:0;background:#100f0d;color:#fff4e1;padding:13px;font:16px/1.6 Regular;border-radius:12px;border:1px solid #f8daa540}
+.request-box :focus-visible,.options :focus-visible,.cutting :focus-visible{outline:2px solid #f4cd8a;outline-offset:3px}
+.request-box [role=alert]{color:#ffb5a2}
+.scene header,.scene p,.cut-sequence .scene{transform:none!important;opacity:1!important}
+.cut-sequence .scene p{color:#eee4d8;line-height:2.05}
+.cut-sequence .scene[aria-current] h3{color:#ffd595}
+.film-window .film-track{transition:none}
+.bio-lines h3{margin-top:32px;color:#e3b97d}
+.biography p{margin:0 0 1.4em}
+.article-view article{overflow-wrap:anywhere}
+.press a img{transition:filter .35s}
+.press a:hover img{filter:contrast(1.09)}
+.backstage summary{cursor:pointer;line-height:2}
+.backstage aside nav{overflow:auto}
+@media(max-width:760px){
+.request-box{grid-template-columns:minmax(0,1fr)}
+.cutting{margin-top:14px;padding:7px}
+.samples{gap:4px}
+.cut-sequence .scene{padding:20px 10px 20px 0}
+.cut-sequence .scene p{font-size:15px}
+.offer h3{font-size:17px}
+.offer p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.samples button,.press a img{transition:none}}

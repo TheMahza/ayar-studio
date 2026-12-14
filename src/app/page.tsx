@@ -1,3 +1,4 @@
+export const metadata={alternates:{canonical:"/"},openGraph:{type:"website",locale:"fa_IR",title:"استودیو عیار | محمدحنان زارع",url:"https://ayarst.ir",images:["/listener.webp"]}};
 import { Tagline } from "@/components/ayar/tagline";
 import { settings } from "@/lib/desk";
 import {
@@ -5,23 +6,23 @@ import {
   JournalLinks,
   Invitation,
 } from "@/components/ayar/studio-pages";
-import { ArrowLeft, Clapperboard, Film, Globe } from "lucide-react";
+import { ArrowLeft, PenTool, Film, Globe } from "lucide-react";
 import { Collaboration, FilmArchive } from "@/components/ayar/cinema";
 import { publishedProjects, services } from "@/lib/studio-content";
 
-const icons = [Film, Clapperboard, Globe];
+const icons = [Film, PenTool, Globe];
 
 export default async function Home() {
   const prefs = settings();
   const works = await publishedProjects();
-  const picks = ["117", "87", "81", "85", "123", "62"]
+  const picks = ["117", "62", "81", "85", "123", "87"]
     .map((id) => works.find((work) => work.id === id))
     .filter((work) => work !== undefined);
   const selected = Array.from(
     new Map(
       [
         ...works.filter((w) => prefs.works[w.id]?.featured),
-        ...works.filter((w) => !w.video).slice(0, 2),
+        ...works.filter((w) => !w.video).slice(0, 1),
         ...picks,
         ...works,
       ].map((w) => [w.id, w]),
@@ -63,7 +64,7 @@ export default async function Home() {
               return (
                 <a key={slug} href={"/services/" + slug}>
                   <Icon strokeWidth={1.35} />
-                  {title}
+                  {slug==="web-design"?"طراحی وب":title}
                 </a>
               );
             })}
@@ -106,8 +107,8 @@ export default async function Home() {
       <section className="paper reading">
         <div className="studio-wrap">
           <div className="studio-heading">
-            <h2>مجلهٔ استودیو عیار</h2>
-            <a href="/journal">فهرست مطالب ←</a>
+            <h2>بلاگ عیار</h2>
+            <a href="/blog">فهرست مطالب ←</a>
           </div>
           <JournalLinks />
         </div>

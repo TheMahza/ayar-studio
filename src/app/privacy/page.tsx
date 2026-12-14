@@ -1,3 +1,4 @@
+export const metadata={title:"حریم خصوصی",alternates:{canonical:"/privacy"}};
 import { Page } from "@/components/ayar/studio-pages";
 export default function Privacy() {
   return (
@@ -9,6 +10,6 @@ export default function Privacy() {
         بازدیدها ذخیره نمی‌شوند. با فعال کردن Do Not Track در مرورگر، این آمار
         ارسال نمی‌شود.
       </p>
-    </Page>
+    <p>با ثبت سفارش، نام، شمارهٔ تماس و مشخصات پروژه برای پیگیری در بانک اطلاعاتی عیار ذخیره می‌شود. برای اصلاح یا حذف این اطلاعات از راه‌های تماس صفحهٔ سفارش پیام بده.</p></Page>
   );
 }

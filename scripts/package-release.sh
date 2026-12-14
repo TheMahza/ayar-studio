@@ -20,7 +20,7 @@ if [[ -n $(find "$payload" -type l -print -quit) ]]; then
 fi
 
 archive=release/ayar-linux-x64.tar.gz
-tar --exclude='.env' --exclude='.env.*' --exclude='.git' --exclude='*.log' \
+tar --exclude='./public/ayar-live.zip' --exclude='.env' --exclude='.env.*' --exclude='.git' --exclude='*.log' \
   -C "$payload" -czf "$archive" .
 
 mkdir "$work/smoke"
@@ -46,11 +46,13 @@ docker run --rm --init -i \
     }
     assert(response?.ok, "The extracted server did not start");
     assert.equal((await response.text()).trim(), process.env.EXPECTED_COMMIT);
-    for (const path of ["/", "/portfolio"]) {
+    for (const path of ["/", "/owner","/portfolio","/blog","/services/video-editing/music-video","/order"]) {
       const page = await fetch(root + path);
       assert.equal(page.status, 200);
       assert.match(await page.text(), /استودیو عیار/);
     }
+    assert.equal((await fetch(root+"/admin/studio.php",{redirect:"manual"})).status,404);
+    assert.equal((await fetch(root+"/api/owner?do=login",{method:"POST",body:"test"})).status,403);
     const image = await fetch(root + "/uploads/logo-mark.png");
     assert.equal(image.status, 200);
     assert.match(image.headers.get("content-type") ?? "", /^image\//);

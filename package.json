@@ -15,6 +15,7 @@
     "screenings": "node scripts/prepare-screenings.mjs"
   },
   "dependencies": {
+    "@node-rs/argon2": "^2.2.2",
     "@tailwindcss/postcss": "^4",
     "clsx": "^2.1.1",
     "hls.js": "^1.7.5",
