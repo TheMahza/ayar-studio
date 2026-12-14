@@ -2,11 +2,11 @@ import { settings } from "./desk";
 import snapshot from "./published.json";
 import { existsSync } from "node:fs";
 export const studio = "https://ayarst.ir";
-export const services = [
+export const editionsList = [
   {
     slug: "video-editing",
     title: "تدوین ویدیو",
-    intro: "چیدن راش‌ها، اصلاح رنگ، موشن‌گرافیک و آماده‌سازی نسخه‌های انتشار.",
+    intro: "ویدیوی کوتاه، فیلم بلند و نماهنگ، از چیدن راش‌ها تا اصلاح رنگ، موشن‌گرافیک و آماده‌سازی نسخه‌های انتشار.",
     inputs:
       "راش‌ها، زمان تقریبی خروجی و نمونه‌ای از ریتم یا سبک مدنظرت را بفرست.",
   },
@@ -19,7 +19,7 @@ export const services = [
   },
   {
     slug: "web-design",
-    title: "طراحی وب‌سایت",
+    title: "طراحی و توسعهٔ وب‌سایت",
     intro:
       "طراحی و توسعهٔ سایت فارسی برای معرفی کسب‌وکار، انتشار محتوا یا دریافت درخواست.",
     inputs: "هدف سایت، صفحه‌های موردنیاز و امکاناتی را که لازم داری توضیح بده.",
@@ -34,12 +34,13 @@ export const services = [
   {
     slug: "graphic",
     title: "طراحی گرافیک",
-    intro: "طراحی نشانه، پوستر، جلد و اقلام چاپی برای یک مجموعه یا رویداد.",
+    intro: "طراحی پوستر تبلیغاتی، طرح مذهبی، جلد و اقلام چاپی برای مجموعه‌ها و رویدادها.",
     inputs: "متن نهایی، نشان مجموعه، ابعاد و محل نمایش یا چاپ را مشخص کن.",
   },
 ];
 
-type Work = {
+export const services=[editionsList[0],editionsList[4],editionsList[2]];
+type Work = {category?:string;description?:string;
   hls?: boolean;
   preview?: string;
   id: string;
@@ -56,7 +57,7 @@ export async function publishedProjects(): Promise<Work[]> {
   const prefs = settings().works;
   const works = await sourceWorks();
   for (const [id, p] of Object.entries(prefs))
-    if (p.image || p.clip)
+    if ((p.image || p.clip)&&!works.some(w=>w.id===id))
       works.push({
         id,
         title: p.title,
@@ -68,7 +69,7 @@ export async function publishedProjects(): Promise<Work[]> {
   return works
     .filter((w) => !prefs[w.id]?.hidden)
     .map((w) => ({
-      ...w,
+      ...w,poster:prefs[w.id]?.thumbnail|| (w.video?prefs[w.id]?.image:undefined)||w.poster,description:prefs[w.id]?.description||"",category:prefs[w.id]?.category||(!w.video?"تصویر":w.short?"ویدیوی کوتاه":w.title.includes("نماهنگ")?"نماهنگ":"تدوین ویدیو"),
       preview: existsSync("public/glimpses/" + w.id + ".mp4")
         ? "/glimpses/" + w.id + ".mp4"
         : undefined,

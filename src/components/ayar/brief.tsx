@@ -1,97 +1,24 @@
 "use client";
-import { useRef, useState } from "react";
-import { Copy, Check } from "lucide-react";
-export function Brief({
-  services,
-  music = false,
-  openForm = false,
-  eitaa,
-}: {
-  services: string[];
-  music?: boolean;
-  openForm?: boolean;
-  eitaa: string;
-}) {
-  const [service, pick] = useState(music ? "ساخت نماهنگ" : services[0]);
-  const [note, write] = useState("");
-  const [date, plan] = useState("");
-  const [status, notify] = useState("");
-  const preview = useRef<HTMLTextAreaElement>(null);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(preview.current!.value);
-      notify("کپی شد. حالا متن را در ایتا بفرست.");
-    } catch {
-      preview.current?.select();
-      notify("متن انتخاب شد. از گزینهٔ کپی استفاده کن.");
-    }
-  }
-  return (
-    <details
-      open={music || openForm || undefined}
-      className="brief"
-      onChange={() => notify("")}
-    >
-      <summary>
-        <Copy size={18} />
-        {music ? "مشخصات نماهنگ" : "برای نوشتن پیام سفارش اینجا بزن"}
-      </summary>
-      <div>
-        <label>
-          نوع پروژه
-          <select value={service} onChange={(e) => pick(e.target.value)}>
-            {services.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          زمان مورد نظر
-          <input
-            placeholder="مثلاً تا پایان ماه"
-            value={date}
-            onChange={(e) => plan(e.target.value)}
-          />
-        </label>
-        <label>
-          {music ? "نام قطعه، مدت، محل ضبط و ایدهٔ اجرا" : "موضوع و محل انتشار"}
-          <textarea
-            rows={3}
-            value={note}
-            onChange={(e) => write(e.target.value)}
-          />
-        </label>
-        <label>
-          پیش‌نمایش پیام
-          <textarea
-            ref={preview}
-            readOnly
-            rows={4}
-            value={[
-              "سلام محزا، برای " + service + " می‌خواستم باهات صحبت کنم.",
-              note.trim(),
-              date.trim() ? "زمان مورد نظرم " + date.trim() + " هست." : "",
-            ]
-              .filter(Boolean)
-              .join("\n")}
-          />
-        </label>
-        <div className="order-actions">
-          <button type="button" onClick={copy}>
-            {status.startsWith("کپی") ? <Check /> : <Copy />}کپی متن
-          </button>
-          <a
-            href={"https://eitaa.com/" + eitaa}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            باز کردن ایتا ←
-          </a>
-        </div>
-        <small role="status">
-          {status || "متن فقط روی دستگاه خودت آماده می‌شه. ارسالش با خودته."}
-        </small>
-      </div>
-    </details>
-  );
+import {useState} from "react";
+import {briefs} from "@/lib/brief";
+import {ArrowUpLeft} from "lucide-react";
+export function Brief({initial,music=false}:{initial?:string;music?:boolean}){
+ const [slug,choose]=useState(music?"music-video":initial||"video-editing"),[busy,setBusy]=useState(false),[error,setError]=useState(""),[receipt,done]=useState("");
+ const b=briefs.find(i=>i.slug===slug)||briefs[0];
+ return receipt?<section className="request-box" role="status"><h2>سفارشت ثبت شد</h2><p>برای پیگیری، این کد رو نگه دار‌ <bdi>{receipt}</bdi></p><a href="/portfolio">دیدن نمونه‌کارها ←</a></section>:
+ <form className="request-box" id="brief" method="post" action="/api/orders" onSubmit={async e=>{
+ e.preventDefault();if(busy)return;const body=new URLSearchParams(new FormData(e.currentTarget) as unknown as Record<string,string>);setBusy(true);setError("");
+ try{const r=await fetch("/api/orders",{method:"POST",body}); if(r.ok)done((await r.json()).id);else setError(r.status===429?"کمی بعد دوباره امتحان کن.":r.status===400?"شماره موبایل و مشخصات پروژه رو بررسی کن.":"ثبت انجام نشد. دوباره تلاش کن یا در ایتا پیام بده.")}catch{setError("اتصال برقرار نشد. اطلاعاتت توی فرم مونده.")}finally{setBusy(false)}
+ }}>
+ <h2>مشخصات پروژه</h2>
+ <input name="website" tabIndex={-1} autoComplete="off" hidden/>
+ {music?<input type="hidden" name="service" value={slug}/>:<label>خدمت<select name="service" value={b.slug} onChange={e=>choose(e.target.value)}>{briefs.map(i=><option key={i.slug} value={i.slug}>{i.title}</option>)}</select></label>}
+ <label>نوع کار<select key={b.slug} name="kind">{b.choices.map(c=><option key={c}>{c}</option>)}</select></label>
+ <label>نام و نام خانوادگی<input autoComplete="name" name="name" required minLength={2} maxLength={80}/></label>
+ <label>شماره موبایل<input name="phone" type="tel" dir="ltr" placeholder="09…" autoComplete="tel" required maxLength={20}/></label>
+ <label>موضوع پروژه<input name="topic" required maxLength={160}/></label>
+ <label>زمان تحویل مدنظرت (اختیاری)<input name="date" maxLength={80}/></label>
+ <label className="full" key={"detail"+slug}>{b.question}<textarea rows={4} name="details" required minLength={3} maxLength={3000}/></label>
+ <small className="full">شماره‌ات برای پیگیری همین سفارش ذخیره می‌شه. <a href="/privacy">حریم خصوصی</a></small>
+ <button className="commission" disabled={busy}>{busy?"در حال ثبت…":"ثبت سفارش"} <ArrowUpLeft size={18}/></button><span role="alert">{error}</span></form>
 }

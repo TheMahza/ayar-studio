@@ -1,4 +1,5 @@
 "use client";
+import {Inbox,Guide} from "./inbox";import type {Order} from "@/lib/brief"; import {Inbox as Mail,BookOpen} from "lucide-react";
 import { useState } from "react";
 import { parse } from "yaml";
 import {
@@ -25,7 +26,7 @@ const time = (n: number) =>
     : fa(Math.floor(n / 60)) + " دقیقه و " + fa(n % 60) + " ثانیه";
 async function request(action: string, data: BodyInit) {
   const r = await fetch("/api/owner?do=" + action, {
-    method: "POST",
+    method: "POST",headers:{"X-AYAR-Owner":"1"},
     body: data,
   });
   if (!r.ok)
@@ -79,7 +80,7 @@ export function Login() {
     </main>
   );
 }
-const tabs = ["گزارش بازدید", "تحریریه", "آرشیو آثار", "تنظیمات سایت"];
+const tabs = ["گزارش بازدید", "تحریریه", "آرشیو آثار", "تنظیمات سایت","سفارش‌ها","راهنمای سئو"];
 const empty: Entry = {
   title: "",
   body: "",
@@ -88,7 +89,7 @@ const empty: Entry = {
   category: "یادداشت",
   published: false,
 };
-type Props = {
+type Props = {orders:Order[];
   settings: Settings;
   posts: Entry[];
   visits: ReturnType<typeof stats>;
@@ -100,7 +101,7 @@ async function upload(file: File) {
     throw Error("حجم هر تصویر باید کمتر از ۱۱ مگابایت باشد.");
   return (await request("image", file)).url as string;
 }
-export function Console({ settings, posts, visits, services, works }: Props) {
+export function Console({orders,settings, posts, visits, services, works }: Props) {
   const [tab, go] = useState(0),
     [cfg, config] = useState(settings),
     [post, edit] = useState(empty),
@@ -266,7 +267,7 @@ export function Console({ settings, posts, visits, services, works }: Props) {
           (Array.isArray(meta.tags) ? meta.tags[0] : meta.tags) ||
           "یادداشت",
       ),
-      cover: urls.get(cover) || urls.values().next().value || "",
+      seoTitle:String(meta.seoTitle||""),description:String(meta.description||""),cover: urls.get(cover) || urls.values().next().value || "",
     });
     set(
       "پیش‌نمایش آماده است. " +
@@ -295,8 +296,7 @@ export function Console({ settings, posts, visits, services, works }: Props) {
               ChartNoAxesCombined,
               NotebookPen,
               Images,
-              SlidersHorizontal,
-            ][i];
+              SlidersHorizontal,Mail,BookOpen,][i];
             return (
               <button
                 key={i}
@@ -336,7 +336,7 @@ export function Console({ settings, posts, visits, services, works }: Props) {
             {busy ? "در حال پردازش…" : message}
           </p>
         )}
-        {tab === 0 && (
+        {tab===4&&<Inbox orders={orders} save={async ({id,status,note})=>{try{await request("order",JSON.stringify({id,status,note}));set("پیگیری ذخیره شد.")}catch(err){set(String(err));throw err}}}/>}{tab===5&&<Guide/>}{tab === 0 && (
           <>
             <div className="tools">
               {[1, 7, 30].map((n) => (
@@ -552,7 +552,7 @@ export function Console({ settings, posts, visits, services, works }: Props) {
                     onChange={(e) => edit({ ...post, title: e.target.value })}
                   />
                 </label>
-                <label>
+                <label>عنوان جست‌وجو<input maxLength={100} value={post.seoTitle||""} onChange={e=>edit({...post,seoTitle:e.target.value})}/></label><label>توضیحات جست‌وجو<textarea maxLength={300} value={post.description||""} onChange={e=>edit({...post,description:e.target.value})}/></label><label>
                   دسته
                   <input
                     value={post.category}
@@ -643,7 +643,7 @@ export function Console({ settings, posts, visits, services, works }: Props) {
                 {post.cover && <img src={post.cover} alt="" />}
                 <Prose text={post.body} />
                 {post.published && (
-                  <a href={"/journal/" + post.id}>مشاهدهٔ مطلب ←</a>
+                  <a href={"/blog/" + post.id}>مشاهدهٔ مطلب ←</a>
                 )}
               </article>
             </div>
@@ -668,7 +668,7 @@ export function Console({ settings, posts, visits, services, works }: Props) {
                             ...cfg.works,
                             [String(Date.now())]: {
                               title: f.name,
-                              hidden: false,
+                              hidden: true,
                               featured: false,
                               ...(f.type.startsWith("video/")
                                 ? { clip: (await request("clip", f)).url }
@@ -681,14 +681,14 @@ export function Console({ settings, posts, visits, services, works }: Props) {
                 />
               </label>
             </div>
-            <div className="assets">
+            <p>اثر جدید به‌صورت پیش‌نویس اضافه می‌شود. برای نمایش عمومی، «منتشر شود» را انتخاب کن و تغییرات را ذخیره کن.</p><datalist id="categories">{["نماهنگ","ویدیوی کوتاه","تدوین ویدیو","گرافیک تبلیغاتی","گرافیک مذهبی","طراحی وب"].map(c=><option key={c}>{c}</option>)}</datalist><div className="assets">
               {[
                 ...Object.entries(cfg.works)
-                  .filter(([, p]) => p.image || p.clip)
+                  .filter(([id,p])=>!works.some(w=>w.id===id)&&(p.image||p.clip)).reverse()
                   .map(([id, p]) => ({ id, title: p.title, poster: p.image })),
                 ...works,
               ].map((w) => {
-                const info = cfg.works[w.id] || {
+                const info:Settings["works"][string] = cfg.works[w.id] || {
                   title: w.title,
                   hidden: false,
                   featured: false,
@@ -708,20 +708,7 @@ export function Console({ settings, posts, visits, services, works }: Props) {
                           controls
                           preload="metadata"
                         />
-                        <label>
-                          تصویر جلد ویدیو
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={(e) => {
-                              const f = e.target.files?.[0];
-                              if (f)
-                                run(async () =>
-                                  update({ image: await upload(f) }),
-                                );
-                            }}
-                          />
-                        </label>
+
                         <label>
                           <input
                             type="checkbox"
@@ -734,18 +721,18 @@ export function Console({ settings, posts, visits, services, works }: Props) {
                         </label>
                       </>
                     ) : (
-                      w.poster && <img src={w.poster} alt="" />
+                      (info.image||w.poster) && <img src={info.image||w.poster} alt="" />
                     )}
                     <input
                       aria-label="نام اثر"
                       value={info.title}
                       onChange={(e) => update({ title: e.target.value })}
                     />
-                    <div className="tools">
-                      <label>
-                        <input
-                          type="checkbox"
-                          checked={info.featured}
+                    <label>دستهٔ اثر<input list="categories" maxLength={60} value={info.category||""} onChange={e=>update({category:e.target.value})}/></label>
+<label>توضیح پروژه<textarea maxLength={3000} value={info.description||""} onChange={e=>update({description:e.target.value})}/></label>
+<label>تصویر بندانگشتی<input type="file" accept="image/*" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f)run(async()=>update({thumbnail:await upload(f)}))}}/></label>
+{info.thumbnail&&<><img src={info.thumbnail} alt="جلد"/><button onClick={()=>update({thumbnail:undefined})}>برداشتن جلد</button></>}
+<div className="tools"><label><input type="checkbox" checked={info.featured}
                           onChange={(e) =>
                             update({ featured: e.target.checked })
                           }
@@ -755,12 +742,12 @@ export function Console({ settings, posts, visits, services, works }: Props) {
                       <label>
                         <input
                           type="checkbox"
-                          checked={info.hidden}
-                          onChange={(e) => update({ hidden: e.target.checked })}
+                          checked={!info.hidden}
+                          onChange={(e) => update({ hidden: !e.target.checked })}
                         />
-                        مخفی
+                        منتشر شود
                       </label>
-                    </div>
+                    </div>{buttons}
                   </section>
                 );
               })}

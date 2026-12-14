@@ -1,5 +1,6 @@
+import {Schema} from "@/lib/schema";import {CuttingRoom,ServiceOptions} from "@/components/ayar/cutting-room";
 import { notFound, permanentRedirect } from "next/navigation";
-import { services, publishedProjects } from "@/lib/studio-content";
+import { editionsList as services, publishedProjects } from "@/lib/studio-content";
 import { settings } from "@/lib/desk";
 import { ArrowLeft, ArrowUpLeft } from "lucide-react";
 import { Frame } from "@/components/ayar/cinema";
@@ -117,7 +118,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: item?.title,
     description: item?.intro,
-    alternates: { canonical: "/services/" + slug },
+    alternates: { canonical: slug==="music-video"?"/services/video-editing/music-video":"/services/"+slug },
   };
 }
 export default async function Service({ params }: Props) {
@@ -140,7 +141,7 @@ export default async function Service({ params }: Props) {
   );
   return (
     <main id="main" className={"craft " + slug}>
-      <section className="studio-wrap craft-opening">
+      <Schema data={{"@type":"Service",name:item.title,description:item.intro,provider:{"@id":"https://ayarst.ir/#organization"}}}/><section className="studio-wrap craft-opening">
         <div className="craft-copy">
           <a className="rubric" href="/services">
             خدمات عیار
@@ -150,25 +151,8 @@ export default async function Service({ params }: Props) {
           <p>{page.lead}</p>
           {button}
         </div>
-        <div className="craft-image" aria-hidden="true">
-          {i === 2 ? (
-            <div className="browser-proof">
-              <span>ayarst.ir</span>
-              <img src="/listener.webp" alt="" />
-              <img src="/uploads/logo-horizontal.png" alt="" />
-            </div>
-          ) : (
-            <img src={"/stills/" + page.image + ".jpg"} alt="" />
-          )}
-          {i === 0 && (
-            <div className="splice">
-              {[81, 85, 79, 87, 117].map((id) => (
-                <img key={id} src={"/stills/" + id + ".jpg"} alt="" />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+        {i<2?<CuttingRoom works={works.filter(w=>w.video&&(i===0||w.category==="نماهنگ")).slice(0,6)}/>:<div className="craft-image" aria-hidden="true">{i===2?<div className="browser-proof"><span>ayarst.ir</span><img src="/listener.webp" alt=""/><img src="/uploads/logo-horizontal.png" alt=""/></div>:<div className="letterpress"><span>عـ</span><img src="/uploads/logo-horizontal.png" alt=""/></div>}</div>}
+      </section><ServiceOptions slug={slug}/>
       <section className="studio-wrap craft-steps">
         {page.steps.map(([name, body], n) => (
           <article key={name}>

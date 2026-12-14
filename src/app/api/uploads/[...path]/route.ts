@@ -1,3 +1,4 @@
+import {realpath} from "node:fs/promises";
 import {Readable} from "node:stream";
 import { createReadStream } from "fs";
 import { stat, readFile } from "fs/promises";
@@ -67,9 +68,10 @@ export async function GET(
     const info = await stat(abs).catch(() => null);
     if (!info || !info.isFile()) continue;
 
-    const type = MIME[extname(abs).toLowerCase()] ?? "application/octet-stream";
+    const type = MIME[extname(abs).toLowerCase()];
+    if (!type || !(await realpath(abs)).startsWith(await realpath(dir)+sep)) continue;
     const headers: Record<string, string> = {
-      "Content-Type": type,
+      "Content-Type": type,"X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; sandbox",
       "Content-Length": String(info.size),
       "Cache-Control": "public, max-age=86400",
     };

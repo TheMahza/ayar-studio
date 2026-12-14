@@ -30,7 +30,7 @@ export default function MusicOrder() {
         <li>سناریو، محل ضبط و هزینه رو مشخص می‌کنیم.</li>
         <li>بعد از فیلم‌برداری، نسخهٔ اول تدوین رو باهم می‌بینیم.</li>
       </ol>
-      <Brief music services={["ساخت نماهنگ"]} eitaa={cfg.eitaa} />
+      <Brief music/>
       <Questions />
     </main>
   );

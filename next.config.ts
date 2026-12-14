@@ -2,12 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: process.env.AYAR_STANDALONE === "1" ? "standalone" : undefined,
+  serverExternalPackages:["@node-rs/argon2"],skipTrailingSlashRedirect:true,
   typescript: {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
   async headers() {
     return [
+      {source:"/:path*",headers:[{key:"X-Content-Type-Options",value:"nosniff"},{key:"Referrer-Policy",value:"strict-origin-when-cross-origin"},{key:"Content-Security-Policy",value:"frame-ancestors 'none'; base-uri 'self'; object-src 'none'"}]},
       {
         source: "/cinema/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
@@ -43,12 +45,13 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       { source: "/category.php", destination: "/services", statusCode: 301 },
+      {source:"/item.php",has:[{type:"query",key:"id",value:"(?<work>[0-9]+)"}],destination:"/portfolio/:work",permanent:true},
       { source: "/item.php", destination: "/portfolio", statusCode: 301 },
       { source: "/gallery.php", destination: "/portfolio", statusCode: 301 },
       { source: "/about.php", destination: "/about", statusCode: 301 },
       { source: "/order.php", destination: "/order", statusCode: 301 },
       { source: "/reels/index.php", destination: "/portfolio", statusCode: 301 },
-      { source: "/admin/studio.php", destination: "/owner", statusCode: 301 },
+      ...Object.entries({"/portfolio.php":"/portfolio","/nemahang.php":"/nemahang","/sitemap.php":"/sitemap.xml","/index.php":"/","/blog.php":"/blog","/journal/:path*":"/blog/:path*","/gallery/:path*":"/portfolio","/services/music-video":"/services/video-editing/music-video","/services/filming":"/services/video-editing","/logo-design":"/services/graphic","/mazhabi-design":"/services/graphic","/ad-design":"/services/graphic","/advertising-design":"/services/graphic","/video-editing":"/services/video-editing","/short-video":"/services/video-editing","/reels":"/portfolio"}).map(([source,destination])=>({source,destination,permanent:true})),
     ];
   },
   async rewrites() {
@@ -59,14 +62,7 @@ const nextConfig: NextConfig = {
       afterFiles: [
         { source: "/uploads/:path*", destination: "/api/uploads/:path*" },
       ],
-      /* Apache این سه مسیر قدیمی را به *.php بازنویسی می‌کند؛ rewrite داخلی‌اند
-         چون ۳۰۱ به همان آدرس، حلقه می‌سازد */
-      beforeFiles: [
-        { source: "/portfolio.php", destination: "/portfolio" },
-        { source: "/nemahang.php", destination: "/nemahang" },
-        { source: "/sitemap.php", destination: "/sitemap.xml" },
-      ],
-      fallback: [],
+      beforeFiles:[],fallback: [],
     };
   },
 };

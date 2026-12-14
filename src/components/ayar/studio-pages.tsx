@@ -14,7 +14,7 @@ export function ServicesList() {
   return (
     <div className="offer">
       {services.map(({ title, intro, slug }, i) => {
-        const Icon = [Film, Clapperboard, Globe, Camera, PenTool, Blend][i];
+        const Icon = [Film, PenTool, Globe][i];
         return (
           <a key={slug} href={"/services/" + slug}>
             <Icon />
@@ -73,7 +73,7 @@ export function JournalLinks({ all = false }: { all?: boolean }) {
   return (
     <div className="press">
       {posts.slice(0, all ? undefined : 2).map((p) => (
-        <a href={"/journal/" + p.id} key={p.id}>
+        <a href={"/blog/" + p.id} key={p.id}>
           <img loading="lazy" src={p.cover || "/stills/117.jpg"} alt="" />
           <div>
             <small>
@@ -100,7 +100,7 @@ export function Questions() {
       {[
         [
           "چطور سفارش بدم؟",
-          "می‌تونی تماس بگیری یا در ایتا پیام بدی. بگو چی می‌خوای بسازی، کجا منتشرش می‌کنی و چه زمانی به دستت برسه.",
+          "فرم سفارش رو پر کن یا تماس بگیر یا در ایتا پیام بده. بگو چی می‌خوای بسازی، کجا منتشرش می‌کنی و چه زمانی به دستت برسه.",
         ],
         [
           "هنوز فیلم نگرفتیم، می‌تونیم شروع کنیم؟",

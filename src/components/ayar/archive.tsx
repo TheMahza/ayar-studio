@@ -10,22 +10,15 @@ const fold = (s: string) =>
 export function Catalogue({ works }: { works: Works }) {
   const [query, search] = useState("");
   const [group, select] = useState(0);
-  const filtered = works.filter(
+  const categories=[...new Set(works.map(w=>w.category).filter(Boolean))];const filtered = works.filter(
     (w) =>
-      (!group ||
-        (group === 3 ? !w.video : w.video && (group === 2) === w.short)) &&
-      fold(w.title).includes(fold(query)),
+      (!group||categories[group-1]===w.category)&&fold([w.title,w.category,w.description].join(" ")).includes(fold(query)),
   );
   return (
     <>
       <div className="filters">
         <div>
-          {[
-            "همه",
-            "تدوین ویدیو",
-            "ویدیوی کوتاه",
-            ...(works.some((w) => !w.video) ? ["تصویر"] : []),
-          ].map((name, i) => (
+          {["همه",...categories].map((name, i) => (
             <button
               key={i}
               aria-pressed={i === group}

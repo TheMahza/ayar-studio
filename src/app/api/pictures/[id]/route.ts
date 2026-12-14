@@ -8,7 +8,7 @@ export async function GET(
   const cfg = settings();
   const visible =
     cfg.hero === url ||
-    Object.values(cfg.works).some((w) => !w.hidden && w.image === url) ||
+    Object.values(cfg.works).some((w) => !w.hidden && (w.image === url || w.thumbnail === url)) ||
     articles().some((a) => a.cover === url || a.body.includes(url));
   if (!visible && !(await allowed()))
     return new Response(null, { status: 404 });

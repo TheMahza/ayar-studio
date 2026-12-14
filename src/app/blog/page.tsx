@@ -1,11 +1,11 @@
 import { Page, JournalLinks } from "@/components/ayar/studio-pages";
 export const metadata = {
-  title: "مجلهٔ استودیو عیار",
-  alternates: { canonical: "/journal" },
+  title: "بلاگ عیار",
+  alternates: { canonical: "/blog" },
 };
 export default function Journal() {
   return (
-    <Page title="مجلهٔ استودیو عیار">
+    <Page title="بلاگ عیار">
       <p>
         یادداشت‌های محمدحنان زارع دربارهٔ آغاز عیار و کارهایی که در استودیو انجام
         می‌دهیم.
