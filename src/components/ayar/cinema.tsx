@@ -215,6 +215,9 @@ export function Collaboration({
 }) {
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const travelScale = Math.max(0, Math.min(1, (projects.length - 1) / (steps.length - 1)));
+  const offset = Math.max(0, Math.floor((projects.length - steps.length) / 2));
+  const activeFrame = offset + Math.round(active * travelScale);
   useEffect(() => {
     const rows = Array.from(section.current!.querySelectorAll(".scene"));
     let pending = 0;
@@ -234,7 +237,10 @@ export function Collaboration({
           1,
           Math.max(0, (line - centers[i - 1]) / (centers[i] - centers[i - 1])),
         );
-const frac=progress%1; const eased=Math.max(0,Math.min(1,(frac-.2)/.6));section.current?.style.setProperty("--travel",String((Math.floor(progress)+eased*eased*(3-2*eased))*Math.min(1,(projects.length-1)/3)));
+      const step = Math.floor(progress);
+      const fraction = Math.max(0, Math.min(1, (progress - step - 0.2) / 0.6));
+      const eased = fraction * fraction * (3 - 2 * fraction);
+      section.current?.style.setProperty("--travel", String((step + eased) * travelScale));
     }
     function queue() {
       if (!pending) pending = requestAnimationFrame(update);
@@ -247,7 +253,7 @@ const frac=progress%1; const eased=Math.max(0,Math.min(1,(frac-.2)/.6));section.
       window.removeEventListener("resize", queue);
       cancelAnimationFrame(pending);
     };
-  }, [projects.length]);
+  }, [travelScale]);
   return (
     <section ref={section} className="studio-wrap sequence" id="process">
       <div className="studio-heading">
@@ -291,32 +297,20 @@ const frac=progress%1; const eased=Math.max(0,Math.min(1,(frac-.2)/.6));section.
               className="film-track"
               style={
                 {
-                  "--current": active,
-                  "--offset": Math.max(
-                    0,
-                    Math.floor((projects.length - 4) / 2),
-                  ),
+                  "--current": activeFrame - offset,
+                  "--offset": offset,
                 } as React.CSSProperties
               }
             >
               {projects.map((w, i) => (
                 <div
                   key={w.id}
-                  className={
-                    i ===
-                    Math.round(active*Math.min(1,(projects.length-1)/3)) + Math.max(0, Math.floor((projects.length - 4) / 2))
-                      ? "lit"
-                      : ""
-                  }
+                  className={i === activeFrame ? "lit" : ""}
                 >
                   <Frame
                     project={w}
                     strip
-                    lit={
-                      i ===
-                      active +
-                        Math.max(0, Math.floor((projects.length - 4) / 2))
-                    }
+                    lit={i === activeFrame}
                   />
                 </div>
               ))}

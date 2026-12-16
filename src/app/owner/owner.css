@@ -160,6 +160,68 @@ body:has(.backstage) :is(.mast, .end, .dock, .scroll-progress) {
   background: linear-gradient(125deg, #473827, #211d18);
   border-color: #e7ad5a40;
 }
+.order-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.order-overview h2, .order-overview p {
+  margin: 0;
+}
+.desk .order-filters {
+  align-items: end;
+}
+.order-filters label {
+  margin: 0;
+  flex: 1 1 205px;
+}
+.order-inbox select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+}
+.order-entry summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  list-style: none;
+}
+.order-entry summary::-webkit-details-marker {
+  display: none;
+}
+.order-entry summary > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.order-entry summary small {
+  display: block;
+}
+.order-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tint);
+  white-space: nowrap;
+}
+.order-state::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.order-entry[open] .order-state::after {
+  transform: rotate(225deg);
+}
+.order-details {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .metrics section svg {
   display: block;
   color: #efc586;
