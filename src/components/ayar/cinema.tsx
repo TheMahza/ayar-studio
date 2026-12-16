@@ -103,12 +103,21 @@ export function Frame({
       onMouseEnter={play}
       onMouseLeave={stop}
       onClick={(event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
           return;
-        document
-          .querySelectorAll<HTMLElement>(".still")
-          .forEach((frame) => (frame.style.viewTransitionName = ""));
-        event.currentTarget.style.viewTransitionName = "project-frame";
+        const previous = document.querySelector("[data-project-transition-source]");
+        previous?.removeAttribute("data-project-transition-source");
+        const media = event.currentTarget.querySelector(".preview.playing") ??
+          event.currentTarget.firstElementChild;
+        media?.setAttribute("data-project-transition-source", "");
       }}
     >
       {project.poster ? (
