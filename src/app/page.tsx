@@ -1,4 +1,4 @@
-export const metadata={alternates:{canonical:"/"},openGraph:{type:"website",locale:"fa_IR",title:"استودیو عیار | محمدحنان زارع",url:"https://ayarst.ir",images:["/listener.webp"]}};
+import type { Metadata } from "next";
 import { Tagline } from "@/components/ayar/tagline";
 import { settings } from "@/lib/desk";
 import {
@@ -9,6 +9,22 @@ import {
 import { ArrowLeft, PenTool, Film, Globe } from "lucide-react";
 import { Collaboration, FilmArchive } from "@/components/ayar/cinema";
 import { publishedProjects, services } from "@/lib/studio-content";
+
+const title = "استودیو عیار | تدوین ویدیو، ساخت نماهنگ و طراحی";
+const description = "نمونه‌کارهای استودیو عیار در تدوین ویدیو، ساخت موزیک‌ویدیو و نماهنگ، طراحی گرافیک و طراحی وب‌سایت را ببینید و برای پروژه‌تان سفارش ثبت کنید.";
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    title,
+    description,
+    url: "/",
+    images: ["/listener.webp"],
+  },
+};
 
 const icons = [Film, PenTool, Globe];
 

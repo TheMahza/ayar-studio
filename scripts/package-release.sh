@@ -7,11 +7,28 @@ test -s .next/standalone/server.js
 
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
+
+# Exercise the detached wrapper in a disposable host directory.
+fixture="$work/host"
+fixture_state="$fixture/.ayar-deploy/production"
+mkdir -p "$fixture_state"
+touch "$fixture_state/manual-enabled"
+printf '[[ "$1" == deploy ]]\n' > "$fixture_state/cpanel-production.sh"
+HOME="$fixture" bash scripts/cpanel-owner-deploy.sh
+test "$(<"$fixture_state/owner-deploy.status")" = complete
+printf 'exit 1\n' > "$fixture_state/cpanel-production.sh"
+if HOME="$fixture" bash scripts/cpanel-owner-deploy.sh; then
+  echo 'Manual deployment wrapper did not report a failed deployment.' >&2
+  exit 1
+fi
+test "$(<"$fixture_state/owner-deploy.status")" = failed
+
 payload="$work/payload"
 mkdir -p "$payload" release
 cp -a .next/standalone/. "$payload/"
 cp -a .next/static "$payload/.next/static"
 cp -a public "$payload/public"
+install -D -m 755 scripts/cpanel-owner-deploy.sh "$payload/scripts/cpanel-owner-deploy.sh"
 printf '%s\n' "$GITHUB_SHA" > "$payload/public/release-id.txt"
 
 if [[ -n $(find "$payload" -type l -print -quit) ]]; then
@@ -53,6 +70,13 @@ docker run --rm --init -i \
     }
     assert.equal((await fetch(root+"/admin/studio.php",{redirect:"manual"})).status,404);
     assert.equal((await fetch(root+"/api/owner?do=login",{method:"POST",body:"test"})).status,403);
+    for (const method of ["GET", "POST"]) {
+      const deploy = await fetch(root + "/api/owner/deploy", {
+        method,
+        headers: { Origin: root, "X-AYAR-Owner": "1" },
+      });
+      assert.equal(deploy.status, 403);
+    }
     const image = await fetch(root + "/uploads/logo-mark.png");
     assert.equal(image.status, 200);
     assert.match(image.headers.get("content-type") ?? "", /^image\//);

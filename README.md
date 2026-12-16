@@ -85,11 +85,12 @@ icon-aparat.png       icon-eitaa.png   icon-instagram.png
 
 ### مسیر انتشار اصلی — GitHub Actions → Release → هاست
 
-سایت زنده فقط یک محیط دارد: `ayarst.ir`. Stage وجود ندارد و انتشار به محیط دیگری وابسته نیست.
+محیط انتشار سایت `ayarst.ir` است و انتشار آن به Stage وابسته نیست.
 
 - **Pull Request به `main`:** فقط build، بررسی TypeScript، بررسی اسکریپت‌های انتشار و smoke-test اجرا می‌شود؛ چیزی منتشر نمی‌شود.
 - **Merge به `main`:** همان آزمون‌ها و سپس بستهٔ `ayar-linux-x64.tar.gz` به‌عنوان Release منتشر می‌شود.
-- **روی هاست:** کرون هر پنج دقیقه `scripts/cpanel-production.sh deploy` را اجرا می‌کند. اسکریپت آخرین Release را با SHA-256 می‌سنجد، با `backup-production.sh data` از داده‌های سایت snapshot می‌گیرد، نسخه را فعال می‌کند و سلامت را بررسی می‌کند؛ اگر سلامت تأیید نشود نسخهٔ قبلی برمی‌گردد.
+- **روی هاست:** اسکریپت `scripts/cpanel-production.sh deploy` آخرین Release را با SHA-256 می‌سنجد، با `backup-production.sh data` از داده‌های سایت snapshot می‌گیرد، نسخه را فعال می‌کند و سلامت را بررسی می‌کند. اگر سلامت تأیید نشود نسخهٔ قبلی برمی‌گردد.
+- **انتشار دستی:** در `/owner` وارد بخش «انتشار سایت» شوید و «به‌روزرسانی سایت» را بزنید. نتیجه و شناسهٔ نسخهٔ فعال در پنل نمایش داده می‌شود. گزارش اختصاصی اجرای دستی در `~/.ayar-deploy/production/owner-deploy.log` است.
 
 | فایل مخزن | محل نصب روی هاست |
 |---|---|
@@ -100,6 +101,12 @@ icon-aparat.png       icon-eitaa.png   icon-instagram.png
 ```cron
 */5 * * * * (umask 077; /bin/bash /home/ayarstir/.ayar-deploy/production/cpanel-production.sh deploy; rc=$?; echo "$(date -Is) production-cron status=$rc") >> /home/ayarstir/.ayar-deploy/production/cron.log 2>&1
 ```
+
+**جابه‌جایی از کرون به انتشار دستی**
+
+1. پس از تأیید بکاپ و استقرار نسخهٔ دارای دکمه، فایل خصوصی `manual-enabled` را در `~/.ayar-deploy/production/` بسازید.
+2. دکمهٔ پنل را وقتی نسخهٔ دیگری در انتظار انتشار نیست آزمایش کنید. پایان کار و شناسهٔ نسخهٔ گزارش‌شده در پنل را با `/release-id.txt` مقایسه کنید.
+3. دستور زمان‌بندی را برای بازگشت ثبت کنید و فقط ورودی cron انتشار عیار را بردارید. GitHub Actions همچنان بستهٔ تست‌شده را در GitHub Releases آماده می‌کند و هاست با دکمهٔ پنل آن را دریافت می‌کند.
 
 **بکاپ و بازگشت**
 

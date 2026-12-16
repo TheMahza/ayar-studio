@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { Entry, Settings, stats } from "@/lib/desk";
 import { Prose } from "@/components/ayar/prose";
+import { Deployment } from "./deployment";
 
 const fa = (n: number) => Math.round(n).toLocaleString("fa-IR");
 const time = (n: number) =>
@@ -80,7 +81,7 @@ export function Login() {
     </main>
   );
 }
-const tabs = ["گزارش بازدید", "تحریریه", "آرشیو آثار", "تنظیمات سایت","سفارش‌ها","راهنمای سئو"];
+const tabs = ["گزارش بازدید", "تحریریه", "آرشیو آثار", "تنظیمات سایت","سفارش‌ها","راهنمای سئو","انتشار سایت"];
 const empty: Entry = {
   title: "",
   body: "",
@@ -102,6 +103,8 @@ async function upload(file: File) {
   return (await request("image", file)).url as string;
 }
 export function Console({orders,settings, posts, visits, services, works }: Props) {
+  const [orderList, setOrders] = useState(orders);
+  const freshOrders = orderList.filter((order) => order.status === "new").length;
   const [tab, go] = useState(0),
     [cfg, config] = useState(settings),
     [post, edit] = useState(empty),
@@ -296,7 +299,7 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
               ChartNoAxesCombined,
               NotebookPen,
               Images,
-              SlidersHorizontal,Mail,BookOpen,][i];
+              SlidersHorizontal,Mail,BookOpen,Upload,][i];
             return (
               <button
                 key={i}
@@ -336,8 +339,31 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
             {busy ? "در حال پردازش…" : message}
           </p>
         )}
-        {tab===4&&<Inbox orders={orders} save={async ({id,status,note})=>{try{await request("order",JSON.stringify({id,status,note}));set("پیگیری ذخیره شد.")}catch(err){set(String(err));throw err}}}/>}{tab===5&&<Guide/>}{tab === 0 && (
+        {tab === 4 && <Inbox orders={orderList} save={async ({ id, status, note }) => {
+          try {
+            await request("order", JSON.stringify({ id, status, note }));
+            setOrders((previous) => previous.map((order) =>
+              order.id === id ? { ...order, status, note } : order,
+            ));
+            set("پیگیری ذخیره شد.");
+          } catch (error) {
+            set(String(error));
+          }
+        }} />}
+        {tab === 5 && <Guide />}
+        {tab === 6 && <Deployment />}
+        {tab === 0 && (
           <>
+            <section className="panel order-overview">
+              <div>
+                <h2>سفارش‌های سایت</h2>
+                <p>{fa(freshOrders)} سفارش تازه از {fa(orderList.length)} سفارش</p>
+              </div>
+              <button className="primary" onClick={() => { go(4); set(""); }}>
+                <Mail size={18} aria-hidden="true" />
+                مشاهدهٔ سفارش‌ها
+              </button>
+            </section>
             <div className="tools">
               {[1, 7, 30].map((n) => (
                 <button

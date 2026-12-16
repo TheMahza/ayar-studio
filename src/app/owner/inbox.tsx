@@ -1,16 +1,78 @@
 "use client";
-import {useState} from "react";
-import {briefs,statuses,type Order} from "@/lib/brief";
-export function Inbox({orders,save}:{orders:Order[];save:(o:Order)=>Promise<void>}){
-const [list,update]=useState(orders),[filter,set]=useState(""),[query,search]=useState("");
-const view=list.filter(o=>(!filter||o.status===filter)&&[o.id,o.body.phone,o.body.name,o.body.topic].some(t=>t.includes(query)));
-return <><div className="tools"><input type="search" placeholder="نام، شماره، موضوع یا کد" onChange={e=>search(e.target.value)}/><select aria-label="فیلتر وضعیت" onChange={e=>set(e.target.value)}><option value="">همه</option>{Object.entries(statuses).map(([k,t])=><option key={k} value={k}>{t}</option>)}</select></div>
-{!view.length&&<p>سفارشی در این فهرست نیست.</p>}
-{view.map(o=>{const b=o.body;return <details key={o.id} className="panel"><summary>{statuses[o.status]} · {b.name} · {b.topic} · {new Date(o.created).toLocaleDateString("fa-IR",{timeZone:"Asia/Tehran"})}</summary>
-<p>{briefs.find(i=>i.slug===b.service)?.title} · {b.kind} · {b.date||"زمان آزاد"}</p><p style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{b.details}</p><a href={"tel:"+b.phone}>{b.phone}</a> · <bdi>{o.id}</bdi>
-<form onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget); const item={...o,status:f.get("status") as Order["status"],note:String(f.get("note"))};try{await save(item);update(l=>l.map(r=>r.id===item.id?item:r))}catch{}}}>
-<label>وضعیت<select name="status" defaultValue={o.status}>{Object.entries(statuses).map(([k,t])=><option key={k} value={k}>{t}</option>)}</select></label>
-<label>یادداشت خصوصی<textarea name="note" maxLength={3000} defaultValue={o.note}/></label><button className="primary">ذخیرهٔ پیگیری</button></form></details>})}</>}
+import { useState } from "react";
+import { briefs, statuses, type Order } from "@/lib/brief";
+
+const statusOptions = Object.entries(statuses).map(([value, name]) =>
+  <option key={value} value={value}>{name}</option>,
+);
+
+function searchText(value: string) {
+  return value.trim().toLowerCase().replace(/[۰-۹٠-٩]/g, (digit) => String(digit.charCodeAt(0) % 16));
+}
+
+export function Inbox({ orders, save }: {
+  orders: Order[];
+  save: (order: Order) => Promise<void>;
+}) {
+  const [filter, setFilter] = useState("");
+  const [query, setQuery] = useState("");
+  const [pending, setPending] = useState<string>();
+  const term = searchText(query);
+  const visible = orders.filter(({ id, status, body }) =>
+    (!filter || status === filter) &&
+    [id, body.phone, body.name, body.topic].some((value) => searchText(value).includes(term)),
+  );
+  return (
+    <div className="order-inbox">
+      <div className="tools order-filters">
+        <label>
+          جست‌وجوی سفارش
+          <input type="search" placeholder="نام، شماره، موضوع یا کد" value={query} onChange={(event) => setQuery(event.target.value)} />
+        </label>
+        <label>
+          وضعیت سفارش
+          <select value={filter} onChange={(event) => setFilter(event.target.value)}>
+            <option value="">همهٔ سفارش‌ها</option>
+            {statusOptions}
+          </select>
+        </label>
+      </div>
+      {visible.length === 0 && <p>{orders.length ? "سفارشی با این جست‌وجو پیدا نشد." : "هنوز سفارشی ثبت نشده است."}</p>}
+      {visible.map((order) => {
+        const { id, status, created, body } = order;
+        return (
+          <details key={id} className="panel order-entry">
+            <summary>
+              <span>{body.topic}<small>{body.name} · {new Date(created).toLocaleDateString("fa-IR", { timeZone: "Asia/Tehran" })}</small></span>
+              <span className="order-state">{statuses[status]}</span>
+            </summary>
+            <p>{briefs.find((brief) => brief.slug === body.service)?.title} · {body.kind} · {body.date || "زمان آزاد"}</p>
+            <p className="order-details">{body.details}</p>
+            <p><a href={"tel:" + body.phone}><bdi>{body.phone}</bdi></a> · کد سفارش <bdi>{id}</bdi></p>
+            <form onSubmit={async (event) => {
+              event.preventDefault();
+              const form = new FormData(event.currentTarget);
+              setPending(id);
+              try {
+                await save({
+                  ...order,
+                  status: form.get("status") as Order["status"],
+                  note: String(form.get("note")),
+                });
+              } finally {
+                setPending(undefined);
+              }
+            }}>
+              <label>وضعیت<select name="status" defaultValue={status}>{statusOptions}</select></label>
+              <label>یادداشت خصوصی<textarea name="note" maxLength={3000} defaultValue={order.note} /></label>
+              <button className="primary" disabled={pending !== undefined}>ذخیرهٔ پیگیری</button>
+            </form>
+          </details>
+        );
+      })}
+    </div>
+  );
+}
 export function Guide(){return <section className="panel"><h2>پیش از انتشار نوشته</h2>
 <p>۱. به سؤال خواننده فکر کن. «چطور راش‌های یک اجرا رو برای تدوین آماده کنیم؟» موضوع روشن‌تری از «چند نکته» داره. جواب کوتاه رو همون اول بنویس.</p>
 <p>۲. در تحریریه عنوان جست‌وجو رو کوتاه و مخصوص همین صفحه بنویس. در توضیحات، یک یا دو جمله دربارهٔ چیزی که خواننده یاد می‌گیره اضافه کن. پیش‌نمایش رو روی گوشی هم بخون.</p>

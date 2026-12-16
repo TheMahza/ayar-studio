@@ -115,10 +115,19 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const item = services.find((s) => s.slug === slug);
+  if (!item) notFound();
+  const canonical = slug === "music-video"
+    ? "/services/video-editing/music-video"
+    : "/services/" + slug;
+  const title = slug === "music-video" ? "ساخت موزیک‌ویدیو و نماهنگ" : item.title;
+  const description = slug === "music-video"
+    ? "ساخت موزیک‌ویدیو و نماهنگ از ایده و سناریو تا تصویربرداری و تدوین. نمونه‌کارهای استودیو عیار را ببینید و سفارش ثبت کنید."
+    : item.intro;
   return {
-    title: item?.title,
-    description: item?.intro,
-    alternates: { canonical: slug==="music-video"?"/services/video-editing/music-video":"/services/"+slug },
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical },
   };
 }
 export default async function Service({ params }: Props) {
@@ -146,7 +155,7 @@ export default async function Service({ params }: Props) {
           <a className="rubric" href="/services">
             خدمات عیار
           </a>
-          <h1>{item.title}</h1>
+          <h1>{slug === "music-video" ? "ساخت موزیک‌ویدیو و نماهنگ" : item.title}</h1>
           <h2>{page.title}</h2>
           <p>{page.lead}</p>
           {button}

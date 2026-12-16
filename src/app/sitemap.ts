@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 import { services, studio, publishedProjects } from "@/lib/studio-content";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = [
-    "",
+    "/",
     "/services","/services/video-editing/music-video",
     "/portfolio",
     "/nemahang",
