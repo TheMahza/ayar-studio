@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { Entry, Settings, stats } from "@/lib/desk";
 import { Prose } from "@/components/ayar/prose";
+import { Deployment } from "./deployment";
 
 const fa = (n: number) => Math.round(n).toLocaleString("fa-IR");
 const time = (n: number) =>
@@ -80,7 +81,7 @@ export function Login() {
     </main>
   );
 }
-const tabs = ["گزارش بازدید", "تحریریه", "آرشیو آثار", "تنظیمات سایت","سفارش‌ها","راهنمای سئو"];
+const tabs = ["گزارش بازدید", "تحریریه", "آرشیو آثار", "تنظیمات سایت","سفارش‌ها","راهنمای سئو","انتشار سایت"];
 const empty: Entry = {
   title: "",
   body: "",
@@ -296,7 +297,7 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
               ChartNoAxesCombined,
               NotebookPen,
               Images,
-              SlidersHorizontal,Mail,BookOpen,][i];
+              SlidersHorizontal,Mail,BookOpen,Upload,][i];
             return (
               <button
                 key={i}
@@ -336,7 +337,9 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
             {busy ? "در حال پردازش…" : message}
           </p>
         )}
-        {tab===4&&<Inbox orders={orders} save={async ({id,status,note})=>{try{await request("order",JSON.stringify({id,status,note}));set("پیگیری ذخیره شد.")}catch(err){set(String(err));throw err}}}/>}{tab===5&&<Guide/>}{tab === 0 && (
+        {tab===4&&<Inbox orders={orders} save={async ({id,status,note})=>{try{await request("order",JSON.stringify({id,status,note}));set("پیگیری ذخیره شد.")}catch(err){set(String(err));throw err}}}/>}{tab===5&&<Guide/>}
+        {tab === 6 && <Deployment />}
+        {tab === 0 && (
           <>
             <div className="tools">
               {[1, 7, 30].map((n) => (
