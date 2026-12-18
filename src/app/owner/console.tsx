@@ -104,6 +104,8 @@ async function upload(file: File) {
 }
 export function Console({orders,settings, posts, visits, services, works }: Props) {
   const [orderList, setOrders] = useState(orders);
+  const [articleQuery, setArticleQuery] = useState("");
+  const [articleStatus, setArticleStatus] = useState("all");
   const freshOrders = orderList.filter((order) => order.status === "new").length;
   const [tab, go] = useState(0),
     [cfg, config] = useState(settings),
@@ -512,6 +514,18 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
               >
                 ＋ نوشتهٔ تازه
               </button>
+              <input
+                type="search"
+                aria-label="جست‌وجوی عنوان یا دستهٔ نوشته"
+                placeholder="جست‌وجوی نوشته"
+                value={articleQuery}
+                onChange={(event) => setArticleQuery(event.target.value)}
+              />
+              <select aria-label="وضعیت انتشار نوشته" value={articleStatus} onChange={(event) => setArticleStatus(event.target.value)}>
+                <option value="all">همه ({fa(list.length)})</option>
+                <option value="draft">پیش‌نویس ({fa(list.filter((article) => !article.published).length)})</option>
+                <option value="published">منتشرشده ({fa(list.filter((article) => article.published).length)})</option>
+              </select>
               <select
                 aria-label="انتخاب نوشته"
                 value={post.id}
@@ -520,7 +534,11 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
                 }
               >
                 <option value="">انتخاب نوشته</option>
-                {list.map((a) => (
+                {list.filter((a) =>
+                  a.id === post.id ||
+                  ((articleStatus === "all" || a.published === (articleStatus === "published")) &&
+                    (a.title + " " + a.category).includes(articleQuery.trim())),
+                ).map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.title} · {a.published ? "منتشرشده" : "پیش‌نویس"}
                   </option>
@@ -672,6 +690,13 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
                   <a href={"/blog/" + post.id}>مشاهدهٔ مطلب ←</a>
                 )}
               </article>
+              <section className="panel editorial-search" aria-label="نمای جست‌وجوی نوشته">
+                <h2>عنوان و توضیح در جست‌وجو</h2>
+                <p dir="ltr">ayarst.ir/blog/{post.id || "…"}</p>
+                <strong>{post.seoTitle?.trim() || post.title.trim() || "عنوان نوشته"} | استودیو عیار</strong>
+                <p>{post.description?.trim() || post.body.replace(/[#*_\n]/g, " ").trim().slice(0, 155) || "توضیح کوتاه نوشته"}</p>
+                <p>{post.published ? "منتشرشده" : "پیش‌نویس"} · {post.description?.trim() ? "توضیح اختصاصی دارد" : "توضیح از متن نوشته خوانده می‌شود"}</p>
+              </section>
             </div>
           </>
         )}

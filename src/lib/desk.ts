@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { cookies } from "next/headers";
 import { createHash } from "node:crypto";
 import { seed } from "./seed";
+import { editorialDrafts } from "./editorial-drafts";
 export const root = process.env.AYAR_DATA_DIR || join(homedir(), ".ayar-local");
 let storage: DatabaseSync;
 export function db() {
@@ -34,6 +35,10 @@ export function db() {
         }),
         s.slug === "origin" ? 2 : 1,
       );
+    const insertDraft = storage.prepare("INSERT OR IGNORE INTO entries VALUES (?,?,?)");
+    for (const draft of editorialDrafts) {
+      insertDraft.run(draft.id, JSON.stringify(draft), 0);
+    }
   }
   return storage;
 }
