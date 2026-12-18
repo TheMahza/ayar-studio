@@ -112,6 +112,17 @@ const editions = [
   },
 ];
 type Props = { params: Promise<{ slug: string }> };
+const serviceAnswers: Record<string, Array<[string, string]>> = {
+  "music-video": [
+    ["هزینه ساخت نماهنگ چطور مشخص می‌شود؟", "مدت قطعه، تعداد لوکیشن و نفرات، روزهای فیلم‌برداری و تعداد خروجی‌ها روی هزینه اثر می‌گذارند. قطعه و ایده‌ات را بفرست تا قبل از شروع دربارهٔ محدودهٔ کار و برآورد صحبت کنیم."],
+    ["برای سفارش ساخت نماهنگ قطعه باید نهایی باشد؟", "برای گفت‌وگو و سناریوی اولیه می‌شود با نسخهٔ راهنما شروع کرد. قبل از ضبط نماهای لب‌خوانی، نسخه‌ای لازم است که ریتم و زمان‌بندی‌اش با خروجی نهایی یکی باشد."],
+    ["از فیلم‌های موجود هم می‌شود نماهنگ ساخت؟", "اگر فایل‌ها کیفیت کافی داشته باشند و اجازهٔ انتشارشان را داشته باشی، می‌توانیم اول نماهای موجود را مرور کنیم و برای بخش‌هایی که تصویر کم دارند تصمیم بگیریم."],
+  ],
+  graphic: [
+    ["برای سفارش طراحی گرافیک چی بفرستم؟", "نوع اثر، متن نهایی، ابعاد، محل انتشار، لوگو و نمونه‌های مدنظرت را بفرست. برای چاپ یا تبلیغ روی چند رسانه، اندازهٔ هر خروجی را جداگانه مشخص کن."],
+    ["پوستر چاپی و نسخهٔ استوری چه فرقی دارند؟", "در چاپ، اندازهٔ نهایی و الزامات چاپخانه تعیین‌کننده‌اند. برای استوری، خوانایی روی گوشی و فاصلهٔ نوشته‌ها از کنترل‌های برنامه مهم است. هر دو خروجی را می‌شود از ابتدا در سفارش مشخص کرد."],
+  ],
+};
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const item = services.find((s) => s.slug === slug);
@@ -119,7 +130,7 @@ export async function generateMetadata({ params }: Props) {
   const canonical = slug === "music-video"
     ? "/services/video-editing/music-video"
     : "/services/" + slug;
-  const title = slug === "music-video" ? "ساخت موزیک‌ویدیو و نماهنگ" : item.title;
+  const title = slug === "music-video" ? "ساخت نماهنگ و موزیک‌ویدیو" : item.title;
   const description = slug === "music-video"
     ? "ساخت موزیک‌ویدیو و نماهنگ از ایده و سناریو تا تصویربرداری و تدوین. نمونه‌کارهای استودیو عیار را ببینید و سفارش ثبت کنید."
     : item.intro;
@@ -155,7 +166,7 @@ export default async function Service({ params }: Props) {
           <a className="rubric" href="/services">
             خدمات عیار
           </a>
-          <h1>{slug === "music-video" ? "ساخت موزیک‌ویدیو و نماهنگ" : item.title}</h1>
+          <h1>{slug === "music-video" ? "ساخت نماهنگ و موزیک‌ویدیو" : item.title}</h1>
           <h2>{page.title}</h2>
           <p>{page.lead}</p>
           {button}
@@ -184,6 +195,17 @@ export default async function Service({ params }: Props) {
               <Frame project={w} key={w.id} />
             ))}
           </div>
+        </section>
+      )}
+      {serviceAnswers[slug] && (
+        <section className="studio-wrap craft-answers" aria-label="پرسش‌های رایج">
+          <h2>پرسش‌های رایج</h2>
+          {serviceAnswers[slug].map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </section>
       )}
       <section className="paper craft-close">

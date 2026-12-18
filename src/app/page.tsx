@@ -6,7 +6,7 @@ import {
   JournalLinks,
   Invitation,
 } from "@/components/ayar/studio-pages";
-import { ArrowLeft, PenTool, Film, Globe } from "lucide-react";
+import { ArrowLeft, PenTool, Film, Globe, Music } from "lucide-react";
 import { Collaboration, FilmArchive } from "@/components/ayar/cinema";
 import { publishedProjects, services } from "@/lib/studio-content";
 
@@ -26,7 +26,12 @@ export const metadata: Metadata = {
   },
 };
 
-const icons = [Film, PenTool, Globe];
+const homeServices = [
+  { slug: "video-editing/music-video", title: "ساخت نماهنگ", icon: Music },
+  { ...services[0], icon: Film },
+  { ...services[1], icon: PenTool },
+  { ...services[2], title: "طراحی وب‌سایت", icon: Globe },
+];
 
 export default async function Home() {
   const prefs = settings();
@@ -70,17 +75,17 @@ export default async function Home() {
               <em>{prefs.subheading.split(" ").at(-1)}</em>
             </h1>
             <Tagline lead={prefs.lead} />
-            <a href="#archive" className="gold-link">
-              مشاهدهٔ نمونه‌کارها <ArrowLeft size={19} />
-            </a>
+            <div className="home-actions">
+              <a href="/order" className="gold-link">ثبت سفارش <ArrowLeft size={18} /></a>
+              <a href="#archive" className="home-work-link">نمونه‌کارها ↓</a>
+            </div>
           </div>
           <nav className="glass" aria-label="خدمات استودیو">
-            {services.slice(0, 3).map(({ slug, title }, i) => {
-              const Icon = icons[i];
+            {homeServices.map(({ slug, title, icon: Icon }) => {
               return (
                 <a key={slug} href={"/services/" + slug}>
                   <Icon strokeWidth={1.35} />
-                  {slug==="web-design"?"طراحی وب":title}
+                  {title}
                 </a>
               );
             })}

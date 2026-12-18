@@ -1,5 +1,6 @@
 import { settings } from "@/lib/desk";
 import { ArrowLeft, Phone } from "lucide-react";
+import { StoryChapters } from "@/components/ayar/story-chapters";
 export const metadata = {
   title: "محمدحنان زارع | محزا",
   alternates: { canonical: "/about" },
@@ -20,6 +21,7 @@ export default function About() {
           <a className="gold-link" href="/portfolio">
             کارهایی که ساختم <ArrowLeft size={18} />
           </a>
+          <a className="story-jump" href="#story">داستان من ↓</a>
         </div>
         <div className="contact-sheet" aria-hidden="true">
           {["117", "81", "62", "87"].map((id) => (
@@ -27,7 +29,7 @@ export default function About() {
           ))}
         </div>
       </section>
-      <section className="paper">
+      <section className="paper" id="story">
         <div className="studio-wrap biography">
           <div>
             <span className="rubric">پشت دوربین</span>
@@ -38,18 +40,9 @@ export default function About() {
             </h2>
           </div>
           <div>
+            <StoryChapters />
             <p>
-              بچگی‌ام بین نقاشی، گریم، تصویربرداری و خیال کارگردانی گذشت. اولین
-              تدوین‌هام رو با گوشی انجام دادم. آموزش این‌شات رو از آپارات دنبال
-              می‌کردم و هر چیزی رو که می‌دیدم، روی فیلم‌های خودم امتحان می‌کردم.
-            </p>
-            <p>
-              بعد رفتم سراغ فتوشاپ و پریمیر. کم‌کم فیلم‌برداری هم به کارم اضافه
-              شد. توی «به نام پدر»، یکی از اولین پروژه‌های جدی‌ام، هم پشت دوربین
-              بودم و هم پای تدوین.
-            </p>
-            <p>
-              عیار رو اول به‌صورت تیمی شروع کردیم. برای همین وقتی از روزهای اولش حرف می‌زنم، می‌گم «ما». امروز وقتی از همین سایت برای پروژه‌ات پیام می‌دی، خودم، محمدحنان، طرف گفت‌وگوت هستم.</p><p>در این مسیر با آستان مقدس امامزاده روح‌الله حسنی (ع)، مؤسسهٔ تخصصی
+              در این مسیر با آستان مقدس امامزاده روح‌الله حسنی (ع)، مؤسسهٔ تخصصی
               سرود سینوا و مجموعهٔ تربیتی بچه‌های حضرت صدیقه همکاری کردم.
             </p>
             <a href="/blog/origin">داستان شکل‌گیری عیار ←</a>

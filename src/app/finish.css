@@ -57,3 +57,28 @@
 .offer p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.samples button,.press a img{transition:none}}
+
+.home-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.home-work-link,.story-jump{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.story-jump{margin-inline-start:18px}
+.story-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.story-controls button{min-height:44px;padding:7px 12px;border:1px solid #7d613f;border-radius:10px}
+.story-controls [aria-pressed=true]{background:#352717;color:#fff4db}
+.story-chapter{overflow:hidden;border:1px solid #735b414d;border-radius:14px;margin-bottom:20px}
+.story-chapter img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.story-chapter div{padding:16px}
+.story-chapter h3{margin:0 0 7px}
+.story-chapter p{margin:0}
+@media(prefers-reduced-motion:no-preference){
+  .story-chapter{animation:story-reveal 260ms ease-out}
+  @keyframes story-reveal{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+.craft-answers{padding-block:26px 52px}
+.craft-answers details{padding-block:14px;border-bottom:1px solid #d5ad7255}
+.craft-answers summary{display:list-item;cursor:pointer;min-height:44px;align-content:center;font-family:Bold}
+.craft-answers p{max-width:65ch;line-height:1.9;margin-top:8px}
+@media(max-width:760px){
+  .premiere .opening-inner .glass{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .premiere .opening-inner .glass a{min-height:44px}
+  .story-jump{margin-inline-start:8px}
+}
