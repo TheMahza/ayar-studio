@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Production deploy entry point for the cron job on the cPanel host.
-#   deploy    fetch the latest GitHub release, snapshot the site data, switch, health-check
+# Production deploy entry point on the cPanel host.
+#   deploy [archive]  verify the latest GitHub release, snapshot data, switch, health-check
 #   rollback  switch back to the release recorded in "$state/previous"
 set -euo pipefail
 umask 077
@@ -11,8 +11,12 @@ state="$HOME/.ayar-deploy/production"
 node="/opt/alt/alt-nodejs22/root/usr/bin/node"
 url=https://ayarst.ir
 mode=${1:-deploy}
+local_archive=${2:-}
 
 [[ "$mode" == deploy || "$mode" == rollback ]] || exit 2
+if [[ -n "$local_archive" ]]; then
+  [[ "$mode" == deploy && -f "$local_archive" && -r "$local_archive" ]] || exit 2
+fi
 [[ -x "$node" && -d "$app" && -f "$app/server.js" ]] || {
   echo 'The Production startup wrapper has not been installed.' >&2
   exit 1
@@ -27,6 +31,25 @@ flock -n 9 || exit 0
 http() {
   curl --proto '=https' --proto-redir '=https' --fail --silent --show-error \
     --location --connect-timeout 8 --max-time 120 "$@"
+}
+
+download_archive() {
+  local destination=$1 digest=$2 size=$3 browser_url=$4 api_url=$5
+  if [[ -n "$local_archive" ]]; then
+    [[ "$(stat -c '%s' -- "$local_archive")" == "$size" ]] || return 1
+    cp -- "$local_archive" "$destination"
+  elif ! (http --max-time 40 --max-filesize "$size" -o "$destination" "$browser_url" &&
+      [[ "$(stat -c '%s' -- "$destination")" == "$size" ]] &&
+      printf '%s  %s\n' "$digest" "$destination" | sha256sum --status -c); then
+    echo 'Retrying the GitHub release asset through the REST API.' >&2
+    http --max-time 45 --retry 1 --retry-delay 2 --retry-max-time 55 \
+      --max-filesize "$size" -H 'Accept: application/octet-stream' -o "$destination" "$api_url" || return 1
+  fi
+  if [[ "$(stat -c '%s' -- "$destination")" != "$size" ]] ||
+      ! printf '%s  %s\n' "$digest" "$destination" | sha256sum --status -c; then
+    echo 'Release archive size or SHA-256 did not match GitHub metadata.' >&2
+    return 1
+  fi
 }
 
 switch_release() {
@@ -104,7 +127,8 @@ work=$(mktemp -d "$state/download.XXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 
 api="https://api.github.com/repos/$repo"
-http -H 'Accept: application/vnd.github+json' "$api/releases/latest" > "$work/release.json"
+http --max-time 18 --retry 2 --retry-delay 2 --retry-max-time 40 \
+  -H 'Accept: application/vnd.github+json' -o "$work/release.json" "$api/releases/latest"
 "$node" - "$work/release.json" "$repo" > "$work/asset" <<'JS'
 const fs = require("node:fs");
 const [file, repository] = process.argv.slice(2);
@@ -113,20 +137,30 @@ const sha = /^ayar-([0-9a-f]{40})$/.exec(release.tag_name)?.[1];
 const asset = release.assets?.find(entry => entry.name === "ayar-linux-x64.tar.gz");
 if (!sha || release.draft || release.prerelease || release.target_commitish !== sha ||
     asset?.state !== "uploaded" || !/^sha256:[0-9a-f]{64}$/.test(asset.digest) ||
-    !Number.isSafeInteger(asset.size) || asset.size < 1 || asset.size > 157286400) {
+    !Number.isSafeInteger(asset.size) || asset.size < 1 || asset.size > 157286400 ||
+    !Number.isSafeInteger(asset.id) || asset.id < 1) {
   throw new Error("Latest release is missing a valid AYAR build asset");
 }
 const url = `https://github.com/${repository}/releases/download/${release.tag_name}/${asset.name}`;
-if (asset.browser_download_url !== url) throw new Error("Unexpected release asset URL");
-console.log(`${sha} ${asset.digest.slice(7)} ${url}`);
+const apiUrl = `https://api.github.com/repos/${repository}/releases/assets/${asset.id}`;
+if (asset.browser_download_url !== url || asset.url !== apiUrl) {
+  throw new Error("Unexpected release asset URL");
+}
+console.log(`${sha} ${asset.digest.slice(7)} ${asset.size} ${url} ${apiUrl}`);
 JS
-read -r sha digest asset < "$work/asset"
-if [[ "$sha" == "$active" || -f "$state/failed/$sha" ]]; then exit 0; fi
+read -r sha digest size asset api_asset < "$work/asset"
+if [[ "$sha" == "$active" ]]; then
+  printf 'Production is already on %s\n' "$sha"
+  exit 0
+fi
+if [[ -f "$state/failed/$sha" ]]; then
+  printf 'Release %s failed a previous production health check.\n' "$sha" >&2
+  exit 1
+fi
 
 destination="$state/releases/$sha"
 if [[ ! -d "$destination" ]]; then
-  http --max-filesize 157286400 -o "$work/archive.tar.gz" "$asset"
-  printf '%s  %s\n' "$digest" "$work/archive.tar.gz" | sha256sum --status -c
+  download_archive "$work/archive.tar.gz" "$digest" "$size" "$asset" "$api_asset"
   tar -tvzf "$work/archive.tar.gz" > "$work/entries"
   if grep -qE '^[^-d]' "$work/entries"; then
     echo 'Release archive contains an unexpected file type.' >&2

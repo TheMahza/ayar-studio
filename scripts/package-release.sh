@@ -7,6 +7,7 @@ test -s .next/standalone/server.js
 
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
+bash -n scripts/cpanel-production.sh
 
 # Exercise the detached wrapper in a disposable host directory.
 fixture="$work/host"
