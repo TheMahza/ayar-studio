@@ -91,6 +91,7 @@ icon-aparat.png       icon-eitaa.png   icon-instagram.png
 - **Merge به `main`:** همان آزمون‌ها و سپس بستهٔ `ayar-linux-x64.tar.gz` به‌عنوان Release منتشر می‌شود.
 - **روی هاست:** اسکریپت `scripts/cpanel-production.sh deploy` آخرین Release را با SHA-256 می‌سنجد، با `backup-production.sh data` از داده‌های سایت snapshot می‌گیرد، نسخه را فعال می‌کند و سلامت را بررسی می‌کند. اگر سلامت تأیید نشود نسخهٔ قبلی برمی‌گردد.
 - **انتشار دستی:** در `/owner` وارد بخش «انتشار سایت» شوید و «به‌روزرسانی سایت» را بزنید. نتیجه و شناسهٔ نسخهٔ فعال در پنل نمایش داده می‌شود. گزارش اختصاصی اجرای دستی در `~/.ayar-deploy/production/owner-deploy.log` است.
+- **قطع دانلود روی هاست:** اسکریپت مسیر جایگزین رسمی GitHub را امتحان می‌کند. اگر بسته از قبل در پوشه‌ای خصوصی روی هاست قرار گرفته، از `cpanel-production.sh deploy /absolute/path/to/ayar-linux-x64.tar.gz` استفاده کنید. فایل با اندازه و SHA-256 آخرین Release تطبیق داده می‌شود.
 
 | فایل مخزن | محل نصب روی هاست |
 |---|---|
