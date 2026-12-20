@@ -456,3 +456,41 @@ body:has(.backstage) :is(.mast, .end, .dock, .scroll-progress) {
   gap: 6px;
   margin-bottom: 0;
 }
+
+.file-vault { --vault-accent: #d7ad6e; --vault-soft: #ffffff10; --vault-panel: #181715; border: 1px solid var(--line); border-radius: 28px; padding: 24px; background: radial-gradient(circle at 80% 0, #9b6b3328, transparent 38%), var(--vault-panel); min-height: 640px; }
+.file-vault-obsidian { --vault-accent: #7dd3fc; --vault-panel: #0c1722; background: radial-gradient(circle at 10% 0, #0ea5e933, transparent 38%), #0c1722; }
+.file-vault-paper { --vault-accent: #4a3b2b; color: #2e261e; background: linear-gradient(135deg, #f8efe2, #dfc5a1); border-color: #b28a5d; }
+.vault-hero, .vault-toolbar, .vault-list-head, .vault-actions, .vault-crumbs, .vault-style { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vault-hero { justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.vault-kicker { color: var(--vault-accent); font: 11px/1.6 monospace; letter-spacing: .16em; }
+.vault-hero h2 { margin: 4px 0; font-size: clamp(24px, 3vw, 38px); }
+.vault-hero p, .vault-note { color: color-mix(in srgb, currentColor 65%, transparent); margin: 0; }
+.vault-style { padding: 7px; border: 1px solid var(--vault-soft); border-radius: 999px; background: #0002; }
+.vault-style button { padding: 6px 10px; border-radius: 999px; border-color: transparent; background: transparent; color: inherit; font-size: 12px; }
+.vault-style button[aria-pressed="true"] { background: var(--vault-accent); color: #17120d; }
+.vault-toolbar { justify-content: space-between; border: 1px solid var(--vault-soft); padding: 12px; border-radius: 18px; background: #0002; }
+.vault-crumbs button { border: 0; padding: 4px 6px; background: transparent; color: inherit; }
+.vault-crumbs b { opacity: .35; }
+.vault-actions { justify-content: flex-end; flex: 1; }
+.vault-search { margin: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--vault-soft); border-radius: 12px; background: #0002; }
+.vault-search input { width: 170px !important; border: 0 !important; margin: 0 !important; background: transparent !important; }
+.vault-drop { display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 100px; margin: 18px 0; border: 1px dashed color-mix(in srgb, var(--vault-accent) 60%, transparent); border-radius: 20px; background: color-mix(in srgb, var(--vault-accent) 7%, transparent); color: var(--vault-accent); }
+.vault-drop strong, .vault-drop small { display: block; }
+.vault-drop small { color: color-mix(in srgb, currentColor 65%, transparent); margin-top: 3px; }
+.vault-list-head { justify-content: space-between; margin: 18px 0 10px; }
+.vault-list-head button { padding: 6px; border: 0; background: transparent; }
+.vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.vault-card { position: relative; min-height: 150px; padding: 16px; border: 1px solid var(--vault-soft); border-radius: 18px; background: linear-gradient(145deg, #ffffff0b, #0002); transition: transform .2s, border-color .2s; cursor: default; }
+.vault-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--vault-accent) 70%, transparent); }
+.vault-card.directory { cursor: pointer; }
+.vault-icon { color: var(--vault-accent); margin-bottom: 18px; }
+.vault-icon svg { width: 32px; height: 32px; }
+.vault-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Bold; }
+.vault-card small { opacity: .6; }
+.vault-card-actions { display: flex; gap: 4px; position: absolute; left: 10px; bottom: 10px; }
+.vault-card-actions button, .vault-card-actions a { display: grid; place-items: center; padding: 5px; border: 0; background: transparent; color: inherit; }
+.vault-empty { display: grid; place-items: center; min-height: 180px; opacity: .6; }
+.vault-note { margin-top: 22px; font-size: 12px; }
+.file-vault-paper .vault-card, .file-vault-paper .vault-toolbar { background: #fff8; border-color: #6b513533; }
+.file-vault-paper .vault-style button[aria-pressed="true"], .file-vault-paper .primary { color: #fff; }
+@media (max-width: 760px) { .file-vault { padding: 14px; } .vault-actions { width: 100%; } .vault-search { flex: 1; } .vault-search input { width: 100% !important; } .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
