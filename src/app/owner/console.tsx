@@ -1,5 +1,5 @@
 "use client";
-import {Inbox,Guide} from "./inbox";import type {Order} from "@/lib/brief"; import {Inbox as Mail,BookOpen} from "lucide-react";
+import {Inbox,Guide} from "./inbox"; import {FileManager} from "./files";import type {Order} from "@/lib/brief"; import {Inbox as Mail,BookOpen} from "lucide-react";
 import { useState } from "react";
 import { parse } from "yaml";
 import {
@@ -15,6 +15,7 @@ import {
   Play,
   Upload,
   LockKeyhole,
+  FolderOpen,
 } from "lucide-react";
 import type { Entry, Settings, stats } from "@/lib/desk";
 import { Prose } from "@/components/ayar/prose";
@@ -81,7 +82,7 @@ export function Login() {
     </main>
   );
 }
-const tabs = ["گزارش بازدید", "تحریریه", "آرشیو آثار", "تنظیمات سایت","سفارش‌ها","راهنمای سئو","انتشار سایت"];
+const tabs = ["گزارش بازدید", "تحریریه", "آرشیو آثار", "تنظیمات سایت","سفارش‌ها","راهنمای سئو","انتشار سایت","فایل‌ها"];
 const empty: Entry = {
   title: "",
   body: "",
@@ -301,7 +302,7 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
               ChartNoAxesCombined,
               NotebookPen,
               Images,
-              SlidersHorizontal,Mail,BookOpen,Upload,][i];
+              SlidersHorizontal,Mail,BookOpen,Upload,FolderOpen,][i];
             return (
               <button
                 key={i}
@@ -341,6 +342,7 @@ export function Console({orders,settings, posts, visits, services, works }: Prop
             {busy ? "در حال پردازش…" : message}
           </p>
         )}
+        {tab === 7 && <FileManager />}
         {tab === 4 && <Inbox orders={orderList} save={async ({ id, status, note }) => {
           try {
             await request("order", JSON.stringify({ id, status, note }));
