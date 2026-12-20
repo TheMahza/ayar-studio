@@ -7,7 +7,6 @@
 export function MePortrait() {
   return (
     <div className="me-portrait">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/uploads/hanan.jpg"
         alt="محمدحنان زارع"

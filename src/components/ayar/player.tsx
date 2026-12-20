@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useRef, useState, type RefObject } from "react";
 import {
   Play,
   Pause,
@@ -27,7 +27,7 @@ export function Player({
 }) {
   const local = useRef<HTMLVideoElement>(null),
     v = external || local;
-  const [enhance, mount] = useState(false),
+  const [enhance] = useState(true),
     [playing, run] = useState(false),
     [time, seek] = useState(0),
     [total, duration] = useState(0),
@@ -35,7 +35,6 @@ export function Player({
     [rate, speed] = useState(1),
     [error, fail] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
-  useEffect(() => mount(true), []);
   function toggle() {
     const el = v.current;
     if (!el) return;
@@ -59,6 +58,19 @@ export function Player({
         .requestFullscreen()
         .catch(() => el.webkitEnterFullscreen?.());
     else el.webkitEnterFullscreen?.();
+  }
+  function toggleMute() {
+    const el = v.current;
+    if (!el) return;
+    const next = !el.muted;
+    el.muted = next;
+    silence(next);
+  }
+  function cycleRate() {
+    const next = rate >= 2 ? 1 : rate + 0.25;
+    const el = v.current;
+    if (el) el.playbackRate = next;
+    speed(next);
   }
   return (
     <div
@@ -143,9 +155,7 @@ export function Player({
             </button>
             <button
               aria-label={mute ? "فعال کردن صدا" : "بی‌صدا"}
-              onClick={() => {
-                if (v.current) v.current.muted = !mute;
-              }}
+              onClick={toggleMute}
             >
               {mute ? <VolumeX /> : <Volume2 />}
             </button>
@@ -154,11 +164,7 @@ export function Player({
             </span>
             <button
               aria-label="سرعت پخش"
-              onClick={() => {
-                const n = rate >= 2 ? 1 : rate + 0.25;
-                if (v.current) v.current.playbackRate = n;
-                speed(n);
-              }}
+              onClick={cycleRate}
             >
               {rate}×
             </button>

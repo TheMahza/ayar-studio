@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Passenger startup file of the production app; installed as ~/apps/ayar-production/server.js.
 const { homedir } = require("node:os");
 const { join } = require("node:path");
