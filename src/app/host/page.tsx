@@ -1,25 +1,32 @@
-import { contents } from "@/lib/published";
-import { Download, Folder } from "lucide-react";
-import { notFound } from "next/navigation";
-export const metadata={title:"مرکز دانلود عیار"};
-export default async function Host({searchParams}:{searchParams:Promise<{folder?:string}>}) {
-  const {folder=""}=await searchParams;
-  if(typeof folder!=="string") notFound();
-  const items=await contents(folder).catch(e=>{
-    if(!folder && e.code==="ENOENT") return [];
-    if(e.code && !["ENOENT","ENOTDIR"].includes(e.code)) throw e;
-    notFound();
-  });
-  return <main dir="rtl" style={{maxWidth:820,margin:"auto",padding:"120px 24px",minHeight:"80vh"}}>
-    <a href="/">استودیو عیار ←</a>
-    <h1 style={{fontSize:"clamp(30px,5vw,54px)",margin:"24px 0"}}>مرکز دانلود</h1>
-    {folder && <p><a href="/host">همهٔ فایل‌ها</a> / <bdi>{folder}</bdi></p>}
-    {!items.length && <p>هنوز فایلی در این پوشه منتشر نشده است.</p>}
-    {items.map(i=>{
-      const path=encodeURIComponent(folder?folder+"/"+i.name:i.name);
-      return <a key={i.name} style={{display:"flex",alignItems:"center",gap:14,borderBottom:"1px solid #8886",padding:"20px 0"}} href={i.isDirectory()?"/host?folder="+path:"/host/download?file="+path}>
-        {i.isDirectory()?<Folder/>:<Download/>}<bdi style={{flex:1,overflowWrap:"anywhere"}}>{i.name}</bdi>
-        <span>{i.isDirectory()?"باز کردن":"دانلود"}</span></a>
-    })}
-  </main>
+import { contents, published, accessRule } from '@/lib/published';
+import { Download, Folder, Cloud, LockKeyhole, FileText, ArrowLeft, ChevronLeft } from 'lucide-react';
+import { notFound } from 'next/navigation';
+import { stat } from 'node:fs/promises';
+import { basename } from 'node:path';
+export const metadata={title:'مرکز دانلود عیار',robots:{index:false,follow:false},referrer:'no-referrer' as const};
+export const dynamic='force-dynamic';
+async function describe(path:string){
+ const info=await stat(await published(path));
+ const mode=info.isDirectory()?'folder':(await accessRule(path)).mode;
+ return {path,name:basename(path),mode,size:info.size};
+}
+export default async function Host({searchParams}:{searchParams:Promise<{folder?:string,file?:string,invalid?:string}>}){
+ const {folder='',file='',invalid}=await searchParams;
+ if(typeof folder!=='string'||typeof file!=='string')notFound();
+ const focus=file?await describe(file).catch(()=>null):null;
+ const unavailable=file&&(!focus||focus.mode==='private'||focus.mode==='folder');
+ const names=file?[]:await contents(folder).catch(()=>[]);
+ const rows=(await Promise.all(names.map(i=>describe(folder?folder+'/'+i.name:i.name).catch(()=>null)))).filter(i=>i&&['public','folder','password'].includes(i.mode));
+ const url='/host/download?file='+encodeURIComponent(file);
+ return <main className="ay-cloud" dir="rtl"><style>{`body:has(.ay-cloud){background:#101636!important}body:has(.ay-cloud) :is(header,footer){display:none!important}.ay-cloud{--ice:#daeeff;position:relative;isolation:isolate;overflow:hidden;min-height:100svh;width:100%!important;max-width:none!important;margin:0!important;padding:clamp(26px,5vw,70px) 5vw 110px!important;color:white;background:radial-gradient(ellipse at 86% 20%,#2d90bf 0,transparent 46%),radial-gradient(ellipse at 6% 75%,#654aab,transparent 54%),linear-gradient(146deg,#0b1536,#233877 55%,#111836);color-scheme:dark}.ay-cloud *{box-sizing:border-box}.ay-cloud:before,.ay-cloud:after{content:'';position:absolute;z-index:-1;pointer-events:none;width:130vw;height:52vw;top:24%;left:-18%;transform:rotate(-19deg);border-radius:48%;box-shadow:inset 0 4px 45px #97f3ff70,0 -28px 95px #6aaaff55;background:linear-gradient(162deg,#86fdff54,#5b68f722 30%,transparent 65%);animation:tide 19s ease-in-out infinite alternate}.ay-cloud:after{top:48%;left:-8%;transform:rotate(12deg);box-shadow:inset 0 3px 60px #efbbff60,0 -20px 75px #d681ff33;animation-delay:-8s}.ay-cloud a,.ay-cloud button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}.ay-shell{max-width:950px;margin:auto}.ay-top,.ay-bar,.ay-item,.ay-action,.ay-mark{display:flex;align-items:center;gap:12px}.ay-top,.ay-bar{justify-content:space-between;font-size:14px}.ay-mark{font:600 12px system-ui;letter-spacing:3px}.ay-hero{text-align:center;padding:clamp(42px,8vh,102px) 0 36px}.ay-symbol{margin:auto;position:relative;width:101px;height:80px;filter:drop-shadow(0 16px 21px #06183e55);animation:floatIn .85s both}.ay-symbol:before{content:'';position:absolute;inset:2px 6px 6px;background:linear-gradient(135deg,#affaff,#3289ff 72%);clip-path:polygon(0 0,38% 0,49% 15%,100% 15%,100% 100%,0 100%);border-radius:13px;transform:rotate(-7deg)}.ay-symbol i{position:absolute;inset:16px 14px;background:#effaff;border-radius:8px;transform:rotate(5deg)}.ay-symbol span{position:absolute;inset:23px 0 0;display:grid;place-items:center;border:1px solid #fff9;border-radius:10px 10px 16px 16px;backdrop-filter:blur(8px);background:linear-gradient(160deg,#88e4ffe0,#5285f5df);box-shadow:inset 0 1px 3px #fff9;transform:perspective(140px) rotateX(-13deg)}.ay-cloud h1{font-size:clamp(32px,5.3vw,60px)!important;font-weight:750;line-height:1.55;letter-spacing:-.04em;margin:19px 0 3px!important;color:white}.ay-cloud p{color:var(--ice);font-size:15px;line-height:2;margin:0}.ay-window{border:1px solid #ffffff50;background:linear-gradient(130deg,#ffffff26,#ffffff0a),#101d4745;border-radius:30px;box-shadow:0 40px 90px #070d303b,inset 0 1px 0 #ffffff35;backdrop-filter:blur(38px) saturate(155%);overflow:hidden;animation:floatIn .65s .08s both}.ay-bar{padding:19px 26px;background:#ffffff0c;border-bottom:1px solid #fff2}.ay-lights{display:flex;gap:7px;direction:ltr}.ay-lights i{width:11px;height:11px;border-radius:50%;background:#ff7166}.ay-lights i+i{background:#ffca51}.ay-lights i:last-child{background:#58dd89}.ay-body{padding:12px}.ay-cloud .ay-item{padding:17px;border-radius:19px;transition:background .28s,transform .4s cubic-bezier(.2,.8,.2,1)}.ay-item:hover,.ay-item:focus-visible{background:#fff2;transform:translateY(-2px)}.ay-item bdi{flex:1;overflow-wrap:anywhere;min-width:0;font-weight:550}.ay-item small{display:block;color:var(--ice);margin-top:5px;font-size:12px}.ay-tile{height:48px;width:48px;display:grid;place-items:center;border-radius:14px;color:#efffff;background:linear-gradient(140deg,#79e6ff99,#4770ef88);box-shadow:inset 0 1px 1px #fff7}.ay-cloud .ay-action{border:1px solid #fff3;border-radius:40px;background:#ffffff1a;padding:9px 16px;font-size:14px;justify-content:center;transition:background .25s}.ay-action:hover{background:#ffffff35}.ay-center{display:grid;justify-items:center;gap:14px;padding:42px 12px;text-align:center}.ay-center bdi{overflow-wrap:anywhere;max-width:100%}.ay-center form{display:grid;gap:13px;width:min(100%,340px)}.ay-center input{border-radius:16px;border:1px solid #fff5;background:#0d164a44;color:white;padding:13px 15px;font:inherit;width:100%;min-width:0}.ay-center input::placeholder{color:#dce7ff}.ay-center .ay-action{color:#17284b;background:#eef9ff;font-weight:700}.ay-cloud :focus-visible{outline:3px solid #94ecff;outline-offset:3px}@keyframes tide{to{translate:3% 7%;scale:1.08}}@keyframes floatIn{from{opacity:0;transform:translateY(17px) scale(.98)}to{opacity:1;transform:none}}@media(max-width:600px){.ay-cloud .ay-item{padding:12px 6px;font-size:14px;gap:9px}.ay-item .ay-action{padding:10px}.ay-item .ay-action span{display:none}.ay-bar{padding:16px}.ay-window{border-radius:23px}.ay-cloud p{font-size:13px}.ay-cloud:before,.ay-cloud:after{height:80vh}}@media(prefers-reduced-motion:reduce){.ay-cloud *,.ay-cloud:after,.ay-cloud:before{animation:none!important;transition:none!important}}`}</style><div className="ay-shell">
+ <div className="ay-top"><a href="/">استودیو عیار ↗</a><span className="ay-mark" dir="ltr"><Cloud size={21}/> AYAR CLOUD</span></div>
+ <div className="ay-hero"><div className="ay-symbol" aria-hidden><i/><span><Download size={29}/></span></div><h1>{file?'دریافت فایل':'مرکز دانلود عیار'}</h1><p>{file?'فایل‌های اشتراکی استودیو عیار':folder||'پروژه‌ها و فایل‌های منتشرشدهٔ استودیو'}</p></div>
+ <section className="ay-window"><div className="ay-bar"><div className="ay-lights" aria-hidden><i/><i/><i/></div>{folder||file?<a href="/host">همهٔ فایل‌ها ←</a>:<span>همهٔ فایل‌ها · {rows.length.toLocaleString('fa-IR')}</span>}</div>
+ <div className="ay-body">{unavailable?<div className="ay-center"><LockKeyhole/><p>این فایل خصوصی است یا دیگر در دسترس نیست.</p></div>:focus?<div className="ay-center"><bdi>{focus.name}</bdi>{focus.mode==='public'?<a className="ay-action" href={url} download><Download/>دانلود فایل</a>:<form method="post" action={url}>
+ {focus.mode==='people'&&<input autoComplete="off" required name="label" placeholder="نام گیرنده" aria-label="نام گیرنده" maxLength={80}/>}
+ <input name="secret" dir="auto" aria-label="رمز یا کد" autoComplete="off" type="password" required maxLength={200} placeholder={focus.mode==='people'?'کد اختصاصی':'رمز فایل'}/>{invalid&&<p role="alert">اطلاعات واردشده درست نیست.</p>}<button className="ay-action"><LockKeyhole size={17}/>باز کردن و دانلود</button></form>}</div>:rows.length?rows.map(i=>{
+ if(!i)return null;
+ const dir=i.mode==='folder',lock=i.mode==='password',p=encodeURIComponent(i.path);
+ return <a key={i.path} className="ay-item" href={dir?'/host?folder='+p:lock?'/host?file='+p:'/host/download?file='+p} download={!dir&&!lock}><span className="ay-tile">{dir?<Folder/>:lock?<LockKeyhole/>:<FileText/>}</span><bdi>{i.name}<small>{dir?'پوشه':(i.size<1024?i.size+' B':i.size<1048576?(i.size/1024).toFixed(1)+' KB':(i.size/1048576).toFixed(1)+' MB')}</small></bdi><span className="ay-action"><span>{dir?'باز کردن':lock?'ورود رمز':'دانلود'}</span>{dir?<ChevronLeft size={18}/>:lock?<ArrowLeft size={18}/>:<Download size={18}/>}</span></a>;
+ }):<div className="ay-center"><Folder size={32}/><strong>این پوشه هنوز خالی است</strong><p>فایل‌ها پس از انتشار اینجا نمایش داده می‌شوند.</p></div>}</div></section></div></main>
 }
