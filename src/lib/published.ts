@@ -21,3 +21,32 @@ export async function contents(path:string) {
   return items.filter(i=>validPart(i.name) && (i.isFile() || i.isDirectory()))
     .sort((a,b)=>Number(b.isDirectory())-Number(a.isDirectory()) || a.name.localeCompare(b.name,"fa"));
 }
+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
+import { promisify } from 'node:util';
+const derive=promisify(scrypt);
+const folder=join(vault,'.access');
+const policyPath=(path:string)=>join(folder, createHash('sha256').update(path).digest('hex'));
+type Grant={label:string,salt:string,hash:string};
+type Rule={mode:'public'|'private'|'password'|'people',grants:Grant[]};
+export async function accessRule(path:string):Promise<Rule>{
+  try { return JSON.parse(await readFile(policyPath(path),'utf8')) as Rule }
+  catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT') return {mode:'public',grants:[]};throw e}
+}
+export async function setRule(path:string,r:Rule){
+  await mkdir(folder,{recursive:true,mode:0o700});
+  const name=policyPath(path),tmp=name+'.'+randomBytes(12).toString('hex');
+  await writeFile(tmp,JSON.stringify(r),{mode:0o600,flag:'wx'});await rename(tmp,name);
+}
+export async function grant(label:string,secret:string){
+  if(typeof secret!=='string'||secret.length<10||secret.length>200)throw Error('invalid secret');
+  const salt=randomBytes(16).toString('hex');
+  return {label,salt,hash:(await derive(secret,salt,32) as Buffer).toString('hex')};
+}
+let running=0;
+export async function checkGrant(r:Rule,label:string,secret:string){
+  const item=r.grants.find(g=>g.label===label);
+  if(!item||secret.length>200||running>=3)return false;
+  running++;
+  try{return timingSafeEqual(Buffer.from(item.hash,'hex'),await derive(secret,item.salt,32) as Buffer)}finally{running--}
+}
