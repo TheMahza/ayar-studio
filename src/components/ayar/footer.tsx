@@ -16,6 +16,7 @@ export function Footer() {
           <a href="/process">فرایند همکاری</a>
           <a href="/blog">بلاگ عیار</a>
           <a href="/about">درباره</a>
+        <a href="/host">مرکز دانلود</a>
         <a href="/privacy">حریم خصوصی</a></nav>
         <a href={"https://eitaa.com/"+settings().eitaa}>تماس در ایتا ←</a>
       </div>

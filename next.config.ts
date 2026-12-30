@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...["series","graph","archive","tags","popular","contact","rss.xml","admin"].map(name=>({source:"/blog/"+name,destination:"https://blog.ayarst.ir/"+name,permanent:false})),
+      ...["game","stack","chat","AyarChat","QR","mother.html"].map(name=>({source:"/"+name+"/:path*",destination:"/",permanent:true})),
       /* «موشن‌گرافیک» در «تدوین ویدیو» ادغام شده است */
       {
         source: "/services/motion",
