@@ -1,3 +1,4 @@
+import { allowed } from '@/lib/desk';
 import { published, accessRule, checkGrant } from '@/lib/published';
 import { open } from 'node:fs/promises';
 import { basename } from 'node:path';
@@ -14,7 +15,8 @@ async function send(req:NextRequest){
    handle=await open(await published(path),'r');
    const stat=await handle.stat(); if(!stat.isFile())return missing();
    const rule=await accessRule(path);
-   if(rule.mode!=='public'){
+   const ownerRequest=req.method==='GET' && req.nextUrl.searchParams.get('owner')==='1' && await allowed();
+   if(rule.mode!=='public'&&!ownerRequest){
      if(!['people','password'].includes(rule.mode))return missing();
      const form=req.method==='POST'&&Number(req.headers.get('content-length'))<4096?await req.formData():null;
      const label=rule.mode==='people'?String(form?.get('label')||'').trim():'';
